@@ -1,0 +1,9 @@
+# local editor and tool settings
+.claude/
+.vscode/
+__pycache__/
+*.log
+
+# Windows clutter
+Thumbs.db
+desktop.ini
