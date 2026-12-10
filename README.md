@@ -8,7 +8,20 @@ The working name is **Cutwork**. The reels are real client work:
 
 The prices, contact details and client messages are still samples.
 
-## See it
+**Live site: https://3v8lmortyl-max.github.io/video-agency-site/**
+
+## Reviewing
+
+Open the live site on a laptop and on a phone. Things worth checking:
+- The name
+- Prices and plans
+- The promises ("48 hours or it's free", "reply in 2 hours")
+- Which reels to show
+- Anything that feels off
+
+Leave notes as an [issue](../../issues/new) on this repo, or send them over WhatsApp.
+
+## See it on your own computer
 
 Double-click **`Open site.cmd`**. It starts the site at http://localhost:5173 and opens your browser. Close its window to stop the site.
 
