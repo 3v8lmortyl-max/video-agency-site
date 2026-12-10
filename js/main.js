@@ -66,20 +66,29 @@
     ['T1', 't1', H.titles.map(s => clip(s[0], s[1], 't1', s[2])).join('')],
     ['A1', 'a1', `<i class="clip wave" style="--c:var(--a1);left:0;width:100%"></i>`]
   ];
-  const step = D > 60 ? 10 : D > 30 ? 5 : 3;
-  let ticks = '';
-  for (let t = 0; t <= D; t++) {
-    ticks += `<i style="left:${pct(t)}"></i>`;
-    if (t % step === 0 && t < D - step / 2) ticks += `<b style="left:${pct(t)}">${tc(t, FPS).slice(3, 8)}</b>`;
-  }
-  $('#tlRows').innerHTML = `<div class="row ruler"><span></span><div class="lane">${ticks}</div></div>` +
+  $('#tlRows').innerHTML = `<div class="row ruler"><span></span><div class="lane"></div></div>` +
     lanes.map(([id, k, html]) => `<div class="row"><span class="lab" style="--c:var(--${k})">${id}</span><div class="lane">${html}</div></div>`).join('');
   $('#tlRows .wave').style.backgroundImage = wave;
+  // ruler times spaced to the width they have, so they never collide
+  const rulerLane = $('#tlRows .ruler .lane');
+  let rulerKey = '';
+  function renderRuler() {
+    const w = rulerLane.clientWidth || 600;
+    const step = [1, 2, 5, 10, 15, 20, 30, 60, 120].find(x => x / D * w >= 72) || 120;
+    const minor = [1, 2, 5, 10, 15, 30, 60].find(m => step % m === 0 && m / D * w >= 5) || step;
+    if (rulerKey === step + '/' + minor) return;
+    rulerKey = step + '/' + minor;
+    let html = '';
+    for (let t = 0; t <= D; t += minor) html += `<i style="left:${pct(t)}"></i>`;
+    for (let t = 0; t < D - step / 2; t += step) html += `<b style="left:${pct(t)}">${tc(t, FPS).slice(3, 8)}</b>`;
+    rulerLane.innerHTML = html;
+  }
   // show a clip's label only where it fits whole
   const fitLabels = () => $$('#tlRows .clip span').forEach(sp => { sp.style.visibility = sp.offsetWidth > sp.parentNode.clientWidth - 2 ? 'hidden' : ''; });
-  fitLabels();
-  addEventListener('resize', fitLabels);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLabels);
+  const layoutTl = () => { renderRuler(); fitLabels(); };
+  layoutTl();
+  addEventListener('resize', layoutTl);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutTl);
   $('#edl').innerHTML = H.edl.map(e => `<li data-t="${e[0]}"><button type="button"><time>${tc(e[0], FPS).slice(3)}</time><span class="trk" style="--c:var(--${e[1].toLowerCase()})">${esc(e[1])}</span><span class="d">${esc(e[2])}</span></button></li>`).join('');
   const cutaways = H.shots.filter(s => s[2] === 'v2').length;
   $('#edlN').textContent = `${H.shots.length} shots, ${cutaways} cutaways, ${Math.floor(D / 60)}:${p2(Math.round(D % 60))}`;
@@ -90,7 +99,14 @@
   vid.src = H.src;
   if (H.poster) vid.poster = H.poster;
   tl.setAttribute('aria-valuemax', D.toFixed(1));
-  let lastOn = -1;
+  let lastOn = -1, edlTouched = 0;
+  // while someone is swiping or scrolling the edit list, stop it following playback for a few seconds
+  ['pointerdown', 'touchstart', 'wheel'].forEach(ev => edl.addEventListener(ev, () => { edlTouched = Date.now(); }, { passive: true }));
+  function follow(li) {
+    if (Date.now() - edlTouched < 4000) return;
+    if (edl.scrollWidth > edl.clientWidth + 2) edl.scrollTo({ left: li.offsetLeft - (parseFloat(getComputedStyle(edl).paddingLeft) || 0) });
+    else if (edl.scrollHeight > edl.clientHeight) edl.scrollTop = Math.max(0, li.offsetTop - li.offsetHeight * .8);
+  }
   function tick() {
     const t = vid.currentTime || 0;
     ph.style.left = pct(Math.min(t, D));
@@ -101,8 +117,7 @@
     items.forEach((li, i) => { if (+li.dataset.t <= t + .02) on = i; });
     if (on !== lastOn) {
       items.forEach((li, i) => li.classList.toggle('on', i === on));
-      const li = items[on];
-      if (edl.scrollHeight > edl.clientHeight) edl.scrollTop = Math.max(0, li.offsetTop - li.offsetHeight * .8);
+      follow(items[on]);
       lastOn = on;
     }
   }
@@ -112,13 +127,17 @@
   function setPlay(v) {
     if (v) { const p = vid.play(); if (p && p.catch) p.catch(() => { }); } else vid.pause();
   }
-  const syncBtn = () => { const v = playing(); playBtn.setAttribute('aria-label', v ? 'Pause' : 'Play'); playBtn.classList.toggle('paused', !v); };
+  const monFrame = $('.mon-frame');
+  const syncBtn = () => { const v = playing(); playBtn.setAttribute('aria-label', v ? 'Pause' : 'Play'); playBtn.classList.toggle('paused', !v); monFrame.classList.toggle('paused', !v); };
   vid.addEventListener('play', syncBtn);
   vid.addEventListener('pause', syncBtn);
   syncBtn();
   if (!reduced()) setPlay(true);
   const seek = t => { vid.currentTime = Math.max(0, Math.min(D - .05, t)); tick(); };
-  playBtn.addEventListener('click', () => setPlay(!playing()));
+  let heroWanted = !reduced();
+  const toggle = () => { const v = !playing(); setPlay(v); heroWanted = v; };
+  playBtn.addEventListener('click', toggle);
+  monFrame.addEventListener('click', toggle);
   sndBtn.addEventListener('click', () => {
     vid.muted = !vid.muted;
     sndBtn.setAttribute('aria-pressed', String(!vid.muted));
@@ -136,12 +155,10 @@
   tl.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); seek(vid.currentTime + (e.key === 'ArrowRight' ? 1 : -1)); }
     else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); seek(e.key === 'Home' ? 0 : D); }
-    else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setPlay(!playing()); }
+    else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); }
   });
   // stop the hero when it is off screen, pick it back up when it returns
-  let heroWanted = !reduced();
   vid.addEventListener('play', () => { heroWanted = true; });
-  playBtn.addEventListener('click', () => { heroWanted = playing(); });
   new IntersectionObserver(es => { if (es[0].isIntersecting) { if (heroWanted) setPlay(true); } else if (playing()) { vid.pause(); heroWanted = true; } }, { threshold: .15 }).observe($('#nle'));
 
   /* ---------- work ---------- */

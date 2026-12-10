@@ -87,6 +87,10 @@ p { margin: 0; }
 .mon { background: #09090c; display: grid; place-items: center; padding: 0 clamp(16px, 3vw, 44px); border-right: 1px solid rgba(255, 255, 255, .07); }
 .mon-frame { height: calc(var(--mh) - 28px); width: calc((var(--mh) - 28px) * 9 / 16); border-radius: 8px; overflow: hidden; background: #000; position: relative; }
 .mon-frame canvas, .mon-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mon-frame { cursor: pointer; }
+.mon-play { position: absolute; top: 50%; left: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border: 0; border-radius: 50%; background: var(--acc); cursor: pointer; opacity: 0; pointer-events: none; transform: scale(.85); transition: opacity .2s, transform .2s; }
+.mon-play::after { content: ""; position: absolute; left: 26px; top: 21px; border-left: 17px solid var(--on-acc); border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+.mon-frame.paused .mon-play { opacity: 1; pointer-events: auto; transform: none; }
 .edl { display: flex; flex-direction: column; padding: 14px 12px 12px 18px; overflow: hidden; }
 .edl-h { font-size: 13px; font-weight: 600; color: var(--mute); margin: 0 0 8px 8px; }
 .edl-h span { font-weight: 400; margin-left: 6px; color: #77756f; }
@@ -331,18 +335,24 @@ details p { padding: 0 48px 24px 0; color: var(--mute); max-width: 64ch; }
   .hero-grid { grid-template-areas: "h" "lead" "nle" "ctas" "fine"; }
   .hero-side { display: contents; }
   .fine { margin-top: -4px; }
-  .nle { margin-top: 10px; border-radius: 14px; }
-  .nle-top { --mh: 296px; }
-  .mon { padding: 0 10px; }
-  .edl { padding: 10px 8px 8px 10px; }
-  .edl-h { margin-left: 6px; }
-  .edl-h span { display: none; }
-  .edl button { grid-template-columns: auto minmax(0, 1fr); gap: 4px 8px; padding: 7px 6px; font-size: 14px; }
+  /* editor, phone: edge to edge; the reel gets its own row, the edit list becomes a swipeable strip */
+  .nle { display: flex; flex-direction: column; margin: 10px calc(-1 * var(--gut)) 0; border-radius: 0; border-left: 0; border-right: 0; }
+  .nle-top { display: contents; }
+  /* order on a phone: bar, reel, timeline right under it (scrub while watching), then the edit list */
+  .mon { order: 1; padding: 12px 0; border-right: 0; }
+  .tl { order: 2; }
+  .edl { order: 3; border-top: 1px solid rgba(255, 255, 255, .07); }
+  .mon-frame { --fh: min(52vh, 470px); --fh: min(52svh, 470px); height: var(--fh); width: calc(var(--fh) * 9 / 16); border-radius: 10px; }
+  .edl { padding: 12px 0 14px; }
+  .edl-h { margin: 0 var(--gut) 10px; }
+  .edl ol { display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; padding: 0 var(--gut); scroll-padding: 0 var(--gut); }
+  .edl li { flex: 0 0 min(80%, 320px); scroll-snap-align: start; display: flex; }
+  .edl button { grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 6px 10px; padding: 10px 12px; font-size: 15px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 10px; background: rgba(255, 255, 255, .025); }
+  .edl li.on button { border-color: rgba(255, 212, 0, .45); }
   .edl .d { grid-column: 1 / -1; }
-  .tl { padding: 6px 10px 12px; --lab: 32px; }
-  .row { height: 20px; margin-top: 3px; }
-  .clip span { display: none; }
-  .ruler b:nth-of-type(even) { display: none; }
+  .tl { padding: 8px 12px 14px; --lab: 30px; }
+  .row { height: 26px; margin-top: 4px; }
+  .ruler { height: 22px; }
   .ctas .btn { flex: 1 1 auto; }
   .promise-grid { gap: 28px 20px; }
   .promise b { font-size: 54px; }

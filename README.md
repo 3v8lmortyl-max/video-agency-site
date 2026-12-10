@@ -118,6 +118,8 @@ The three reels come to about 21 MB in total, which is fine. For anything long, 
 - **Hero timeline**:
   - Drag it, or use the arrow keys, Home and End.
   - Clicking a line in the edit list jumps to that cut.
+  - Tapping the reel plays or pauses it.
+  - On phones the editor goes full width, the timeline sits right under the reel, and the edit list becomes a row of cards you can swipe.
   - "Sound off" turns the sound on.
   - It pauses when scrolled away and resumes when you come back.
 - **Work grid**: reels play silently while on screen. Clicking one opens it full size with sound and pauses the hero.
