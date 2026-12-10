@@ -1,26 +1,42 @@
 # Publishes the site to GitHub Pages:
-#   main            -> https://3v8lmortyl-max.github.io/video-agency-site/
+#   main             -> https://3v8lmortyl-max.github.io/video-agency-site/
 #   any other branch -> https://3v8lmortyl-max.github.io/video-agency-site/<branch>/
 # so a different version can be shared without touching the main site.
+#
+# GitHub Pages only serves what main publishes, so a push to any other branch
+# asks main to republish everything, that branch included.
 name: Publish site and branch previews
 
 on:
   push:
+    branches: ['**']
   delete:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
-  publish:
+  ask-main:
+    if: github.event_name == 'push' && github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run pages.yml --ref main -R "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -37,7 +53,7 @@ jobs:
           for ref in $(git for-each-ref --format='%(refname:lstrip=3)' refs/remotes/origin); do
             case "$ref" in main|HEAD) continue ;; esac
             dir=$(printf '%s' "$ref" | tr '[:upper:]' '[:lower:]' | tr -c 'a-z0-9-' '-')
-            case "$dir" in assets|css|js|tools|.github) echo "skipping $ref: name clashes with a site folder"; continue ;; esac
+            case "$dir" in assets|css|js|tools) echo "skipping $ref: name clashes with a site folder"; continue ;; esac
             mkdir -p "_site/$dir"
             git archive "origin/$ref" | tar -x -C "_site/$dir"
             echo "branch $ref -> /$dir/"
