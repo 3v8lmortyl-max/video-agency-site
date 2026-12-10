@@ -1,0 +1,51 @@
+# Publishes the site to GitHub Pages:
+#   main            -> https://3v8lmortyl-max.github.io/video-agency-site/
+#   any other branch -> https://3v8lmortyl-max.github.io/video-agency-site/<branch>/
+# so a different version can be shared without touching the main site.
+name: Publish site and branch previews
+
+on:
+  push:
+  delete:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Put main at the root and every other branch in its own folder
+        run: |
+          set -euo pipefail
+          mkdir _site
+          git archive origin/main | tar -x -C _site
+          for ref in $(git for-each-ref --format='%(refname:lstrip=3)' refs/remotes/origin); do
+            case "$ref" in main|HEAD) continue ;; esac
+            dir=$(printf '%s' "$ref" | tr '[:upper:]' '[:lower:]' | tr -c 'a-z0-9-' '-')
+            case "$dir" in assets|css|js|tools|.github) echo "skipping $ref: name clashes with a site folder"; continue ;; esac
+            mkdir -p "_site/$dir"
+            git archive "origin/$ref" | tar -x -C "_site/$dir"
+            echo "branch $ref -> /$dir/"
+          done
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5
