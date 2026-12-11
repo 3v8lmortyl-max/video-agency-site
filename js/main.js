@@ -16,36 +16,4 @@
       a.textContent = 'Email';
     }
   });
-
-  const video = document.getElementById('reel');
-  const watch = document.getElementById('watch');
-  const label = document.getElementById('watchLabel');
-  const iconPlay = watch.querySelector('.i-play');
-  const iconSound = watch.querySelector('.i-sound');
-
-  // People who ask for less motion get the poster, not a looping video.
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    video.removeAttribute('autoplay');
-    video.pause();
-  } else {
-    video.play().catch(() => { });
-  }
-
-  const setSound = on => {
-    video.muted = !on;
-    watch.setAttribute('aria-pressed', String(on));
-    label.textContent = on ? 'Mute the reel' : 'Watch the reels';
-    iconPlay.hidden = on;
-    iconSound.hidden = !on;
-  };
-
-  watch.addEventListener('click', () => {
-    if (video.muted) {
-      setSound(true);
-      video.currentTime = 0;
-      video.play().catch(() => setSound(false));
-    } else {
-      setSound(false);
-    }
-  });
 })();
