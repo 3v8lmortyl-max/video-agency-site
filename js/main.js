@@ -1,4 +1,5 @@
 {
+  document.documentElement.classList.add('js');
   const S = window.SITE;
   const $ = (s, el) => (el || document).querySelector(s);
   const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
@@ -265,4 +266,13 @@
     note.className = 'note ok';
     note.textContent = 'Thanks, ' + name + '. This is the demo build, so nothing was sent. On the live site this goes to the studio inbox.';
   });
+
+  /* ---------- gentle scroll reveal ---------- */
+  {
+    const rv = $$('.rv');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+      rv.forEach(e => io.observe(e));
+    } else rv.forEach(e => e.classList.add('in'));
+  }
 }
