@@ -343,7 +343,7 @@ details p { padding: 0 48px 24px 0; color: var(--mute); max-width: 64ch; }
   .stage .lead { margin-top: 20px; font-size: 16px; max-width: none; }
   .stage .fine { display: none; }
   .stage .ctas { margin-top: 22px; }
-  .stage .eyebrow { margin-bottom: 16px; }
+  .stage .eyebrow { display: none; }
   .stage h1 { font-size: clamp(44px, 13.4vw, 76px); }
   .ctas .btn { flex: 1 1 auto; }
   .links { gap: 20px; }

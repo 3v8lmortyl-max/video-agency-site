@@ -47,7 +47,7 @@ Use `tools\serve.py` rather than `python -m http.server`. The built-in server ca
 
 ## The hero timeline
 
-The editor at the top plays the Amicus "metabolic reset" reel. Its timeline and edit list show that reel's actual edit, all measured from the file:
+The big reel at the top of the page and the editor section right below it both play the Amicus "metabolic reset" reel (one video; the editor mirrors it). Its timeline and edit list show that reel's actual edit, all measured from the file:
 - 22 shots, with the cut points found by scene detection.
 - 15 of them are cutaways on V2: 3D animation, surgery footage, stock and the logo end card.
 - The A1 waveform is the reel's real audio.
