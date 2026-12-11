@@ -26,12 +26,19 @@
     show(i);
   });
   document.getElementById('pn').addEventListener('click', () => show(i + 1));
-  document.getElementById('px').addEventListener('click', () => dlg.close());
-  // a tap on the dark area outside the player closes it
-  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener('close', () => {
+  const stop = () => {
     video.pause();
     video.removeAttribute('src');
     video.load();
-  });
+  };
+  const hide = () => {
+    stop();
+    if (dlg.open) dlg.close();
+  };
+  document.getElementById('px').addEventListener('click', hide);
+  // a tap on the dark area outside the player closes it
+  dlg.addEventListener('click', e => { if (e.target === dlg) hide(); });
+  // Esc closes the dialog without going through hide(), so stop the video then too
+  dlg.addEventListener('cancel', stop);
+  dlg.addEventListener('close', stop);
 })();
