@@ -26,17 +26,23 @@
     <p class="eyebrow"><i></i>Reels · Shorts · YouTube</p>
     <h1>We cut the boring parts out<span class="dot">.</span></h1>
     <p class="lead">First cut in 48 hours, two revision rounds, one flat monthly price.</p>
-    <div class="ctas">
-      <a class="btn btn-acc" href="mailto:hello@cutwork.studio?subject=%E2%82%B9999%20test%20edit" data-test>Get a ₹999 test edit</a>
-      <a class="btn btn-ghost" href="mailto:hello@cutwork.studio" data-chat>Email</a>
-    </div>
+    <button class="btn btn-acc" id="watch" type="button" aria-haspopup="dialog">
+      <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg>
+      Watch the reels
+    </button>
   </div>
 </main>
 
-<nav class="bar" aria-label="Get started">
-  <a class="btn btn-acc" href="mailto:hello@cutwork.studio?subject=%E2%82%B9999%20test%20edit" data-test>Get a ₹999 test edit</a>
-  <a class="btn btn-ghost" href="mailto:hello@cutwork.studio" data-chat>Email</a>
-</nav>
+<dialog class="player" id="player" aria-label="Client reels">
+  <video id="pv" playsinline loop controls preload="none"></video>
+  <div class="pl-bar">
+    <p class="pl-cap"><b id="pt"></b><span id="pc"></span></p>
+    <div class="pl-btns">
+      <button class="btn btn-acc" id="pn" type="button">Next reel</button>
+      <button class="btn btn-ghost" id="px" type="button">Close</button>
+    </div>
+  </div>
+</dialog>
 
 <script src="js/main.js"></script>
 </body>

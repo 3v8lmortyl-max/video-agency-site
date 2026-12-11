@@ -1,19 +1,37 @@
 (() => {
-  // Fill in a number (digits only, with country code, e.g. '919812345678') to turn the Email button into WhatsApp.
-  const WHATSAPP = '';
-  const EMAIL = 'hello@cutwork.studio';
+  const reels = [
+    { src: 'assets/reels/amicus-metabolic-reset.mp4', poster: 'assets/reels/amicus-metabolic-reset.jpg', title: 'Robotic bariatric surgery, a metabolic reset', client: 'Amicus Speciality Clinics' },
+    { src: 'assets/reels/amicus-hair-loss.mp4', poster: 'assets/reels/amicus-hair-loss.jpg', title: 'Hair loss after bariatric surgery', client: 'Amicus Speciality Clinics' },
+    { src: 'assets/reels/avs-fever-season.mp4', poster: 'assets/reels/avs-fever-season.jpg', title: 'Fever cases on the rise in Hyderabad', client: 'AVS Hospitals' }
+  ];
 
-  const mail = subject => `mailto:${EMAIL}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
-  document.querySelectorAll('[data-test]').forEach(a => { a.href = mail('₹999 test edit'); });
-  document.querySelectorAll('[data-chat]').forEach(a => {
-    if (WHATSAPP) {
-      a.href = `https://wa.me/${WHATSAPP}`;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.textContent = 'WhatsApp';
-    } else {
-      a.href = mail('');
-      a.textContent = 'Email';
-    }
+  const dlg = document.getElementById('player');
+  const video = document.getElementById('pv');
+  const title = document.getElementById('pt');
+  const count = document.getElementById('pc');
+  let i = 0;
+
+  const show = n => {
+    i = (n + reels.length) % reels.length;
+    const r = reels[i];
+    video.poster = r.poster;
+    video.src = r.src;
+    title.textContent = r.title;
+    count.textContent = `${r.client} · ${i + 1} of ${reels.length}`;
+    video.play().catch(() => { });
+  };
+
+  document.getElementById('watch').addEventListener('click', () => {
+    dlg.showModal();
+    show(i);
+  });
+  document.getElementById('pn').addEventListener('click', () => show(i + 1));
+  document.getElementById('px').addEventListener('click', () => dlg.close());
+  // a tap on the dark area outside the player closes it
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
   });
 })();
