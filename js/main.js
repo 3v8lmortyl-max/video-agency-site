@@ -97,7 +97,11 @@
   const tl = $('#tl'), ph = $('#tlPh'), tcEl = $('#nleTc'), edl = $('#edl'), items = $$('#edl li'), playBtn = $('#nlePlay'), sndBtn = $('#nleSnd');
   const vid = $('#heroVid');
   vid.src = H.src;
-  if (H.poster) vid.poster = H.poster;
+  if (H.poster) { vid.poster = H.poster; $('.stage-bg').style.backgroundImage = `url("${H.poster}")`; }
+  // the editor's monitor mirrors the hero video, so scrubbing the timeline always shows the frame
+  const cv = $('#monCv'), cx = cv.getContext('2d'), monTc = $('#monTc');
+  let drawn = -1, suiteOn = false;
+  const paint = () => { if (vid.readyState < 2) return; try { cx.drawImage(vid, 0, 0, cv.width, cv.height); drawn = vid.currentTime; } catch (_) { } };
   tl.setAttribute('aria-valuemax', D.toFixed(1));
   let lastOn = -1, edlTouched = 0;
   // while someone is swiping or scrolling the edit list, stop it following playback for a few seconds
@@ -110,7 +114,8 @@
   function tick() {
     const t = vid.currentTime || 0;
     ph.style.left = pct(Math.min(t, D));
-    tcEl.textContent = tc(t, FPS);
+    tcEl.textContent = monTc.textContent = tc(t, FPS);
+    if (suiteOn && t !== drawn) paint();
     tl.setAttribute('aria-valuenow', t.toFixed(1));
     tl.setAttribute('aria-valuetext', tc(t, FPS));
     let on = 0;
@@ -127,8 +132,8 @@
   function setPlay(v) {
     if (v) { const p = vid.play(); if (p && p.catch) p.catch(() => { }); } else vid.pause();
   }
-  const monFrame = $('.mon-frame');
-  const syncBtn = () => { const v = playing(); playBtn.setAttribute('aria-label', v ? 'Pause' : 'Play'); playBtn.classList.toggle('paused', !v); monFrame.classList.toggle('paused', !v); };
+  const frames = $$('.mon-frame');
+  const syncBtn = () => { const v = playing(); playBtn.setAttribute('aria-label', v ? 'Pause' : 'Play'); playBtn.classList.toggle('paused', !v); frames.forEach(f => f.classList.toggle('paused', !v)); };
   vid.addEventListener('play', syncBtn);
   vid.addEventListener('pause', syncBtn);
   syncBtn();
@@ -137,7 +142,9 @@
   let heroWanted = !reduced();
   const toggle = () => { const v = !playing(); setPlay(v); heroWanted = v; };
   playBtn.addEventListener('click', toggle);
-  monFrame.addEventListener('click', toggle);
+  frames.forEach(f => f.addEventListener('click', toggle));
+  vid.addEventListener('seeked', () => { if (suiteOn) paint(); });
+  vid.addEventListener('loadeddata', () => { if (suiteOn) paint(); });
   sndBtn.addEventListener('click', () => {
     vid.muted = !vid.muted;
     sndBtn.setAttribute('aria-pressed', String(!vid.muted));
@@ -159,7 +166,16 @@
   });
   // stop the hero when it is off screen, pick it back up when it returns
   vid.addEventListener('play', () => { heroWanted = true; });
-  new IntersectionObserver(es => { if (es[0].isIntersecting) { if (heroWanted) setPlay(true); } else if (playing()) { vid.pause(); heroWanted = true; } }, { threshold: .15 }).observe($('#nle'));
+  const seen = new Set(), nleEl = $('#nle');
+  const heroIO = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+    const wasOn = suiteOn;
+    suiteOn = seen.has(nleEl);
+    if (suiteOn && !wasOn) paint();
+    if (seen.size) { if (heroWanted) setPlay(true); } else if (playing()) { vid.pause(); heroWanted = true; }
+  }, { threshold: .15 });
+  heroIO.observe($('#top'));
+  heroIO.observe(nleEl);
 
   /* ---------- work ---------- */
   $('#grid').innerHTML = S.reels.map((r, i) => `

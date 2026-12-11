@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a1a1a'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffc62a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -35,28 +35,43 @@
 </header>
 
 <main id="main">
-  <section class="hero band" id="top">
-    <div class="wrap hero-grid">
-      <h1>We cut the <mark>boring parts</mark> out.</h1>
-      <div class="hero-side">
-        <p class="lead">Reels, Shorts and YouTube editing for clinics, creators and brands. First cut in 48 hours, two revision rounds on every edit, one flat monthly price.</p>
+  <section class="stage" id="top">
+    <div class="stage-bg" aria-hidden="true"></div>
+    <div class="wrap stage-grid">
+      <div class="stage-copy">
+        <p class="eyebrow"><i></i>Reels · Shorts · YouTube editing</p>
+        <h1><span>We cut</span> <span>the boring</span> <span>parts out<b class="dot">.</b></span></h1>
+        <p class="lead">For clinics, creators and brands. First cut in 48 hours, two revision rounds on every edit, one flat monthly price.</p>
         <div class="ctas">
-          <a class="btn btn-acc" href="#contact" data-plan="test">Get a <span data-price="test">₹999</span> test edit</a>
-          <a class="btn btn-line" href="#work">See the work</a>
+          <a class="btn btn-play" href="#work"><span class="pl" aria-hidden="true"></span>Watch the reels</a>
+          <a class="btn btn-ghost" href="#contact" data-plan="test">Get a <span data-price="test">₹999</span> test edit <span aria-hidden="true">↗</span></a>
         </div>
         <p class="fine">The test edit comes off your first month. No contract.</p>
       </div>
+      <div class="mon stage-mon"><div class="mon-frame">
+        <video id="heroVid" muted loop playsinline preload="auto" aria-label="Real client reel"></video>
+        <span class="mon-tag"><b>Real client reel</b><span id="monTc">00:00:00:00</span></span>
+        <button class="mon-play" type="button" tabindex="-1" aria-hidden="true"></button>
+      </div></div>
+    </div>
+  </section>
 
+  <section class="band suite" id="suite">
+    <div class="wrap">
+      <div class="head-row">
+        <div><p class="eyebrow"><i></i>The edit</p><h2>Every cut, listed as it plays</h2></div>
+        <p>The real timeline of the reel above, measured from the file: each shot, each cutaway and the audio. Drag it, or tap a line to jump to that cut.</p>
+      </div>
       <div class="nle" id="nle">
         <div class="nle-bar">
           <span class="seq" id="nleSeq"></span>
-          <span class="nle-hint">Real client reel. Drag the timeline</span>
+          <span class="nle-hint">Drag the timeline</span>
           <span class="nle-tc" id="nleTc">00:00:00:00</span>
           <button class="nle-snd" id="nleSnd" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Sound off</span></button>
           <button class="nle-play" id="nlePlay" type="button" aria-label="Play"><i></i></button>
         </div>
         <div class="nle-top">
-          <div class="mon"><div class="mon-frame"><video id="heroVid" muted loop playsinline preload="auto" aria-label="Client reel playing in the program monitor"></video><button class="mon-play" type="button" tabindex="-1" aria-hidden="true"></button></div></div>
+          <div class="mon"><div class="mon-frame"><canvas id="monCv" width="540" height="960" aria-hidden="true"></canvas><button class="mon-play" type="button" tabindex="-1" aria-hidden="true"></button></div></div>
           <div class="edl">
             <p class="edl-h">Edit decision list <span id="edlN"></span></p>
             <ol id="edl"></ol>
@@ -84,7 +99,7 @@
   <section class="band" id="work">
     <div class="wrap">
       <div class="head-row">
-        <h2>The work</h2>
+        <div><p class="eyebrow"><i></i>Portfolio</p><h2>The work</h2></div>
         <p>Recent reels for <span data-clients>our clients</span>. Each one started as a doctor talking to a camera. Tap one to watch it with sound.</p>
       </div>
       <div class="grid" id="grid"></div>
@@ -95,7 +110,7 @@
   <section class="band" id="services">
     <div class="wrap">
       <div class="head-row">
-        <h2>What we edit</h2>
+        <div><p class="eyebrow"><i></i>Services</p><h2>What we edit</h2></div>
         <p>The big number is how long a first cut takes once your footage has finished uploading.</p>
       </div>
       <div class="svc">
@@ -112,6 +127,7 @@
   <section class="band" id="process">
     <div class="wrap proc">
       <div class="proc-head">
+        <p class="eyebrow"><i></i>Process</p>
         <h2>From upload to posted</h2>
         <p>One editor owns your account, so you never explain your style twice.</p>
       </div>
@@ -127,7 +143,7 @@
   <section class="band paper" id="pricing">
     <div class="wrap">
       <div class="head-row">
-        <h2>Prices, in full</h2>
+        <div><p class="eyebrow"><i></i>Pricing</p><h2>Prices, in full</h2></div>
         <div class="cur" role="group" aria-label="Currency">
           <button type="button" data-cur="inr" aria-pressed="false">₹ INR</button>
           <button type="button" data-cur="usd" aria-pressed="false">$ USD</button>
@@ -168,7 +184,7 @@
   <section class="band" id="clients">
     <div class="wrap">
       <div class="head-row">
-        <h2>What clients say</h2>
+        <div><p class="eyebrow"><i></i>Clients</p><h2>What clients say</h2></div>
         <p>Straight from WhatsApp, unedited. Ironic, we know.</p>
       </div>
       <div class="msgs">
@@ -182,6 +198,7 @@
   <section class="band" id="faq">
     <div class="wrap faq">
       <div class="faq-head">
+        <p class="eyebrow"><i></i>FAQ</p>
         <h2>Questions, answered straight</h2>
         <p>Anything else, message us. A person replies, usually within two hours.</p>
         <a class="btn btn-line" data-wa href="#contact">Message us on WhatsApp</a>
@@ -202,6 +219,7 @@
   <section class="band cta" id="contact">
     <div class="wrap cta-grid">
       <div class="cta-head">
+        <p class="eyebrow"><i></i>Start a project</p>
         <h2>Send one clip. Get a cut back in 48 hours.</h2>
         <p>Tell us where to reach you and we will send a Drive link to upload to. The test edit is <span data-price="test">₹999</span>, and it comes off your first month if you stay.</p>
         <ul class="reach">
