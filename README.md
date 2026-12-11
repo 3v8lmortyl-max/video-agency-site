@@ -1,6 +1,6 @@
 # Video editing agency site (demo)
 
-A one-page site for a short-form and YouTube editing agency, in black and signal yellow. It is plain HTML, CSS and JavaScript with no build step, so any static host can serve it as-is.
+A one-page site for a short-form and YouTube editing agency, in cream, ink and amber (the palette of theartcode.org). It is plain HTML, CSS and JavaScript with no build step, so any static host can serve it as-is.
 
 The working name is **Cutwork**. The reels are real client work:
 - **Amicus Speciality Clinics:** two reels.
@@ -39,7 +39,7 @@ Use `tools\serve.py` rather than `python -m http.server`. The built-in server ca
 |---|---|
 | `js/content.js` | **The file to edit.** Name, email, WhatsApp, prices, the reels, the hero timeline |
 | `index.html` | Page text: headlines, services, process, FAQ, client messages |
-| `css/styles.css` | Colours, fonts, layout. The yellow and black are at the top under `:root` |
+| `css/styles.css` | Colours, fonts, layout. The cream, ink and amber are at the top under `:root` |
 | `js/main.js` | Page behaviour. No need to touch it |
 | `assets/reels/` | The compressed reels and their poster images |
 | `tools/prepare-reels.ps1` | Compresses finished reels for the web |
