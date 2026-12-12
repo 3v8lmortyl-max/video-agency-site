@@ -1,5 +1,7 @@
 /* Cutwork home screen. Black #0a0a0a and signal yellow #ffd400, Archivo + JetBrains Mono.
-   The headline sits on plain black. "Watch the reels" opens a full-screen player on phones and a centred one on laptops. */
+   Behind the headline runs a silent match-cut intro made from the client reels: a portrait cut on tall screens
+   (headline at the bottom) and a wide cut on wide screens (headline on the left, faces on the right).
+   "Watch the reels" opens a full-screen player on phones and a centred one on laptops. */
 
 :root {
   color-scheme: dark;
@@ -16,13 +18,32 @@ button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
 
 .hero {
-  position: relative;
+  position: relative; isolation: isolate; overflow: hidden;
   min-height: 100vh; min-height: 100svh;
-  display: flex; flex-direction: column; justify-content: center;
+  display: flex; flex-direction: column; justify-content: flex-end;
   padding: 96px 20px calc(48px + env(safe-area-inset-bottom));
 }
 
-.top { position: absolute; top: 0; left: 0; right: 0; padding: calc(14px + env(safe-area-inset-top)) 20px 14px; }
+/* ---------- background intro ---------- */
+/* the poster is the video's first frame, so the fade from poster to video is invisible */
+.bg { position: absolute; inset: 0; z-index: -1; background: var(--bg) url(../assets/intro/intro-p.jpg) 50% 37% / cover no-repeat; }
+.bg video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 37%; opacity: 0; transition: opacity .5s; }
+.bg video.on { opacity: 1; }
+.bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10, 10, 10, .6) 0, rgba(10, 10, 10, 0) 17%, rgba(10, 10, 10, 0) 40%, rgba(10, 10, 10, .8) 63%, rgba(10, 10, 10, .97) 100%);
+}
+.bg-tog {
+  position: absolute; z-index: 2; right: 20px; bottom: calc(54px + env(safe-area-inset-bottom));
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0; cursor: pointer;
+  border: 1.5px solid rgba(245, 243, 236, .32); border-radius: 50%; background: rgba(10, 10, 10, .35); color: var(--ink);
+}
+.bg-tog[hidden] { display: none; }
+.bg-tog .i-play, .bg-tog.is-paused .i-pause { display: none; }
+.bg-tog.is-paused .i-play { display: block; }
+
+.copy { position: relative; }
+.top { position: absolute; z-index: 2; top: 0; left: 0; right: 0; padding: calc(14px + env(safe-area-inset-top)) 20px 14px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font: 700 20px/1 var(--disp); letter-spacing: -.02em; }
 
 .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font: 500 11.5px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #d9d6cc; }
@@ -55,6 +76,27 @@ h1 { margin: 0; font: 800 clamp(44px, 12.4vw, 72px)/.96 var(--disp); font-stretc
 .pl-btns { display: flex; gap: 10px; }
 .pl-btns .btn { min-height: 48px; padding: 0 22px; font-size: 15px; }
 
+/* wide screens: the wide cut, faces on the right, headline on the left */
+@media (min-aspect-ratio: 1/1) {
+  .hero { justify-content: center; }
+  .bg { background-image: url(../assets/intro/intro-l.jpg); background-position: 68% 47%; }
+  .bg video { object-position: 68% 47%; }
+  .bg::after {
+    background:
+      linear-gradient(90deg, rgba(10, 10, 10, .95) 0, rgba(10, 10, 10, .82) 28%, rgba(10, 10, 10, .3) 55%, rgba(10, 10, 10, .06) 78%),
+      linear-gradient(180deg, rgba(10, 10, 10, .55) 0, rgba(10, 10, 10, 0) 22%, rgba(10, 10, 10, 0) 72%, rgba(10, 10, 10, .65) 100%);
+  }
+  .copy { max-width: min(820px, 64%); }
+}
+/* phones turned sideways */
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  .hero { padding-top: 72px; padding-bottom: 20px; }
+  h1 { font-size: clamp(34px, 10vh, 56px); }
+  .lead { margin-top: 10px; font-size: 15px; }
+  #watch { margin-top: 16px; min-height: 48px; }
+  .bg-tog { bottom: 20px; }
+}
+
 @media (min-width: 900px) {
   .hero { padding: 96px max(5vw, 40px) 56px; }
   .top { padding: 22px max(5vw, 40px); }
@@ -63,6 +105,7 @@ h1 { margin: 0; font: 800 clamp(44px, 12.4vw, 72px)/.96 var(--disp); font-stretc
   h1 { font-size: clamp(64px, 8vw, 120px); }
   .lead { margin-top: 26px; font-size: 20px; max-width: 40ch; }
   #watch { margin-top: 36px; }
+  .bg-tog { right: max(5vw, 40px); bottom: 40px; }
 
   .player { width: min(460px, 100%); height: min(92vh, 860px); border-radius: 20px; border: 1px solid var(--line); overflow: hidden; margin: auto; }
 }

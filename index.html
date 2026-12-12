@@ -15,6 +15,10 @@
 <body>
 
 <main class="hero" id="top">
+  <div class="bg" aria-hidden="true">
+    <video id="bgv" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback></video>
+  </div>
+
   <header class="top">
     <a class="logo" href="#top">
       <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 3h15L3 18z" fill="#ffd400"/><path d="M27 27H12l15-15z" fill="#ffd400"/></svg>
@@ -31,6 +35,11 @@
       Watch the reels
     </button>
   </div>
+
+  <button class="bg-tog" id="bgt" type="button" aria-label="Pause the background video" hidden>
+    <svg class="i-pause" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1h3.5v12H1zM7.5 1H11v12H7.5z" fill="currentColor"/></svg>
+    <svg class="i-play" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1.5 1l10 6-10 6z" fill="currentColor"/></svg>
+  </button>
 </main>
 
 <dialog class="player" id="player" aria-label="Client reels">

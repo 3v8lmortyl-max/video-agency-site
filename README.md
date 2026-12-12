@@ -10,7 +10,8 @@ The earlier v3 (full-screen stage, editor, work, services, pricing) is kept unde
 
 ## What it does
 
-- **Home screen:** plain black, the Cutwork logo, the headline and one yellow **Watch the reels** button.
+- **Home screen:** the Cutwork logo, the headline and one yellow **Watch the reels** button, over a silent background intro.
+- **Background intro:** a 13.5-second match cut made from the client reels. Faces, eyes, hands and organs line up from shot to shot, and the last frame cuts back into the first, so the loop has no visible seam. Tall screens get the portrait cut with the headline at the bottom; wide screens get the wide cut with the faces on the right. A small round button pauses it. People whose device asks for reduced motion or data saving see the still first frame instead.
 - **Watch the reels:** opens a player with the three client reels, full screen on a phone and centred on a laptop. **Next reel** moves on, **Close** (or Esc, or a tap outside) closes it.
 
 ## Files
@@ -19,7 +20,8 @@ The earlier v3 (full-screen stage, editor, work, services, pricing) is kept unde
 |---|---|
 | `index.html` | The page text |
 | `css/styles.css` | Colours (top, under `:root`), fonts and layout |
-| `js/main.js` | The reel player. The three reels are listed at the top |
+| `js/main.js` | The background intro and the reel player. The three reels are listed at the top |
+| `assets/intro/` | The background intro: `intro-p` (720x1280, tall screens) and `intro-l` (1280x720, wide screens), each with its first frame as a poster |
 | `assets/reels/` | The compressed reels and their poster images |
 | `tools/prepare-reels.ps1` | Compresses finished reels for the web |
 | `tools/serve.py` | Local server used by `Open site.cmd` |
