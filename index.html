@@ -4,9 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f2ec">
-  <meta name="description" content="Video editing for creators, clinics, coaches and brands. Short-form, YouTube and podcast editing by Cutwork.">
+  <meta name="description" content="Thoughtful video editing for creators, clinics, coaches and brands. Short-form, YouTube, podcast and campaign edits by Cutwork.">
   <title>Cutwork — Video editing, considered.</title>
-  <!-- Google Fonts: the only external design dependency. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,16 +14,18 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
+
+  <header class="site-header" id="siteHeader">
     <div class="header-inner">
-      <a class="wordmark" href="#top" aria-label="Cutwork home">
+      <a class="brand" href="#top" aria-label="Cutwork home">
+        <img class="brand-mark" src="assets/img/cutwork-logo.webp" alt="" width="42" height="32">
         <span data-brand>Cutwork</span><i aria-hidden="true">.</i>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation">
         <span></span><span></span>
       </button>
-      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
-        <a href="#work">Selected work</a>
+      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+        <a href="#work">Work</a>
         <a href="#services">Services</a>
         <a href="#process">Process</a>
         <a href="#pricing">Pricing</a>
@@ -32,85 +33,136 @@
       </nav>
     </div>
   </header>
+
   <main id="main">
     <section class="hero section-shell" id="top">
-      <div class="hero-copy">
+      <div class="hero-copy reveal">
         <p class="eyebrow"><span class="eyebrow-dot"></span> Video editing studio · India / Worldwide</p>
         <h1>Your footage.<br>Edited to <em>hold</em><br>attention.</h1>
         <p class="hero-intro">Thoughtful editing for creators, clinics, coaches and brands. We turn raw footage into clear, considered content people want to watch.</p>
         <div class="hero-actions">
-          <a class="button button-dark" href="#test-edit">Book a paid test edit <span>↗</span></a>
-          <a class="text-link" href="#work">Explore selected work <span>↓</span></a>
+          <a class="button button-dark" href="#test-edit">Book a paid test edit <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero-note"><span class="note-rule"></span><span>Short-form · YouTube · Podcast · Brand content</span></div>
       </div>
-      <div class="hero-visual">
+
+      <figure class="hero-visual reveal">
         <div class="hero-frame">
-          <video class="hero-video" id="heroVideo" muted autoplay loop playsinline preload="none" poster="assets/reels/amicus-metabolic-reset.jpg" aria-label="Cutwork featured video editing sample"></video>
-          <div class="hero-frame-top"><span>SELECTED FRAME / 001</span><span class="live-indicator"><i></i> SHOWREEL</span></div>
-          <div class="hero-frame-bottom"><span>EDITED FOR IMPACT</span><span>↗</span></div>
-          <button class="hero-play" id="heroPlay" type="button" aria-label="Play featured work with sound"><span aria-hidden="true">↗</span></button>
+          <img class="hero-background" src="assets/img/hero-background.webp" alt="A video editor reviewing a cut in a warmly lit editing studio" fetchpriority="high">
+          <div class="hero-scrim" aria-hidden="true"></div>
+          <button class="hero-play" id="heroPlay" type="button" aria-label="Show showreel availability notice">
+            <span aria-hidden="true">▶</span>
+          </button>
         </div>
-        <p class="visual-caption"><span>01 / 03</span> A closer look at the craft.</p>
-      </div>
+        <figcaption class="visual-caption"><span>THE CUTWORK APPROACH</span><span>Story / Pace / Finish</span></figcaption>
+        <p class="hero-feedback" id="heroFeedback" role="status" aria-live="polite"></p>
+      </figure>
     </section>
+
     <section class="audience-strip" aria-label="Content categories">
-      <div class="section-shell strip-inner"><span>BUILT FOR</span><p>Healthcare <i>✳</i> Creators <i>✳</i> Coaching <i>✳</i> Podcasts <i>✳</i> Brands</p></div>
-    </section>
-    <section class="work-section section-shell section-pad" id="work">
-      <div class="section-heading">
-        <div><p class="eyebrow">01 / Selected work</p><h2>Good work<br><em>speaks.</em></h2></div>
-        <p class="section-aside">A selection of edits across healthcare and brand-led content. Press a frame to watch the full sample.</p>
+      <div class="section-shell strip-inner">
+        <span>BUILT FOR</span>
+        <p>Healthcare <i>✳</i> Creators <i>✳</i> Coaching <i>✳</i> Podcasts <i>✳</i> Brands</p>
       </div>
-      <div class="work-grid" id="workGrid"><!-- Portfolio cards are rendered from CONFIG.reels in main.js. --></div>
-      <div class="work-foot"><span>SELECTED PROJECTS</span><span>THREE EDITS / ONE STANDARD</span></div>
     </section>
+
+    <section class="work-section section-shell section-pad" id="work">
+      <div class="section-heading reveal">
+        <div><p class="eyebrow">01 / Selected work</p><h2>Good work<br><em>speaks.</em></h2></div>
+        <p class="section-aside">Three example formats. One considered finish. These original demo stills show the kind of stories we can shape.</p>
+      </div>
+      <div class="work-grid" id="workGrid" aria-live="polite">
+        <!-- Portfolio cards are rendered from CONFIG.reels in js/main.js. -->
+      </div>
+      <div class="work-foot"><span>THREE EXAMPLE FORMATS</span><span>ONE CONSIDERED FINISH</span></div>
+    </section>
+
+    <section class="comparison-section section-pad" id="comparison">
+      <div class="section-shell">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow">02 / The difference</p><h2>Raw in.<br><em>Ready out.</em></h2></div>
+          <p class="section-aside">A stronger cut is more than a filter. We refine the story, pacing, sound and colour. These stills are placeholders for client-supplied footage.</p>
+        </div>
+        <div class="comparison-grid">
+          <article class="comparison-card reveal">
+            <div class="comparison-media" data-video-placeholder>
+              <img src="assets/img/before-raw.webp" alt="Unfinished raw footage still of a misty mountain landscape" loading="lazy" decoding="async">
+              <div class="comparison-overlay">
+                <span class="comparison-state">RAW FOOTAGE</span>
+                <button class="placeholder-play" type="button" aria-label="Raw footage video placeholder"><span aria-hidden="true">▶</span></button>
+                <span class="placeholder-tag">CLIENT CLIP TO BE ADDED</span>
+              </div>
+            </div>
+            <div class="comparison-caption"><h3>Before</h3><p>Original camera footage</p></div>
+          </article>
+          <article class="comparison-card reveal">
+            <div class="comparison-media" data-video-placeholder>
+              <img src="assets/img/after-edited.webp" alt="Finished cinematic colour grade of a mountain landscape at sunset" loading="lazy" decoding="async">
+              <div class="comparison-overlay">
+                <span class="comparison-state">FINAL EDIT</span>
+                <button class="placeholder-play" type="button" aria-label="Final edit video placeholder"><span aria-hidden="true">▶</span></button>
+                <span class="placeholder-tag">CLIENT CLIP TO BE ADDED</span>
+              </div>
+            </div>
+            <div class="comparison-caption"><h3>After</h3><p>Colour, pace and sound — refined</p></div>
+          </article>
+        </div>
+        <p class="comparison-feedback" id="comparisonFeedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
     <section class="services-section section-pad" id="services">
       <div class="section-shell">
-        <div class="section-heading">
-          <div><p class="eyebrow">02 / What we do</p><h2>Editing with<br><em>intention.</em></h2></div>
+        <div class="section-heading reveal">
+          <div><p class="eyebrow">03 / What we do</p><h2>Editing with<br><em>intention.</em></h2></div>
           <p class="section-aside">Every cut has a job. We shape the pace, sound and visual language around the story you need to tell.</p>
         </div>
         <div class="service-list">
-          <article class="service-row"><span class="service-number">01</span><div><h3>Short-form video</h3><p>Reels, Shorts and vertical content built around a strong opening, clear pacing and readable captions.</p></div><span class="service-tag">9:16 / SOCIAL</span></article>
-          <article class="service-row"><span class="service-number">02</span><div><h3>YouTube editing</h3><p>Long-form storytelling, clean dialogue, purposeful B-roll, graphics and a consistent visual identity.</p></div><span class="service-tag">16:9 / LONG-FORM</span></article>
-          <article class="service-row"><span class="service-number">03</span><div><h3>Podcast clips</h3><p>Find the moments worth sharing and turn them into focused, platform-ready standalone clips.</p></div><span class="service-tag">CLIPS / MULTI-FORMAT</span></article>
-          <article class="service-row"><span class="service-number">04</span><div><h3>Ads &amp; brand content</h3><p>Product, service and campaign edits that keep the message clear and the brand consistent.</p></div><span class="service-tag">CAMPAIGNS / BRANDS</span></article>
+          <article class="service-row reveal"><span class="service-number">01</span><div><h3>Short-form video</h3><p>Reels, Shorts and vertical content built around a strong opening, clear pacing and readable captions.</p></div><span class="service-tag">9:16 / SOCIAL</span></article>
+          <article class="service-row reveal"><span class="service-number">02</span><div><h3>YouTube editing</h3><p>Long-form storytelling, clean dialogue, purposeful B-roll, graphics and a consistent visual identity.</p></div><span class="service-tag">16:9 / LONG-FORM</span></article>
+          <article class="service-row reveal"><span class="service-number">03</span><div><h3>Podcast clips</h3><p>Find the moments worth sharing and turn them into focused, platform-ready standalone clips.</p></div><span class="service-tag">CLIPS / MULTI-FORMAT</span></article>
+          <article class="service-row reveal"><span class="service-number">04</span><div><h3>Ads &amp; brand content</h3><p>Product, service and campaign edits that keep the message clear and the brand consistent.</p></div><span class="service-tag">CAMPAIGNS / BRANDS</span></article>
         </div>
       </div>
     </section>
+
     <section class="process-section section-shell section-pad" id="process">
-      <div class="section-heading">
-        <div><p class="eyebrow">03 / The process</p><h2>From raw<br>to <em>ready.</em></h2></div>
+      <div class="section-heading reveal">
+        <div><p class="eyebrow">04 / The process</p><h2>From raw<br>to <em>ready.</em></h2></div>
         <p class="section-aside">A straightforward workflow. Clear expectations, focused feedback and files prepared for publishing.</p>
       </div>
       <div class="process-grid">
-        <article class="process-step"><span>01</span><div class="step-line"></div><h3>Share the brief</h3><p>Send your footage, references, platform and deadline. We align on the direction before editing begins.</p></article>
-        <article class="process-step"><span>02</span><div class="step-line"></div><h3>Review the cut</h3><p>We shape the edit, then share a review version for your notes and feedback.</p></article>
-        <article class="process-step"><span>03</span><div class="step-line"></div><h3>Publish with confidence</h3><p>We apply the agreed revisions and deliver the final files in the required formats.</p></article>
+        <article class="process-step reveal"><span>01</span><div class="step-line"></div><h3>Share the brief</h3><p>Send your footage, references, platform and deadline. We align on the direction before editing begins.</p></article>
+        <article class="process-step reveal"><span>02</span><div class="step-line"></div><h3>Review the cut</h3><p>We shape the edit, then share a review version for your notes and feedback.</p></article>
+        <article class="process-step reveal"><span>03</span><div class="step-line"></div><h3>Publish with confidence</h3><p>We apply the agreed revisions and deliver the final files in the required formats.</p></article>
       </div>
     </section>
+
     <section class="pricing-section section-pad" id="pricing">
       <div class="section-shell">
-        <div class="section-heading">
-          <div><p class="eyebrow">04 / Working together</p><h2>Clear scope.<br><em>Clear pricing.</em></h2></div>
+        <div class="section-heading reveal">
+          <div><p class="eyebrow">05 / Working together</p><h2>Clear scope.<br><em>Clear pricing.</em></h2></div>
           <div class="currency-switch" role="group" aria-label="Choose pricing currency">
             <button type="button" class="currency-button is-active" data-currency="inr" aria-pressed="true">INR ₹</button>
             <button type="button" class="currency-button" data-currency="usd" aria-pressed="false">USD $</button>
           </div>
         </div>
-        <div class="test-edit-band" id="test-edit">
+        <div class="test-edit-band reveal" id="test-edit">
           <div><p class="eyebrow">START WITH ONE EDIT</p><h3>A paid test edit.</h3><p>Try the process with one piece of footage before choosing a monthly plan.</p></div>
-          <div class="test-price"><span class="price-value" id="testPrice">₹999</span><a class="button button-yellow" href="#contact">Book your test edit <span>↗</span></a></div>
+          <div class="test-price"><span class="price-value" id="testPrice">₹999</span><a class="button button-lime" href="#contact">Book your test edit <span aria-hidden="true">↗</span></a></div>
         </div>
-        <div class="plans-grid" id="plansGrid"><!-- Plan cards are rendered from CONFIG.plans in main.js. --></div>
+        <div class="plans-grid" id="plansGrid">
+          <!-- Plan cards are rendered from CONFIG.plans in js/main.js. -->
+        </div>
         <p class="pricing-note">Final scope and pricing are confirmed against your footage, deliverables and turnaround.</p>
       </div>
     </section>
+
     <section class="faq-section section-shell section-pad" id="faq">
       <div class="faq-layout">
-        <div><p class="eyebrow">05 / Good to know</p><h2>Questions,<br><em>answered.</em></h2><p class="faq-intro">Something more specific? Send your brief and we’ll take a look.</p><a class="text-link" href="#contact">Talk about your project ↗</a></div>
-        <div class="faq-list">
+        <div class="reveal"><p class="eyebrow">06 / Good to know</p><h2>Questions,<br><em>answered.</em></h2><p class="faq-intro">Something more specific? Send your brief and we’ll take a look.</p><a class="text-link" href="#contact">Talk about your project <span aria-hidden="true">↗</span></a></div>
+        <div class="faq-list reveal">
           <details><summary>What do you need to get started?<span>+</span></summary><p>Your footage, a short brief, any style references and the platform or format you need. A shared Drive link is usually enough.</p></details>
           <details><summary>Can you edit content for my industry?<span>+</span></summary><p>We work with healthcare, creators, coaches, podcasts and brands. Share an example of your content so we can assess the fit.</p></details>
           <details><summary>How do revisions work?<span>+</span></summary><p>We agree the revision scope with the project before work begins. Send consolidated notes against the review cut.</p></details>
@@ -119,38 +171,38 @@
         </div>
       </div>
     </section>
+
     <section class="contact-section section-pad" id="contact">
       <div class="section-shell contact-layout">
-        <div class="contact-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> 06 / Start a project</p>
+        <div class="contact-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> 07 / Start a project</p>
           <h2>Have footage?<br>Let's make it <em>work.</em></h2>
           <p>Tell us what you’re making. We’ll review the brief and get back to you about the next step.</p>
-          <div class="contact-direct"><span>Prefer email?</span><a id="emailLink" href="#contact">Contact details to be added ↗</a></div>
+          <div class="contact-direct"><span>Prefer email?</span><a id="emailLink" href="#contact">Add your email in CONFIG ↗</a></div>
         </div>
-        <form class="contact-form" id="contactForm" novalidate>
+        <form class="contact-form reveal" id="contactForm" novalidate>
           <div class="form-row"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required placeholder="Name"></div>
           <div class="form-row"><label for="contactMethod">Email or WhatsApp</label><input id="contactMethod" name="contact" required autocomplete="email" placeholder="Where can we reach you?"></div>
           <div class="form-row"><label for="contentLink">Link to your content <span>(optional)</span></label><input id="contentLink" name="contentLink" type="url" placeholder="Google Drive, YouTube or website link"></div>
           <div class="form-row"><label for="projectType">What do you need?</label><select id="projectType" name="projectType"><option value="Short-form video">Short-form video</option><option value="YouTube editing">YouTube editing</option><option value="Podcast clips">Podcast clips</option><option value="Ads and brand content">Ads and brand content</option><option value="Monthly editing">Monthly editing</option><option value="Not sure yet">Not sure yet</option></select></div>
           <div class="form-row"><label for="message">A little about the project</label><textarea id="message" name="message" rows="3" placeholder="What are you making, and what do you need edited?"></textarea></div>
-          <button class="button button-yellow form-submit" type="submit">Send project enquiry <span>↗</span></button>
+          <button class="button button-lime form-submit" type="submit">Send project enquiry <span aria-hidden="true">↗</span></button>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           <p class="form-privacy">Your details are used only to respond to this enquiry.</p>
         </form>
       </div>
     </section>
   </main>
+
   <footer class="site-footer">
     <div class="section-shell footer-main">
-      <a class="wordmark footer-wordmark" href="#top"><span data-brand>Cutwork</span><i>.</i></a>
+      <a class="brand footer-brand" href="#top"><img class="brand-mark" src="assets/img/cutwork-logo.webp" alt="" width="42" height="32"><span data-brand>Cutwork</span><i>.</i></a>
       <p>Good editing gets out of the way.<br>Great editing makes the story land.</p>
       <a class="footer-top" href="#top">BACK TO TOP ↑</a>
     </div>
     <div class="section-shell footer-bottom"><span>© <span id="year"></span> <span data-brand>Cutwork</span></span><span>VIDEO EDITING STUDIO · INDIA / WORLDWIDE</span></div>
   </footer>
-  <dialog class="video-dialog" id="videoDialog" aria-label="Selected work video">
-    <div class="dialog-bar"><span id="dialogTitle">Selected work</span><button class="dialog-close" id="dialogClose" type="button" aria-label="Close video">×</button></div>
-    <video id="dialogVideo" controls playsinline preload="none"></video>
-  </dialog>
+
+  <a class="whatsapp-float" id="whatsappFloat" href="#contact" aria-label="WhatsApp Cutwork — add number in CONFIG">WhatsApp <span aria-hidden="true">↗</span></a>
 </body>
 </html>
