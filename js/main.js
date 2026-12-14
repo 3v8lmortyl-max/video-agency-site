@@ -190,9 +190,12 @@ function setupTimecodeHover() {
 function setupContactLinks() {
   const email = $("#emailLink");
   const emailReady = CONFIG.brand.email && !CONFIG.brand.email.startsWith("REPLACE_");
+  const directLine = $(".contact-direct");
+  if (directLine) directLine.hidden = true;
   if (email && emailReady) {
     email.href = `mailto:${CONFIG.brand.email}`;
     email.textContent = CONFIG.brand.email;
+    if (directLine) directLine.hidden = false;
   }
 
   const whatsapp = $("#whatsappFloat");
@@ -203,6 +206,26 @@ function setupContactLinks() {
     whatsapp.rel = "noopener noreferrer";
     whatsapp.setAttribute("aria-label", "Contact Cutwork on WhatsApp");
   }
+}
+
+// The WhatsApp shortcut stays out of the way while the opening frame or intake is visible.
+function setupWhatsAppVisibility() {
+  const shortcut = $("#whatsappFloat");
+  const hero = $(".hero");
+  const contact = $("#contact");
+  if (!shortcut || !hero || !contact) return;
+
+  const sectionIsVisible = element => {
+    const rect = element.getBoundingClientRect();
+    return rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+  };
+  const update = () => {
+    shortcut.classList.toggle("is-obscured", sectionIsVisible(hero) || sectionIsVisible(contact));
+  };
+
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
 }
 
 function setupForm() {
@@ -281,6 +304,7 @@ function init() {
   setupGradeScrubber();
   setupTimecodeHover();
   setupContactLinks();
+  setupWhatsAppVisibility();
   setupForm();
 }
 
