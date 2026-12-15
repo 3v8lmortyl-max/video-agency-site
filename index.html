@@ -1436,6 +1436,103 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
   .lm-track { animation: none; } .lf-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
   .lm-item[aria-hidden="true"] { display: none; }
 }
+/* ===== Add-ons bento (Dec 15): tiles backed by real work, label on the tile, tap or hover for the one-line detail ===== */
+#addons .ab-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 150px; gap: 12px; margin-top: 28px; }
+#addons .ab-tile { position: relative; margin: 0; border-radius: var(--r-tile, 12px); overflow: hidden; background: #FFFFFF; box-shadow: 0 0 0 1.5px rgba(22,19,15,.14); }
+#addons .ab-xl { grid-column: span 2; grid-row: span 2; }
+#addons .ab-tall { grid-row: span 2; }
+#addons .ab-tile summary { list-style: none; cursor: pointer; position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; }
+#addons .ab-tile summary::-webkit-details-marker { display: none; }
+#addons .ab-tile summary:focus-visible { outline: 3px solid var(--yellow); outline-offset: -3px; }
+#addons .ab-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+#addons .ab-img summary::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(22,19,15,0) 38%, rgba(22,19,15,.82) 100%); }
+#addons .ab-body { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 6px; }
+#addons .ab-ic { width: 26px; height: 26px; color: var(--ink); }
+#addons .ab-img .ab-ic { display: none; }
+#addons .ab-label { font-size: 17px; line-height: 1.2; font-weight: 700; color: var(--ink); }
+#addons .ab-img .ab-label { color: #FBFAF6; font-size: 20px; }
+#addons .ab-xl .ab-label { font-size: 26px; }
+#addons .ab-line { display: block; max-height: 0; opacity: 0; overflow: hidden; font-size: 14px; line-height: 1.4; color: #5d564b; transition: max-height .3s ease, opacity .3s ease; }
+#addons .ab-img .ab-line { color: rgba(251,250,246,.88); }
+#addons .ab-tile[open] .ab-line { max-height: 5em; opacity: 1; }
+#addons .ab-plus { position: absolute; top: 12px; right: 12px; z-index: 2; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--yellow); color: var(--ink); font: 700 16px/1 var(--body, sans-serif); transition: transform .25s ease; }
+#addons .ab-tile[open] .ab-plus { transform: rotate(45deg); }
+#addons .ab-plain summary { justify-content: space-between; }
+#addons .ab-plain .ab-body { margin-top: auto; }
+#addons .ab-note { display: flex; align-items: center; padding: 16px; font-size: 14px; line-height: 1.45; color: #5d564b; background: transparent; box-shadow: inset 0 0 0 1.5px rgba(22,19,15,.14); }
+@media (hover: hover) and (pointer: fine) {
+  #addons .ab-tile:hover .ab-line { max-height: 5em; opacity: 1; }
+  #addons .ab-img:hover .ab-media { transform: scale(1.05); }
+  #addons .ab-plain:hover { box-shadow: 0 0 0 2px var(--ink); }
+}
+@media (max-width: 820px) {
+  #addons .ab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 112px; gap: 10px; }
+  #addons .ab-tile summary { padding: 13px; }
+  #addons .ab-label { font-size: 15px; }
+  #addons .ab-img .ab-label { font-size: 16px; }
+  #addons .ab-xl .ab-label { font-size: 22px; }
+  #addons .ab-ic { width: 22px; height: 22px; }
+  #addons .ab-line { font-size: 13px; }
+  #addons .ab-note { grid-column: span 2; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { #addons .ab-media, #addons .ab-line, #addons .ab-plus { transition: none; } }
+
+/* ===== Plan meters (Dec 15): the depth dots become a filled 3-step meter, in the table and the key ===== */
+.matrix-level { gap: 3px !important; }
+.matrix-level i { width: 14px !important; height: 6px !important; flex: 0 0 14px !important; border: 0 !important; border-radius: 3px !important; background: rgba(22,19,15,.16) !important; }
+.matrix-level.level-1 i:nth-child(-n+1), .matrix-level.level-2 i:nth-child(-n+2), .matrix-level.level-3 i:nth-child(-n+3) { background: var(--ink) !important; }
+@media (max-width: 820px) { .matrix-level i { width: 10px !important; flex-basis: 10px !important; height: 5px !important; } }
+
+/* ===== Plan cards on phones (Dec 15): three swipeable cards built from the comparison table ===== */
+.pc-wrap { display: none; }
+@media (max-width: 820px) {
+  .pc-wrap { display: block; margin-top: 22px; }
+  .pc-wrap ~ #comparison-matrix, .pc-on #comparison-matrix, .pc-on .matrix-key, .pc-on #compare-all-toggle { display: none !important; }
+  .pc-deck { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 10px; margin-inline: -2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .pc-deck::-webkit-scrollbar { display: none; }
+  .pc-card { flex: 0 0 86%; scroll-snap-align: start; border-radius: 18px; padding: 20px 18px 18px; background: #FFFFFF; box-shadow: 0 0 0 1.5px rgba(22,19,15,.16); color: var(--ink); }
+  .pc-card.pc-prem { background: #16130F; color: #FBFAF6; box-shadow: 0 0 0 2px var(--yellow); }
+  .pc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .pc-no { font: 600 11px/1 var(--mono); letter-spacing: .08em; color: #8a8173; }
+  .pc-prem .pc-no { color: var(--yellow); }
+  .pc-name { margin: 6px 0 16px; font-size: 24px; line-height: 1.1; font-weight: 700; }
+  .pc-month { display: grid; gap: 12px; padding: 14px; border-radius: 14px; background: #F5F3EE; }
+  .pc-prem .pc-month { background: rgba(251,250,246,.08); }
+  .pc-stat { display: grid; grid-template-columns: 54px 1fr; align-items: center; gap: 12px; }
+  .pc-num { font-size: 30px; line-height: 1; font-weight: 800; letter-spacing: -.02em; }
+  .pc-cap { font-size: 12px; color: #6f675b; margin-top: 3px; }
+  .pc-prem .pc-cap { color: rgba(251,250,246,.65); }
+  .pc-vis { display: flex; flex-wrap: wrap; gap: 4px; }
+  .pc-post { width: 11px; height: 11px; border-radius: 2px; background: var(--ink); }
+  .pc-prem .pc-post { background: var(--yellow); }
+  .pc-reel { width: 10px; height: 17px; border-radius: 3px; border: 1.5px solid currentColor; position: relative; }
+  .pc-reel::after { content: ""; position: absolute; left: 3px; top: 4.5px; border-left: 4px solid currentColor; border-top: 2.5px solid transparent; border-bottom: 2.5px solid transparent; }
+  .pc-plat { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 8px; background: #FFFFFF; box-shadow: 0 0 0 1.5px rgba(22,19,15,.16); }
+  .pc-prem .pc-plat { background: rgba(251,250,246,.12); box-shadow: none; }
+  .pc-plat svg { width: 15px; height: 15px; }
+  .pc-shoot { font-size: 14px; font-weight: 600; }
+  .pc-shoot.pc-none { color: #8a8173; font-weight: 500; }
+  .pc-feats { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 0; }
+  .pc-feat { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 11px 0; border-top: 1px solid rgba(22,19,15,.1); }
+  .pc-prem .pc-feat { border-top-color: rgba(251,250,246,.12); }
+  .pc-feat b { font-size: 14px; font-weight: 600; }
+  .pc-feat small { grid-column: 1 / -1; font-size: 12.5px; line-height: 1.4; color: #6f675b; }
+  .pc-prem .pc-feat small { color: rgba(251,250,246,.65); }
+  .pc-meter { display: inline-flex; gap: 3px; align-self: center; }
+  .pc-meter i { width: 14px; height: 6px; border-radius: 3px; background: rgba(22,19,15,.16); }
+  .pc-meter i.on { background: var(--ink); }
+  .pc-prem .pc-meter i { background: rgba(251,250,246,.2); }
+  .pc-prem .pc-meter i.on { background: var(--yellow); }
+  .pc-feat.pc-extra { display: none; }
+  .pc-card.pc-all .pc-feat.pc-extra { display: grid; }
+  .pc-more { margin-top: 12px; width: 100%; min-height: 42px; border-radius: 999px; border: 1.5px solid currentColor; background: transparent; color: inherit; font: 600 13px/1 var(--body, sans-serif); }
+  .pc-miss { margin: 10px 0 0; font-size: 12.5px; color: #8a8173; }
+  .pc-prem .pc-miss { color: rgba(251,250,246,.55); }
+  .pc-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+  .pc-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(22,19,15,.2); transition: width .25s ease, background .25s ease; }
+  .pc-dots i.on { width: 20px; border-radius: 4px; background: var(--ink); }
+  .pc-hint { margin: 0 0 4px; font-size: 13px; color: #6f675b; }
+}
 </style>
 
 </head>
@@ -3343,240 +3440,21 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 </span>
 </div>
 <div aria-hidden="true" class="ad-marquee"><div class="ad-mq-line"><span>Brand identity</span><i>&#10022;</i><span>Websites</span><i>&#10022;</i><span>Photoshoots</span><i>&#10022;</i><span>Videography</span><i>&#10022;</i><span>Video editing</span><i>&#10022;</i><span>Graphic design</span><i>&#10022;</i><span>SEO</span><i>&#10022;</i><span>Google Ads</span><i>&#10022;</i><span>Meta Ads</span><i>&#10022;</i><span>Logos</span><i>&#10022;</i><span>Influencers</span><i>&#10022;</i><span>Social audit</span><i>&#10022;</i><span>Brand identity</span><i>&#10022;</i><span>Websites</span><i>&#10022;</i><span>Photoshoots</span><i>&#10022;</i><span>Videography</span><i>&#10022;</i><span>Video editing</span><i>&#10022;</i><span>Graphic design</span><i>&#10022;</i><span>SEO</span><i>&#10022;</i><span>Google Ads</span><i>&#10022;</i><span>Meta Ads</span><i>&#10022;</i><span>Logos</span><i>&#10022;</i><span>Influencers</span><i>&#10022;</i><span>Social audit</span><i>&#10022;</i></div><div class="ad-mq-line ad-mq-rev"><span>Brand identity</span><i>&#10022;</i><span>Websites</span><i>&#10022;</i><span>Photoshoots</span><i>&#10022;</i><span>Videography</span><i>&#10022;</i><span>Video editing</span><i>&#10022;</i><span>Graphic design</span><i>&#10022;</i><span>SEO</span><i>&#10022;</i><span>Google Ads</span><i>&#10022;</i><span>Meta Ads</span><i>&#10022;</i><span>Logos</span><i>&#10022;</i><span>Influencers</span><i>&#10022;</i><span>Social audit</span><i>&#10022;</i><span>Brand identity</span><i>&#10022;</i><span>Websites</span><i>&#10022;</i><span>Photoshoots</span><i>&#10022;</i><span>Videography</span><i>&#10022;</i><span>Video editing</span><i>&#10022;</i><span>Graphic design</span><i>&#10022;</i><span>SEO</span><i>&#10022;</i><span>Google Ads</span><i>&#10022;</i><span>Meta Ads</span><i>&#10022;</i><span>Logos</span><i>&#10022;</i><span>Influencers</span><i>&#10022;</i><span>Social audit</span><i>&#10022;</i></div></div>
-<div class="addon-grid ad-live">
-<details class="addon-tile">
-<summary>
-<svg>
-<use href="#i-brand">
-</use>
-</svg>
-<span>
-        Brand identity
-        <br/>
-        &amp; kit
-       </span>
-<b>
-        +
-       </b>
-</summary>
-<p>
-       Logo, typography, colour palette and brand guidelines.
-      </p>
-</details>
-<details class="addon-tile">
-<summary>
-<svg>
-<use href="#i-web">
-</use>
-</svg>
-<span>
-        Website
-        <br/>
-        development
-       </span>
-<b>
-        +
-       </b>
-</summary>
-<p>
-       Business, portfolio and e-commerce websites.
-      </p>
-</details>
-<details class="addon-tile">
-<summary>
-<svg>
-<use href="#i-shoot">
-</use>
-</svg>
-<span>
-        Professional
-        <br/>
-        photoshoot
-       </span>
-<b>
-        +
-       </b>
-</summary>
-<p>
-       Product, corporate and brand photography.
-      </p>
-</details>
-<details class="addon-tile">
-<summary>
-<svg>
-<use href="#i-camera">
-</use>
-</svg>
-<span>
-        Professional
-        <br/>
-        videography
-       </span>
-<b>
-        +
-       </b>
-</summary>
-<p>
-       Brand films, promotional and commercial shoots.
-      </p>
-</details>
-<details class="addon-tile">
-<summary>
-<svg>
-<use href="#i-cinema">
-</use>
-</svg>
-<span>
-        Video
-        <br/>
-        editing
-       </span>
-<b>
-        +
-       </b>
-</summary>
-<p>
-       Reels, ads, promotional and cinematic videos.
-      </p>
-</details>
-<details class="addon-tile">
-<summary>
-<svg>
-<use href="#i-design">
-</use>
-</svg><span>
-        Graphic
-        <br/>
-        designing
-       </span>
-<b>
-        +
-       </b>
-</summary>
-<p>
-       Brochures, flyers, posters and marketing creatives.
-      </p>
-</details>
-<details class="addon-tile">
-<summary>
-<svg>
-<use href="#i-search">
-</use>
-</svg>
-<span>
-        SEO
-        <br/>
-        services
-       </span>
-<b>
-        +
-       </b>
-</summary>
-<p>
-       Dedicated SEO and website ranking services.
-      </p>
-</details>
-<details class="addon-tile">
-<summary>
-<svg>
-<use href="#i-google">
-</use>
-</svg>
-<span>
-        Google
-        <br/>
-        Ads
-       </span>
-<b>
-        +
-       </b>
-</summary>
-<p>
-       Search, display and YouTube advertising.
-      </p>
-</details>
-<details class="addon-tile">
-<summary>
-<svg>
-<use href="#i-ad">
-</use>
-</svg>
-<span>
-        Meta
-        <br/>
-        Ads
-       </span>
-<b>
-        +
-       </b>
-</summary>
-<p>
-       Dedicated paid advertising campaigns.
-      </p>
-</details>
-<details class="addon-tile">
-<summary>
-<svg aria-label="Pen nib drawing a curve" class="addon-icon addon-icon-pen-nib" focusable="false" role="img" viewbox="0 0 24 24">
-<path d="M4 19.5C7.4 17.8 9 15.2 11.7 12.5L19 5.2 15.8 2 8.5 9.3C5.8 12 3.2 13.6 1.5 17Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
-</path>
-<path d="M12.8 5 16 8.2M4 19.5l4.8-1.1-3.7-3.7Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
-</path>
-</svg>
-<span>
-        Logo
-        <br/>
-        designing
-       </span>
-<b>
-        +
-       </b>
-</summary>
-<p>
-       Custom logo concepts and design.
-      </p>
-</details>
-<details class="addon-tile">
-<summary>
-<svg>
-<use href="#i-influencer">
-</use>
-</svg>
-<span>
-        Influencer
-        <br/>
-        marketing
-       </span>
-<b>
-        +
-       </b>
-</summary>
-<p>
-       Influencer identification and campaign coordination.
-      </p>
-</details>
-<details class="addon-tile">
-<summary>
-<svg>
-<use href="#i-audit">
-</use>
-</svg>
-<span>
-        Social media
-        <br/>
-        audit
-       </span>
-<b>
-        +
-       </b>
-</summary>
-<p>
-       Account analysis and improvement recommendations.
-      </p>
-</details>
+<div class="ab-grid">
+<details class="ab-tile ab-img ab-xl"><summary><img class="ab-media" alt="" decoding="async" loading="lazy" src="assets/img/rows/branding-b2.webp"/><span class="ab-body"><svg aria-hidden="true" class="ab-ic"><use href="#i-brand"></use></svg><strong class="ab-label">Brand identity &amp; kit</strong><span class="ab-line">Logo, typography, colour palette and brand guidelines.</span></span><b aria-hidden="true" class="ab-plus">+</b></summary></details>
+<details class="ab-tile ab-img ab-tall"><summary><img class="ab-media" alt="" decoding="async" loading="lazy" src="assets/img/wall/sm/panel13.webp"/><span class="ab-body"><svg aria-hidden="true" class="ab-ic"><use href="#i-logo"></use></svg><strong class="ab-label">Logo designing</strong><span class="ab-line">Custom logo concepts and design.</span></span><b aria-hidden="true" class="ab-plus">+</b></summary></details>
+<details class="ab-tile ab-img ab-tall"><summary><img class="ab-media" alt="" decoding="async" loading="lazy" src="assets/img/wall/sm/panel14.webp"/><span class="ab-body"><svg aria-hidden="true" class="ab-ic"><use href="#i-design"></use></svg><strong class="ab-label">Graphic designing</strong><span class="ab-line">Brochures, flyers, posters and marketing creatives.</span></span><b aria-hidden="true" class="ab-plus">+</b></summary></details>
+<details class="ab-tile ab-img ab-tall"><summary><img class="ab-media" alt="" decoding="async" loading="lazy" src="assets/img/rows/branding-b4.webp"/><span class="ab-body"><svg aria-hidden="true" class="ab-ic"><use href="#i-camera"></use></svg><strong class="ab-label">Professional photoshoot</strong><span class="ab-line">Product, corporate and brand photography.</span></span><b aria-hidden="true" class="ab-plus">+</b></summary></details>
+<details class="ab-tile ab-img ab-tall"><summary><img class="ab-media" alt="" decoding="async" loading="lazy" src="assets/img/wall/sm/panel16.webp"/><span class="ab-body"><svg aria-hidden="true" class="ab-ic"><use href="#i-ad"></use></svg><strong class="ab-label">Meta Ads</strong><span class="ab-line">Dedicated paid advertising campaigns.</span></span><b aria-hidden="true" class="ab-plus">+</b></summary></details>
+<details class="ab-tile ab-plain"><summary><span class="ab-body"><svg aria-hidden="true" class="ab-ic"><use href="#i-web"></use></svg><strong class="ab-label">Website development</strong><span class="ab-line">Business, portfolio and e-commerce websites.</span></span><b aria-hidden="true" class="ab-plus">+</b></summary></details>
+<details class="ab-tile ab-plain"><summary><span class="ab-body"><svg aria-hidden="true" class="ab-ic"><use href="#i-cinema"></use></svg><strong class="ab-label">Video editing</strong><span class="ab-line">Reels, ads, promotional and cinematic videos.</span></span><b aria-hidden="true" class="ab-plus">+</b></summary></details>
+<details class="ab-tile ab-plain"><summary><span class="ab-body"><svg aria-hidden="true" class="ab-ic"><use href="#i-video"></use></svg><strong class="ab-label">Professional videography</strong><span class="ab-line">Brand films, promotional and commercial shoots.</span></span><b aria-hidden="true" class="ab-plus">+</b></summary></details>
+<details class="ab-tile ab-plain"><summary><span class="ab-body"><svg aria-hidden="true" class="ab-ic"><use href="#i-search"></use></svg><strong class="ab-label">SEO services</strong><span class="ab-line">Dedicated SEO and website ranking services.</span></span><b aria-hidden="true" class="ab-plus">+</b></summary></details>
+<details class="ab-tile ab-plain"><summary><span class="ab-body"><svg aria-hidden="true" class="ab-ic"><use href="#i-google"></use></svg><strong class="ab-label">Google Ads</strong><span class="ab-line">Search, display and YouTube advertising.</span></span><b aria-hidden="true" class="ab-plus">+</b></summary></details>
+<details class="ab-tile ab-plain"><summary><span class="ab-body"><svg aria-hidden="true" class="ab-ic"><use href="#i-influencer"></use></svg><strong class="ab-label">Influencer marketing</strong><span class="ab-line">Influencer identification and campaign coordination.</span></span><b aria-hidden="true" class="ab-plus">+</b></summary></details>
+<details class="ab-tile ab-plain"><summary><span class="ab-body"><svg aria-hidden="true" class="ab-ic"><use href="#i-audit"></use></svg><strong class="ab-label">Social media audit</strong><span class="ab-line">Account analysis and improvement recommendations.</span></span><b aria-hidden="true" class="ab-plus">+</b></summary></details>
+<p class="ab-tile ab-note addon-note">Add-ons are purchased separately; not included in monthly packages unless specifically mentioned.</p>
 </div>
-<p class="addon-note">
-     Add-ons are purchased separately; not included in monthly packages unless specifically mentioned.
-    </p>
 </section>
 <section aria-labelledby="brand-kit-title" class="brand-kit section-wrap section-space" id="brand-kit">
 <div class="brand-kit-heading">
@@ -4410,5 +4288,56 @@ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIn
 ps.forEach(function(p){p.classList.add('gc-pre');io.observe(p);});
 setTimeout(function(){document.querySelectorAll('.gc-pre').forEach(function(p){var r=p.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){p.classList.remove('gc-pre');}});},2500);
 })();</script>
+<script>
+/* Plan cards on phones: built from the comparison table, so every number and wording stays exactly as in the table. */
+(function(){
+var m=document.getElementById('comparison-matrix');if(!m)return;
+var names=['basic','standard','premium'].map(function(k){var h=document.getElementById('tier-'+k+'-title');return h?h.textContent.replace(/\s+/g,' ').trim():k;});
+var rows=[].slice.call(m.querySelectorAll('.matrix-row:not(.matrix-head)')).map(function(r){
+  var svc=r.querySelector('.matrix-service');var cells=[].slice.call(r.querySelectorAll('.matrix-value'));
+  return {name:svc?svc.textContent.replace(/\s+/g,' ').trim():'',extra:r.classList.contains('matrix-extra'),cells:cells.map(function(c){
+    var t=c.querySelector('[title]');var lv=c.querySelector('.matrix-level');var lvl=0;if(lv){var mm=lv.className.match(/level-(\d)/);lvl=mm?+mm[1]:0;}
+    var txt=c.textContent.replace(/\s+/g,' ').trim();var title=t?t.getAttribute('title'):'';
+    var none=/^[—–-]$/.test(txt)||/not included|no content shoots/i.test(title);
+    return {txt:txt,title:title,lvl:lvl,none:none};})};});
+if(rows.length<5)return;
+function esc(x){var d=document.createElement('div');d.textContent=x;return d.innerHTML;}
+function find(re){for(var i=0;i<rows.length;i++)if(re.test(rows[i].name))return rows[i];return null;}
+var plat=find(/platform/i),posts=find(/static|carousel/i),reels=find(/reel|video/i),shoots=find(/shoot/i);
+var hero=[plat,posts,reels,shoots];
+var IC={instagram:'i-instagram',facebook:'i-facebook',linkedin:'i-linkedin',youtube:'i-youtube'};
+var wrap=document.createElement('div');wrap.className='pc-wrap';
+var html='<p class="pc-hint">Swipe to compare the three plans.</p><div class="pc-deck" role="list">';
+for(var t=0;t<3;t++){
+  var prem=t===2;html+='<article class="pc-card'+(prem?' pc-prem':'')+'" role="listitem" aria-label="'+esc(names[t])+'">';
+  html+='<div class="pc-top"><span class="pc-no">0'+(t+1)+' / '+['BASIC','STANDARD','PREMIUM'][t]+'</span></div><h4 class="pc-name">'+esc(names[t])+'</h4><div class="pc-month">';
+  if(plat){var c=plat.cells[t];var n=parseInt(c.txt,10)||0;var icons='';Object.keys(IC).forEach(function(k){if(new RegExp(k,'i').test(c.title))icons+='<span class="pc-plat" title="'+k+'"><svg aria-hidden="true"><use href="#'+IC[k]+'"></use></svg></span>';});
+    html+='<div class="pc-stat"><div><div class="pc-num">'+esc(c.txt)+'</div></div><div><div class="pc-vis">'+icons+'</div><div class="pc-cap">'+esc(c.title)+'</div></div></div>';}
+  if(posts){var c2=posts.cells[t];var n2=parseInt(c2.txt,10)||0;var v='';for(var i=0;i<n2;i++)v+='<i class="pc-post"></i>';
+    html+='<div class="pc-stat"><div class="pc-num">'+esc(c2.txt)+'</div><div><div class="pc-vis" aria-hidden="true">'+v+'</div><div class="pc-cap">'+esc(c2.title)+'</div></div></div>';}
+  if(reels){var c3=reels.cells[t];var n3=parseInt(c3.txt,10)||0;var v3='';for(var j=0;j<n3;j++)v3+='<i class="pc-reel"></i>';
+    html+='<div class="pc-stat"><div class="pc-num">'+esc(c3.txt)+'</div><div><div class="pc-vis" aria-hidden="true">'+v3+'</div><div class="pc-cap">'+esc(c3.title)+'</div></div></div>';}
+  if(shoots){var c4=shoots.cells[t];
+    html+='<div class="pc-stat"><div class="pc-plat" aria-hidden="true"><svg><use href="#i-camera"></use></svg></div><div class="pc-shoot'+(c4.none?' pc-none':'')+'">'+esc(c4.title||c4.txt)+'</div></div>';}
+  html+='</div><ul class="pc-feats">';
+  var extraCount=0,miss=0;
+  rows.forEach(function(r){if(hero.indexOf(r)>-1)return;var c=r.cells[t];if(c.none){miss++;return;}
+    var meter='<span class="pc-meter" aria-label="Depth '+c.lvl+' of 3">'+[1,2,3].map(function(k){return '<i'+(k<=c.lvl?' class="on"':'')+'></i>';}).join('')+'</span>';
+    if(r.extra)extraCount++;
+    html+='<li class="pc-feat'+(r.extra?' pc-extra':'')+'"><b>'+esc(r.name)+'</b>'+(c.lvl?meter:'<span></span>')+'<small>'+esc(c.title||c.txt)+'</small></li>';});
+  html+='</ul>';
+  if(extraCount)html+='<button class="pc-more" type="button" aria-expanded="false">Show '+extraCount+' more included</button>';
+  if(miss)html+='<p class="pc-miss">'+miss+' services from the bigger plans are not in this one.</p>';
+  html+='</article>';
+}
+html+='</div><div class="pc-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>';
+wrap.innerHTML=html;
+m.parentNode.insertBefore(wrap,m);
+var sec=m.closest('section')||m.parentNode;sec.classList.add('pc-on');
+[].forEach.call(wrap.querySelectorAll('.pc-more'),function(b){var n=b.textContent;b.addEventListener('click',function(){var card=b.closest('.pc-card');var on=card.classList.toggle('pc-all');b.setAttribute('aria-expanded',String(on));b.textContent=on?'Show fewer':n;});});
+var deck=wrap.querySelector('.pc-deck'),dots=[].slice.call(wrap.querySelectorAll('.pc-dots i')),cards=[].slice.call(deck.children);
+deck.addEventListener('scroll',function(){var x=deck.scrollLeft,best=0,bd=1e9;cards.forEach(function(c,i){var d=Math.abs(c.offsetLeft-deck.offsetLeft-x);if(d<bd){bd=d;best=i;}});dots.forEach(function(d,i){d.classList.toggle('on',i===best);});},{passive:true});
+})();
+</script>
 </body>
 </html>
