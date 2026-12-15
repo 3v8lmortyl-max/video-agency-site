@@ -1167,7 +1167,7 @@ main > .section-space > .section-heading, main > .section-space > .package-headi
 .services-grid { border-radius: var(--r-tile); overflow: hidden; background: var(--paper); }
 /* work rows */
 .wr-stats { margin: 0 0 var(--pad-panel); padding: 0; border: 2px solid var(--ink); border-radius: var(--r-tile); overflow: hidden; gap: 2px; background: var(--ink); }
-.wr-stat { padding: 18px 20px; border: 0; background: var(--paper); }
+.wr-stat { padding: 18px 20px !important; border: 0 !important; background: var(--paper); }
 .wr-row + .wr-row { margin-top: 0; }
 .wr-row { padding-block: 22px 4px; border-top: 2px solid var(--ink); margin-inline: calc(-1 * var(--pad-panel)); padding-inline: var(--pad-panel); }
 .wr-row:first-of-type { border-top: 0; padding-top: 0; }
@@ -1188,8 +1188,8 @@ main > .section-space > .section-heading, main > .section-space > .package-headi
 .matrix-footnotes span::before { content: "*"; color: var(--ink); font-weight: 800; }
 /* add-ons */
 .ad-marquee { margin-inline: calc(-1 * var(--pad-panel)); margin-top: calc(-1 * var(--pad-panel)); margin-bottom: var(--pad-panel); border-bottom: 2px solid var(--ink); }
-.addon-grid { border: 2px solid var(--ink) !important; border-radius: var(--r-tile); overflow: hidden; gap: 2px; background: var(--ink); }
-.addon-tile { border: 0 !important; }
+.addon-grid { border: 2px solid var(--ink) !important; border-radius: var(--r-tile); overflow: hidden; gap: 0; background: var(--paper); }
+.addon-tile { border: 0 !important; border-right: 2px solid var(--ink) !important; border-bottom: 2px solid var(--ink) !important; margin: 0 -2px -2px 0; }
 .addon-tile p { font-size: 12px !important; }
 .addon-note { margin-top: 14px !important; font-size: 11px !important; }
 /* brand kit: clean bento, no holes, no tilt */
