@@ -1324,6 +1324,23 @@ main > #work-rows .wr-row { margin-inline: calc(-1 * max(var(--pad-panel), calc(
   #top.lw .lw-sub { font-size: 15px !important; line-height: 1.45; }
   #top.lw .lw-copy { padding: 18px 18px 20px !important; }
 }
+/* ===== Hero: one piece again. The wall fills the hero, the text sits on it over a soft cream fade ===== */
+#top.lw { display: block !important; height: calc(100svh - var(--lw-hdr, 0px)) !important; min-height: 560px !important; max-height: 920px !important; padding: 0 !important; background: #FBFAF6 !important; border-bottom: 2px solid var(--ink); }
+#top.lw .lw-stage { position: absolute !important; inset: 0 !important; height: auto !important; min-height: 0 !important; max-height: none !important; border: 0 !important; border-radius: 0 !important; background: #FBFAF6 !important; }
+#top.lw .lw-wall { width: 150% !important; height: 175% !important; gap: 18px !important; }
+#top.lw .lw-col { width: min(22vw, 300px) !important; gap: 18px !important; }
+#top.lw .lw-veil { display: block !important; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 1 !important;
+  background: linear-gradient(90deg, rgba(251,250,246,.97) 0%, rgba(251,250,246,.94) 34%, rgba(251,250,246,.6) 50%, rgba(251,250,246,0) 64%) !important; }
+#top.lw .lw-copy { position: absolute !important; z-index: 2; left: max(5vw, calc((100vw - var(--content)) / 2)) !important; top: 50% !important; right: auto !important; bottom: auto !important; transform: translateY(-50%) !important; width: min(600px, 46vw); padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; display: block !important; }
+#top.lw h1 { font-size: clamp(44px, 4.6vw, 80px) !important; }
+@media (max-width: 820px) {
+  #top.lw { min-height: 540px !important; max-height: none !important; }
+  #top.lw .lw-col { width: 36vw !important; gap: 12px !important; }
+  #top.lw .lw-wall { gap: 12px !important; width: 160% !important; height: 150% !important; }
+  #top.lw .lw-veil { background: linear-gradient(180deg, rgba(251,250,246,0) 22%, rgba(251,250,246,.86) 44%, rgba(251,250,246,.97) 56%, rgba(251,250,246,.98) 100%) !important; }
+  #top.lw .lw-copy { left: 20px !important; right: 20px !important; top: auto !important; bottom: 26px !important; transform: none !important; width: auto; }
+  #top.lw h1 { font-size: clamp(34px, 9.4vw, 52px) !important; }
+}
 </style>
 
 </head>
