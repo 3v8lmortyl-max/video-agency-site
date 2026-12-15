@@ -786,6 +786,42 @@ html { max-width: 100%; overflow-x: hidden; }
 .brand-kit-footer { background: linear-gradient(var(--yellow), var(--yellow)) left / 10px 100% no-repeat, var(--paper); padding-left: 24px; }
 .addon-tile:hover, .addon-tile[open] { background: linear-gradient(var(--yellow), var(--yellow)) left / 6px 100% no-repeat, var(--cream); }
 
+
+/* Work rows: sideways-scrolling strips of real work, one per service */
+.work-rows .section-heading { margin-bottom: 6px; }
+.wr-row { margin-top: 30px; }
+.wr-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.wr-head h3 { margin: 0; font: 800 clamp(22px, 2.5vw, 30px)/1 var(--display); letter-spacing: -.035em; }
+.wr-tools { display: flex; align-items: center; gap: 8px; }
+.wr-chip { padding: 6px 10px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--yellow); font: 600 9px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+.wr-arrow { width: 38px; height: 38px; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); color: var(--ink); font: 600 17px/1 var(--body); cursor: pointer; transition: background .2s ease; }
+.wr-arrow:hover { background: var(--yellow); }
+.wr-track { display: flex; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 14px; padding: 22px 14px 28px; margin-inline: -14px; scrollbar-width: none; }
+.wr-track::-webkit-scrollbar { display: none; }
+.wr-track:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.wr-card { --h: 320px; position: relative; flex: 0 0 auto; height: var(--h); aspect-ratio: 2 / 3; margin: 0; overflow: hidden; border: 2px solid var(--ink); border-radius: 14px; background: var(--paper); scroll-snap-align: start; transition: transform .38s cubic-bezier(.2,.8,.2,1), box-shadow .38s ease; }
+.wr-card.is-square { aspect-ratio: 1 / 1; }
+.wr-card img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.wr-card.is-logo { background: #FFFFFF; }
+.wr-card.is-logo img { object-fit: contain; padding: 16% 14% 30%; }
+.wr-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 44px 14px 12px; color: #FFFFFF; background: linear-gradient(transparent, rgba(22,19,15,.9)); transform: translateY(101%); transition: transform .38s cubic-bezier(.2,.8,.2,1); }
+.wr-cap span { display: block; margin-bottom: 4px; color: var(--yellow); font: 600 9px/1.2 var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+.wr-cap b { display: block; font: 700 16px/1.1 var(--display); letter-spacing: -.02em; }
+.wr-card.is-logo .wr-cap { transform: none; padding-top: 14px; color: var(--ink); background: none; border-top: 1.5px solid var(--ink); }
+.wr-card.is-logo .wr-cap span { color: var(--muted); }
+@media (hover: hover) {
+  .wr-card:hover { z-index: 2; transform: scale(1.07); box-shadow: 6px 6px 0 var(--ink); }
+  .wr-card:hover .wr-cap { transform: none; }
+}
+@media (hover: none) { .wr-cap { transform: none; padding-top: 30px; } }
+@media (max-width: 720px) {
+  .wr-card { --h: 250px; }
+  .wr-arrow { display: none; }
+  .wr-track { gap: 12px; padding-top: 14px; padding-bottom: 18px; }
+  .wr-head h3 { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .wr-card, .wr-cap { transition: none; } }
+
 /* Living Wall v2 hero (scoped to #top) */
 #top.lw{position:relative;height:calc(100svh - var(--lw-hdr,0px));min-height:560px;overflow:hidden;background:#FBFAF6;color:#14110D;font-family:Geist,system-ui,sans-serif;cursor:none}
 #top.lw *{box-sizing:border-box}
@@ -1342,6 +1378,73 @@ html { max-width: 100%; overflow-x: hidden; }
        </span>
 </a>
 </article>
+</div>
+</section>
+<section aria-labelledby="work-rows-title" class="work-rows section-wrap section-space" id="work-rows">
+<div class="section-heading">
+<p class="section-kicker">
+      Work by service
+     </p>
+<h2 id="work-rows-title">
+      Real work, row by row.
+     </h2>
+</div>
+<div class="wr-row" data-row="branding">
+<div class="wr-head"><h3>Branding &amp; Identity</h3><div class="wr-tools"><span class="wr-chip">5 pieces</span><button aria-label="Scroll Branding &amp; Identity left" class="wr-arrow" data-dir="-1" type="button">&#8592;</button><button aria-label="Scroll Branding &amp; Identity right" class="wr-arrow" data-dir="1" type="button">&#8594;</button></div></div>
+<div aria-label="Branding &amp; Identity work" class="wr-track" role="region" tabindex="0">
+<figure class="wr-card"><img alt="Campaign key visual for Zochii Skincare, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/branding-b1.webp" width="427"/><figcaption class="wr-cap"><span>Campaign key visual</span><b>Zochii Skincare</b></figcaption></figure>
+<figure class="wr-card"><img alt="Brand mark for Zochii Skincare, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/branding-b2.webp" width="427"/><figcaption class="wr-cap"><span>Brand mark</span><b>Zochii Skincare</b></figcaption></figure>
+<figure class="wr-card"><img alt="Primary logo for Zochii Skincare, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/branding-b3.webp" width="427"/><figcaption class="wr-cap"><span>Primary logo</span><b>Zochii Skincare</b></figcaption></figure>
+<figure class="wr-card"><img alt="Packaging for Zochii Skincare, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/branding-b4.webp" width="427"/><figcaption class="wr-cap"><span>Packaging</span><b>Zochii Skincare</b></figcaption></figure>
+<figure class="wr-card"><img alt="Product visual for Zochii Skincare, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/branding-b6.webp" width="427"/><figcaption class="wr-cap"><span>Product visual</span><b>Zochii Skincare</b></figcaption></figure>
+</div>
+</div>
+<div class="wr-row" data-row="logos">
+<div class="wr-head"><h3>Logo Design</h3><div class="wr-tools"><span class="wr-chip">11 pieces</span><button aria-label="Scroll Logo Design left" class="wr-arrow" data-dir="-1" type="button">&#8592;</button><button aria-label="Scroll Logo Design right" class="wr-arrow" data-dir="1" type="button">&#8594;</button></div></div>
+<div aria-label="Logo Design work" class="wr-track" role="region" tabindex="0">
+<figure class="wr-card is-logo"><img alt="Logo for Pavana Foods, designed by Graphicrafts" decoding="async" height="269" loading="lazy" src="assets/img/rows/logos-l1.webp" width="640"/><figcaption class="wr-cap"><span>Logo</span><b>Pavana Foods</b></figcaption></figure>
+<figure class="wr-card is-logo"><img alt="Logo for Padma Raga, designed by Graphicrafts" decoding="async" height="527" loading="lazy" src="assets/img/rows/logos-l10.webp" width="615"/><figcaption class="wr-cap"><span>Logo</span><b>Padma Raga</b></figcaption></figure>
+<figure class="wr-card is-logo"><img alt="Logo for Manikanta Interiors, designed by Graphicrafts" decoding="async" height="508" loading="lazy" src="assets/img/rows/logos-l11.webp" width="605"/><figcaption class="wr-cap"><span>Logo</span><b>Manikanta Interiors</b></figcaption></figure>
+<figure class="wr-card is-logo"><img alt="Logo for Phoenix Automation, designed by Graphicrafts" decoding="async" height="306" loading="lazy" src="assets/img/rows/logos-l2.webp" width="640"/><figcaption class="wr-cap"><span>Logo</span><b>Phoenix Automation</b></figcaption></figure>
+<figure class="wr-card is-logo"><img alt="Logo for Siri Connects, designed by Graphicrafts" decoding="async" height="229" loading="lazy" src="assets/img/rows/logos-l3.webp" width="640"/><figcaption class="wr-cap"><span>Logo</span><b>Siri Connects</b></figcaption></figure>
+<figure class="wr-card is-logo"><img alt="Logo for Srikesar Enterprises, designed by Graphicrafts" decoding="async" height="238" loading="lazy" src="assets/img/rows/logos-l12.webp" width="640"/><figcaption class="wr-cap"><span>Logo</span><b>Srikesar Enterprises</b></figcaption></figure>
+<figure class="wr-card is-logo"><img alt="Logo for Softzen Infosystems, designed by Graphicrafts" decoding="async" height="288" loading="lazy" src="assets/img/rows/logos-l4.webp" width="640"/><figcaption class="wr-cap"><span>Logo</span><b>Softzen Infosystems</b></figcaption></figure>
+<figure class="wr-card is-logo"><img alt="Logo for Sri Narayana Estates, designed by Graphicrafts" decoding="async" height="374" loading="lazy" src="assets/img/rows/logos-l5.webp" width="640"/><figcaption class="wr-cap"><span>Logo</span><b>Sri Narayana Estates</b></figcaption></figure>
+<figure class="wr-card is-logo"><img alt="Logo for VX Digitals, designed by Graphicrafts" decoding="async" height="197" loading="lazy" src="assets/img/rows/logos-l6.webp" width="640"/><figcaption class="wr-cap"><span>Logo</span><b>VX Digitals</b></figcaption></figure>
+<figure class="wr-card is-logo"><img alt="Logo for Surabhi Estates, designed by Graphicrafts" decoding="async" height="236" loading="lazy" src="assets/img/rows/logos-l8.webp" width="640"/><figcaption class="wr-cap"><span>Logo</span><b>Surabhi Estates</b></figcaption></figure>
+<figure class="wr-card is-logo"><img alt="Logo for Rajashekar Veda Jyothishyam, designed by Graphicrafts" decoding="async" height="242" loading="lazy" src="assets/img/rows/logos-l7.webp" width="640"/><figcaption class="wr-cap"><span>Logo</span><b>Rajashekar Veda Jyothishyam</b></figcaption></figure>
+</div>
+</div>
+<div class="wr-row" data-row="social">
+<div class="wr-head"><h3>Social Media Creatives</h3><div class="wr-tools"><span class="wr-chip">16 pieces</span><button aria-label="Scroll Social Media Creatives left" class="wr-arrow" data-dir="-1" type="button">&#8592;</button><button aria-label="Scroll Social Media Creatives right" class="wr-arrow" data-dir="1" type="button">&#8594;</button></div></div>
+<div aria-label="Social Media Creatives work" class="wr-track" role="region" tabindex="0">
+<figure class="wr-card is-square"><img alt="Social post for FIA Home Foods, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/social-s14_4.webp" width="640"/><figcaption class="wr-cap"><span>Social post</span><b>FIA Home Foods</b></figcaption></figure>
+<figure class="wr-card is-square"><img alt="Social post for Vaaradhi Overseas, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/social-s13_0.webp" width="640"/><figcaption class="wr-cap"><span>Social post</span><b>Vaaradhi Overseas</b></figcaption></figure>
+<figure class="wr-card is-square"><img alt="Social post for Axonify EV, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/social-s16_7.webp" width="640"/><figcaption class="wr-cap"><span>Social post</span><b>Axonify EV</b></figcaption></figure>
+<figure class="wr-card is-square"><img alt="Social post for Abinandana Infra, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/social-s17_3.webp" width="640"/><figcaption class="wr-cap"><span>Social post</span><b>Abinandana Infra</b></figcaption></figure>
+<figure class="wr-card is-square"><img alt="Social post for FIA Home Foods, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/social-s14_6.webp" width="640"/><figcaption class="wr-cap"><span>Social post</span><b>FIA Home Foods</b></figcaption></figure>
+<figure class="wr-card is-square"><img alt="Social post for Vaaradhi Overseas, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/social-s13_2.webp" width="640"/><figcaption class="wr-cap"><span>Social post</span><b>Vaaradhi Overseas</b></figcaption></figure>
+<figure class="wr-card is-square"><img alt="Social post for Axonify EV, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/social-s16_3.webp" width="640"/><figcaption class="wr-cap"><span>Social post</span><b>Axonify EV</b></figcaption></figure>
+<figure class="wr-card is-square"><img alt="Social post for Bima Street, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/social-s15_1.webp" width="640"/><figcaption class="wr-cap"><span>Social post</span><b>Bima Street</b></figcaption></figure>
+<figure class="wr-card is-square"><img alt="Social post for FIA Home Foods, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/social-s14_0.webp" width="640"/><figcaption class="wr-cap"><span>Social post</span><b>FIA Home Foods</b></figcaption></figure>
+<figure class="wr-card is-square"><img alt="Social post for Abinandana Infra, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/social-s17_0.webp" width="640"/><figcaption class="wr-cap"><span>Social post</span><b>Abinandana Infra</b></figcaption></figure>
+<figure class="wr-card is-square"><img alt="Social post for Vaaradhi Overseas, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/social-s13_3.webp" width="640"/><figcaption class="wr-cap"><span>Social post</span><b>Vaaradhi Overseas</b></figcaption></figure>
+<figure class="wr-card is-square"><img alt="Social post for Axonify EV, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/social-s16_0.webp" width="640"/><figcaption class="wr-cap"><span>Social post</span><b>Axonify EV</b></figcaption></figure>
+<figure class="wr-card is-square"><img alt="Social post for FIA Home Foods, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/social-s14_3.webp" width="640"/><figcaption class="wr-cap"><span>Social post</span><b>FIA Home Foods</b></figcaption></figure>
+<figure class="wr-card is-square"><img alt="Social post for Abinandana Infra, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/social-s17_5.webp" width="640"/><figcaption class="wr-cap"><span>Social post</span><b>Abinandana Infra</b></figcaption></figure>
+<figure class="wr-card is-square"><img alt="Social post for FIA Home Foods, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/social-s14_7.webp" width="640"/><figcaption class="wr-cap"><span>Social post</span><b>FIA Home Foods</b></figcaption></figure>
+<figure class="wr-card is-square"><img alt="Social post for FIA Home Foods, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/social-s14_1.webp" width="640"/><figcaption class="wr-cap"><span>Social post</span><b>FIA Home Foods</b></figcaption></figure>
+</div>
+</div>
+<div class="wr-row" data-row="print">
+<div class="wr-head"><h3>Print &amp; Advertising</h3><div class="wr-tools"><span class="wr-chip">5 pieces</span><button aria-label="Scroll Print &amp; Advertising left" class="wr-arrow" data-dir="-1" type="button">&#8592;</button><button aria-label="Scroll Print &amp; Advertising right" class="wr-arrow" data-dir="1" type="button">&#8594;</button></div></div>
+<div aria-label="Print &amp; Advertising work" class="wr-track" role="region" tabindex="0">
+<figure class="wr-card"><img alt="Festive hoarding for FIA Home Foods, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/print-p1.webp" width="427"/><figcaption class="wr-cap"><span>Festive hoarding</span><b>FIA Home Foods</b></figcaption></figure>
+<figure class="wr-card"><img alt="Anniversary banner for FIA Home Foods, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/print-p2.webp" width="427"/><figcaption class="wr-cap"><span>Anniversary banner</span><b>FIA Home Foods</b></figcaption></figure>
+<figure class="wr-card"><img alt="Billboard for Guru The Global School, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/print-p3.webp" width="427"/><figcaption class="wr-cap"><span>Billboard</span><b>Guru The Global School</b></figcaption></figure>
+<figure class="wr-card"><img alt="Stationery for Surabhi Estates, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/print-p4.webp" width="427"/><figcaption class="wr-cap"><span>Stationery</span><b>Surabhi Estates</b></figcaption></figure>
+<figure class="wr-card"><img alt="Hoarding detail for FIA Home Foods, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/print-p1b.webp" width="427"/><figcaption class="wr-cap"><span>Hoarding detail</span><b>FIA Home Foods</b></figcaption></figure>
+</div>
 </div>
 </section>
 <section aria-labelledby="packages-title" class="packages section-wrap section-space" id="packages">
@@ -3687,6 +3790,9 @@ html { max-width: 100%; overflow-x: hidden; }
     hero.addEventListener('pointerover', e => { if (e.target.closest('.lw-card')) { cur.classList.add('big'); cur.textContent = 'VIEW'; gsap.to(cur, { width: 76, height: 76, duration: .3 }); } else if (e.target.closest('a')) { cur.classList.remove('big'); cur.textContent = ''; gsap.to(cur, { width: 40, height: 40, duration: .3 }); } else { cur.classList.remove('big'); cur.textContent = ''; gsap.to(cur, { width: 14, height: 14, duration: .3 }); } });
   }
 })();
+</script>
+<script>
+(function(){document.querySelectorAll('.wr-row').forEach(function(row){var t=row.querySelector('.wr-track');row.querySelectorAll('.wr-arrow').forEach(function(b){b.addEventListener('click',function(){t.scrollBy({left:(+b.dataset.dir)*t.clientWidth*0.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});});});})();
 </script>
 </body>
 </html>
