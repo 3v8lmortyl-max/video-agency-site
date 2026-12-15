@@ -875,6 +875,23 @@ html { max-width: 100%; overflow-x: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .lw-lb, .lw-lb.open, .lw-lb-fig img { transition: none; } }
 
+
+/* Logo row: a water drop falls, splashes and fills each logo */
+.wr-card.is-logo.is-drop > img { visibility: hidden; }
+.lg-stage { position: absolute; left: 14%; right: 14%; top: 16%; bottom: 30%; z-index: 1; pointer-events: none; }
+.lg-art { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.lg-art img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; clip-path: inset(var(--lvl, 0%) 0 0 0); }
+.lg-ghost, .lg-water { position: absolute; inset: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.lg-ghost { background: var(--ink); opacity: .1; }
+.lg-water { overflow: hidden; }
+.lg-band { position: absolute; left: -20%; width: 140%; height: 16px; top: calc(var(--lvl, 0%) - 8px); background: radial-gradient(10px 6px at 10px 8px, rgba(255,194,26,.95) 98%, transparent 100%) 0 0 / 20px 16px repeat-x, linear-gradient(transparent 7px, rgba(255,194,26,.85) 7px); animation: lg-wave 1.1s linear infinite; }
+@keyframes lg-wave { to { background-position: 20px 0, 0 0; } }
+.lg-drop { position: absolute; left: 50%; top: 0; width: 14px; height: 18px; margin-left: -7px; background: var(--yellow); border: 1.5px solid var(--ink); border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; opacity: 0; }
+.lg-drop::before { content: ""; position: absolute; left: 50%; top: -7px; width: 8px; height: 10px; margin-left: -4px; background: var(--yellow); border-left: 1.5px solid var(--ink); border-top: 1.5px solid var(--ink); transform: rotate(45deg); border-radius: 2px 0 0 0; z-index: -1; }
+.lg-ring { position: absolute; left: 50%; width: 30px; height: 10px; margin: -5px 0 0 -15px; border: 2px solid var(--yellow); border-radius: 50%; opacity: 0; }
+.lg-dot { position: absolute; left: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--yellow); border: 1px solid var(--ink); border-radius: 50%; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .lg-band { animation: none; } }
+
 /* Living Wall v2 hero (scoped to #top) */
 #top.lw{position:relative;height:calc(100svh - var(--lw-hdr,0px));min-height:560px;overflow:hidden;background:#FBFAF6;color:#14110D;font-family:Geist,system-ui,sans-serif;cursor:none}
 #top.lw *{box-sizing:border-box}
@@ -1459,7 +1476,7 @@ html { max-width: 100%; overflow-x: hidden; }
 <figure class="wr-card"><img alt="Product visual for Zochii Skincare, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/branding-b6.webp" width="427"/><figcaption class="wr-cap"><span>Product visual</span><b>Zochii Skincare</b></figcaption></figure>
 </div>
 </div>
-<div class="wr-row" data-row="logos">
+<div class="wr-row" data-anim="drop" data-row="logos">
 <div class="wr-head"><h3>Logo Design</h3><div class="wr-tools"><span class="wr-chip">11 pieces</span><button aria-label="Scroll Logo Design left" class="wr-arrow" data-dir="-1" type="button">&#8592;</button><button aria-label="Scroll Logo Design right" class="wr-arrow" data-dir="1" type="button">&#8594;</button></div></div>
 <div aria-label="Logo Design work" class="wr-track" role="region" tabindex="0">
 <figure class="wr-card is-logo"><img alt="Logo for Pavana Foods, designed by Graphicrafts" decoding="async" height="269" loading="lazy" src="assets/img/rows/logos-l1.webp" width="640"/><figcaption class="wr-cap"><span>Logo</span><b>Pavana Foods</b></figcaption></figure>
@@ -3932,6 +3949,45 @@ document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'
 var sx=null,sy=null,stage=lb.querySelector('.lw-lb-stage');
 stage.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;},{passive:true});
 stage.addEventListener('touchend',function(e){if(sx==null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2){show(idx+(dx<0?1:-1),true);}},{passive:true});
+})();
+</script>
+<script>
+(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.gsap||!('IntersectionObserver'in window))return;
+document.querySelectorAll('.wr-row[data-anim="drop"]').forEach(function(row){
+  var cards=[].slice.call(row.querySelectorAll('.wr-card.is-logo'));
+  cards.forEach(function(card){
+    var img=card.querySelector('img');if(!img)return;
+    var src=img.getAttribute('src'),asrc=src.replace('.webp','-a.webp'),mask='url("'+asrc+'")';
+    var st=document.createElement('div');st.className='lg-stage';st.setAttribute('aria-hidden','true');
+    st.innerHTML='<div class="lg-art"><div class="lg-ghost"></div><img alt="" src="'+src+'"/><div class="lg-water"><div class="lg-band"></div></div></div><i class="lg-ring"></i><i class="lg-drop"></i><i class="lg-dot"></i><i class="lg-dot"></i><i class="lg-dot"></i>';
+    card.insertBefore(st,card.querySelector('.wr-cap'));card.classList.add('is-drop');
+    var art=st.querySelector('.lg-art');
+    [st.querySelector('.lg-ghost'),st.querySelector('.lg-water')].forEach(function(m){m.style.webkitMaskImage=mask;m.style.maskImage=mask;});
+    var nat=(img.naturalWidth&&img.naturalHeight)?img.naturalWidth/img.naturalHeight:(+img.getAttribute('width')/+img.getAttribute('height'));
+    function size(){var w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;var bw=w,bh=w/nat;if(bh>h){bh=h;bw=h*nat;}art.style.width=bw+'px';art.style.height=bh+'px';card._lgTop=(h-bh)/2;card._lgH=bh;}
+    size();addEventListener('resize',size);
+    var drop=st.querySelector('.lg-drop'),ring=st.querySelector('.lg-ring'),dots=st.querySelectorAll('.lg-dot'),band=st.querySelector('.lg-band'),ghost=st.querySelector('.lg-ghost');
+    function reset(){gsap.killTweensOf([art,drop,ring,dots,band,ghost]);art.style.setProperty('--lvl','100%');gsap.set(ghost,{opacity:.1});gsap.set(band,{opacity:1});gsap.set([drop,ring],{opacity:0});gsap.set(dots,{opacity:0,x:0,y:0});card._lg='idle';}
+    reset();
+    card._lgPlay=function(delay){card._lg='playing';size();var impact=(card._lgTop||0)+(card._lgH||0)*0.5;
+      var tl=gsap.timeline({delay:delay,onComplete:function(){card._lg='done';}});
+      tl.fromTo(drop,{y:-40,opacity:1,scaleX:.9,scaleY:1.1},{y:impact-9,duration:.6,ease:'power2.in'})
+        .to(drop,{scaleX:1.8,scaleY:.35,opacity:0,duration:.16,ease:'power1.out'})
+        .fromTo(ring,{top:impact,scale:.2,opacity:.95},{scale:3.4,opacity:0,duration:.7,ease:'power2.out'},'<')
+        .fromTo(dots,{top:impact,opacity:1,x:0,y:0},{x:function(i){return [-26,0,26][i]},y:function(i){return [-22,-34,-22][i]},opacity:0,duration:.55,ease:'power2.out'},'<')
+        .to(art,{'--lvl':'0%',duration:1.6,ease:'power1.inOut'},'<.05')
+        .to(ghost,{opacity:0,duration:.4},'>-.3')
+        .to(band,{opacity:0,duration:.35},'<');
+    };
+    card._lgReset=reset;
+  });
+  var queue=0,qt=null;
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){var c=en.target;if(!c._lgPlay)return;
+    if(en.intersectionRatio>=0.7&&c._lg==='idle'){c._lgPlay(0.15+queue*0.45);queue++;clearTimeout(qt);qt=setTimeout(function(){queue=0;},500);}
+    else if(en.intersectionRatio===0&&c._lg!=='idle'){c._lgReset();}});},{rootMargin:'0px 0px -8% 0px',threshold:[0,0.7]});
+  cards.forEach(function(c){io.observe(c);});
+});
 })();
 </script>
 </body>
