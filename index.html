@@ -901,6 +901,83 @@ html { max-width: 100%; overflow-x: hidden; }
 @media (hover: hover) { .wr-card.is-logo:hover { box-shadow: none; } }
 .wr-card.is-logo .bp-stage { left: 10%; right: 10%; }
 
+
+/* Print row: misregistered CMYK plates slide together and lock into the finished piece */
+.pr-plates { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: #FFFFFF; isolation: isolate; pointer-events: none; }
+.pr-plate { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; will-change: transform; }
+.pr-final { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.pr-marks { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.pr-crop { position: absolute; width: 18px; height: 18px; border-color: var(--ink); border-style: solid; border-width: 0; }
+.pr-crop.tl { left: 8px; top: 8px; border-left-width: 1px; border-top-width: 1px; }
+.pr-crop.tr { right: 8px; top: 8px; border-right-width: 1px; border-top-width: 1px; }
+.pr-crop.bl { left: 8px; bottom: 8px; border-left-width: 1px; border-bottom-width: 1px; }
+.pr-crop.br { right: 8px; bottom: 8px; border-right-width: 1px; border-bottom-width: 1px; }
+.pr-reg { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border: 1px solid var(--ink); border-radius: 50%; background: radial-gradient(circle, var(--ink) 0 2px, transparent 2.5px), linear-gradient(var(--ink), var(--ink)) center / 1px 100% no-repeat, linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat; }
+.pr-bar { position: absolute; left: 50%; bottom: 10px; display: flex; gap: 2px; transform: translateX(-50%); }
+.pr-bar i { width: 10px; height: 6px; }
+.wr-card.is-printing > img { visibility: hidden; }
+/* Add-ons: chips that pop in, lift and lean toward the pointer, over a slow marquee */
+.addons { position: relative; overflow: hidden; }
+.ad-marquee { position: absolute; left: 0; right: 0; top: 46%; z-index: 0; transform: translateY(-50%) rotate(-4deg); pointer-events: none; opacity: .9; }
+.ad-mq-line { display: flex; gap: 26px; width: max-content; white-space: nowrap; animation: ad-mq 60s linear infinite; font: 800 clamp(48px, 8vw, 110px)/1.05 var(--display); letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1.5px rgba(22,19,15,.09); }
+.ad-mq-line i { font-style: normal; color: rgba(255,194,26,.35); -webkit-text-stroke: 0; }
+.ad-mq-rev { animation-direction: reverse; animation-duration: 75s; }
+@keyframes ad-mq { to { transform: translateX(-50%); } }
+.addons .addons-heading, .addons .addon-note { position: relative; z-index: 1; }
+.addon-grid.ad-live { position: relative; z-index: 1; gap: 12px; border: 0; }
+.ad-live .addon-tile { border: 2px solid var(--ink); border-radius: 14px; background: rgba(255,255,255,.92); transition: background .2s ease, box-shadow .25s ease; will-change: transform; }
+.ad-live .addon-tile:hover { background: #FFFFFF; box-shadow: 6px 6px 0 var(--ink); }
+.ad-live .addon-tile[open] { background: linear-gradient(var(--yellow), var(--yellow)) top / 100% 6px no-repeat, #FFFFFF; box-shadow: 6px 6px 0 var(--ink); }
+.ad-live .addon-tile summary svg { transition: transform .45s cubic-bezier(.3,1.6,.5,1); transform-origin: 50% 60%; }
+.ad-live .addon-tile:hover summary svg { transform: translateY(-4px) rotate(-10deg) scale(1.15); }
+.ad-live .addon-tile summary b { transition: transform .3s ease, background .2s ease; }
+.ad-live .addon-tile:hover summary b { background: var(--yellow); }
+.ad-live .addon-tile[open] summary b { background: var(--yellow); transform: rotate(45deg); }
+.addon-count.ad-bump { animation: ad-bump .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes ad-bump { 40% { transform: scale(1.18) rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .ad-mq-line { animation: none; }
+  .ad-live .addon-tile summary svg, .addon-count.ad-bump { transition: none; animation: none; transform: none; }
+}
+
+
+/* Services: cards build in, each with its own moving icon; hover lifts and a real piece peeks out */
+.sv-live .service-card { position: relative; overflow: hidden; isolation: isolate; transition: box-shadow .3s ease, background .2s ease; }
+.sv-icon { position: absolute; top: 18px; right: 18px; width: 54px; height: 54px; z-index: 1; overflow: visible; }
+.sv-icon * { vector-effect: non-scaling-stroke; }
+.sv-icon .ink { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sv-icon .acc { fill: var(--yellow); stroke: var(--ink); stroke-width: 1.5; }
+.sv-icon .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.sv-peek { position: absolute; right: 14px; bottom: -150px; z-index: 0; width: 96px; border: 2px solid var(--ink); border-radius: 10px; background: #FFFFFF; box-shadow: 4px 4px 0 var(--ink); transform: rotate(8deg); transition: transform .45s cubic-bezier(.2,.9,.3,1.3), bottom .45s cubic-bezier(.2,.9,.3,1.3); pointer-events: none; }
+.sv-peek.is-logo { padding: 10px; }
+@media (hover: hover) {
+  .sv-live .service-card:hover { z-index: 2; box-shadow: inset 0 0 0 2px var(--ink), 8px 8px 0 var(--ink); background: #FFFFFF; }
+  .sv-live .service-card:hover .sv-peek { bottom: -34px; transform: rotate(-4deg); }
+}
+.sv-play .draw { animation: sv-draw 1.1s cubic-bezier(.6,0,.2,1) forwards; }
+.sv-play .draw.d2 { animation-delay: .35s; }
+@keyframes sv-draw { to { stroke-dashoffset: 0; } }
+.sv-play .pop { animation: sv-pop .6s cubic-bezier(.3,1.7,.5,1) .7s both; transform-box: fill-box; transform-origin: center; }
+@keyframes sv-pop { from { transform: scale(0); } }
+.sv-play .fan1, .sv-play .fan2, .sv-play .fan3 { transform-box: fill-box; transform-origin: 50% 100%; }
+.sv-play .fan1 { animation: sv-fan1 .8s cubic-bezier(.3,1.5,.5,1) both; }
+.sv-play .fan3 { animation: sv-fan3 .8s cubic-bezier(.3,1.5,.5,1) .1s both; }
+@keyframes sv-fan1 { from { transform: rotate(0); } to { transform: rotate(-16deg) translateX(-4px); } }
+@keyframes sv-fan3 { from { transform: rotate(0); } to { transform: rotate(16deg) translateX(4px); } }
+.sv-play .flap { transform-box: fill-box; transform-origin: 0 50%; animation: sv-unfold .9s cubic-bezier(.5,0,.2,1) both; }
+@keyframes sv-unfold { from { transform: scaleX(0); } 60% { transform: scaleX(1.08); } to { transform: scaleX(1); } }
+.sv-play .pulse { transform-box: fill-box; transform-origin: center; animation: sv-pulse 1s ease-in-out 2; }
+@keyframes sv-pulse { 50% { transform: scale(1.3); } }
+.sv-play .strip { animation: sv-strip 1.2s linear 2; }
+@keyframes sv-strip { to { stroke-dashoffset: -16; } }
+.sv-play .shutter { transform-box: fill-box; transform-origin: center; animation: sv-shut .7s cubic-bezier(.6,0,.3,1) 2 alternate; }
+@keyframes sv-shut { to { transform: scale(.2) rotate(120deg); } }
+.sv-play .flash { animation: sv-flash .5s ease-out .65s both; }
+@keyframes sv-flash { from { opacity: 1; transform: scale(.4); } to { opacity: 0; transform: scale(1.6); } }
+.sv-icon .flash { transform-box: fill-box; transform-origin: center; opacity: 0; }
+@media (max-width: 720px) { .sv-icon { width: 44px; height: 44px; top: 16px; right: 14px; } .sv-peek { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sv-icon .draw { stroke-dashoffset: 0; } .sv-play * { animation: none !important; } .sv-peek { transition: none; } }
+
 /* Living Wall v2 hero (scoped to #top) */
 #top.lw{position:relative;height:calc(100svh - var(--lw-hdr,0px));min-height:560px;overflow:hidden;background:#FBFAF6;color:#14110D;font-family:Geist,system-ui,sans-serif;cursor:none}
 #top.lw *{box-sizing:border-box}
@@ -1342,7 +1419,7 @@ html { max-width: 100%; overflow-x: hidden; }
       One studio for the whole brand.
      </h2>
 </div>
-<div class="services-grid">
+<div class="services-grid sv-live">
 <article class="service-card">
 <span class="service-number">
        01
@@ -1522,7 +1599,7 @@ html { max-width: 100%; overflow-x: hidden; }
 <figure class="wr-card is-square"><img alt="Social post for FIA Home Foods, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/social-s14_1.webp" width="640"/><figcaption class="wr-cap"><span>Social post</span><b>FIA Home Foods</b></figcaption></figure>
 </div>
 </div>
-<div class="wr-row" data-row="print">
+<div class="wr-row" data-anim="registration" data-row="print">
 <div class="wr-head"><h3>Print &amp; Advertising</h3><div class="wr-tools"><span class="wr-chip">4 pieces</span><button aria-label="Scroll Print &amp; Advertising left" class="wr-arrow" data-dir="-1" type="button">&#8592;</button><button aria-label="Scroll Print &amp; Advertising right" class="wr-arrow" data-dir="1" type="button">&#8594;</button></div></div>
 <div aria-label="Print &amp; Advertising work" class="wr-track" role="region" tabindex="0">
 <figure class="wr-card"><img alt="Festive hoarding for FIA Home Foods, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/print-p1.webp" width="427"/><figcaption class="wr-cap"><span>Festive hoarding</span><b>FIA Home Foods</b></figcaption></figure>
@@ -3029,7 +3106,8 @@ html { max-width: 100%; overflow-x: hidden; }
       </small>
 </span>
 </div>
-<div class="addon-grid">
+<div aria-hidden="true" class="ad-marquee"><div class="ad-mq-line"><span>Brand identity</span><i>&#10022;</i><span>Websites</span><i>&#10022;</i><span>Photoshoots</span><i>&#10022;</i><span>Videography</span><i>&#10022;</i><span>Video editing</span><i>&#10022;</i><span>Graphic design</span><i>&#10022;</i><span>SEO</span><i>&#10022;</i><span>Google Ads</span><i>&#10022;</i><span>Meta Ads</span><i>&#10022;</i><span>Logos</span><i>&#10022;</i><span>Influencers</span><i>&#10022;</i><span>Social audit</span><i>&#10022;</i><span>Brand identity</span><i>&#10022;</i><span>Websites</span><i>&#10022;</i><span>Photoshoots</span><i>&#10022;</i><span>Videography</span><i>&#10022;</i><span>Video editing</span><i>&#10022;</i><span>Graphic design</span><i>&#10022;</i><span>SEO</span><i>&#10022;</i><span>Google Ads</span><i>&#10022;</i><span>Meta Ads</span><i>&#10022;</i><span>Logos</span><i>&#10022;</i><span>Influencers</span><i>&#10022;</i><span>Social audit</span><i>&#10022;</i></div><div class="ad-mq-line ad-mq-rev"><span>Brand identity</span><i>&#10022;</i><span>Websites</span><i>&#10022;</i><span>Photoshoots</span><i>&#10022;</i><span>Videography</span><i>&#10022;</i><span>Video editing</span><i>&#10022;</i><span>Graphic design</span><i>&#10022;</i><span>SEO</span><i>&#10022;</i><span>Google Ads</span><i>&#10022;</i><span>Meta Ads</span><i>&#10022;</i><span>Logos</span><i>&#10022;</i><span>Influencers</span><i>&#10022;</i><span>Social audit</span><i>&#10022;</i><span>Brand identity</span><i>&#10022;</i><span>Websites</span><i>&#10022;</i><span>Photoshoots</span><i>&#10022;</i><span>Videography</span><i>&#10022;</i><span>Video editing</span><i>&#10022;</i><span>Graphic design</span><i>&#10022;</i><span>SEO</span><i>&#10022;</i><span>Google Ads</span><i>&#10022;</i><span>Meta Ads</span><i>&#10022;</i><span>Logos</span><i>&#10022;</i><span>Influencers</span><i>&#10022;</i><span>Social audit</span><i>&#10022;</i></div></div>
+<div class="addon-grid ad-live">
 <details class="addon-tile">
 <summary>
 <svg>
@@ -3906,14 +3984,14 @@ document.querySelectorAll('.wr-row[data-anim="assemble"]').forEach(function(row)
       gsap.set(ps,{x:function(){return gsap.utils.random(-90,90)},y:function(){return gsap.utils.random(-80,80)},rotation:function(){return gsap.utils.random(-35,35)},scale:function(){return gsap.utils.random(.55,.85)},opacity:.9});}
     scatter();
     card._wr={state:'scattered',play:function(delay){card._wr.state='playing';
-      gsap.to(ps,{x:0,y:0,rotation:0,scale:1,opacity:1,duration:1.5,ease:'power3.inOut',delay:delay,stagger:{each:0.035,from:'random'},
+      gsap.to(ps,{x:0,y:0,rotation:0,scale:1,opacity:1,duration:.9,ease:'power3.inOut',delay:delay,stagger:{each:0.02,from:'random'},
         onComplete:function(){card._wr.state='done';card.classList.remove('is-assembling');}});},
       reset:function(){card._wr.state='scattered';scatter();}};
   });
   var queue=0,qt=null;
   var io=new IntersectionObserver(function(es){
     es.forEach(function(en){var w=en.target._wr;if(!w)return;
-      if(en.intersectionRatio>=0.7&&w.state==='scattered'){w.play(0.15+queue*0.25);queue++;clearTimeout(qt);qt=setTimeout(function(){queue=0;},400);}
+      if(en.intersectionRatio>=0.7&&w.state==='scattered'){w.play(0.1+queue*0.15);queue++;clearTimeout(qt);qt=setTimeout(function(){queue=0;},400);}
       else if(en.intersectionRatio===0&&w.state!=='scattered'){w.reset();}
     });
   },{root:null,rootMargin:'0px 0px -8% 0px',threshold:[0,0.7]});
@@ -4026,6 +4104,91 @@ document.querySelectorAll('.wr-row[data-anim="blueprint"]').forEach(function(row
     else if(en.intersectionRatio===0&&c._bp!=='idle'){c._bpReset();}});},{rootMargin:'0px 0px -8% 0px',threshold:[0,0.7]});
   cards.forEach(function(c){io.observe(c);});
 });
+})();
+</script>
+<script>
+(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.gsap||!('IntersectionObserver'in window))return;
+/* print registration reveal */
+document.querySelectorAll('.wr-row[data-anim="registration"]').forEach(function(row){
+  var cards=[].slice.call(row.querySelectorAll('.wr-card'));
+  var OFF={c:[-16,-10],m:[14,8],y:[-8,14],k:[10,-14]};
+  cards.forEach(function(card){
+    var img=card.querySelector('img');if(!img)return;var src=img.getAttribute('src');
+    var pl=document.createElement('div');pl.className='pr-plates';pl.setAttribute('aria-hidden','true');
+    var h='';['y','m','c','k'].forEach(function(n){h+='<img alt="" class="pr-plate" data-p="'+n+'" src="'+src.replace('.webp','-plate-'+n+'.webp')+'"/>';});
+    pl.innerHTML=h+'<img alt="" class="pr-final" src="'+src+'"/>';
+    var mk=document.createElement('div');mk.className='pr-marks';mk.setAttribute('aria-hidden','true');
+    mk.innerHTML='<i class="pr-crop tl"></i><i class="pr-crop tr"></i><i class="pr-crop bl"></i><i class="pr-crop br"></i><i class="pr-reg" style="left:50%;top:16px"></i><i class="pr-reg" style="left:14px;top:50%"></i><i class="pr-reg" style="left:calc(100% - 14px);top:50%"></i><span class="pr-bar"><i style="background:#00AEEF"></i><i style="background:#EC008C"></i><i style="background:#FFF200"></i><i style="background:#231F20"></i></span>';
+    var cap=card.querySelector('.wr-cap');card.insertBefore(pl,cap);card.insertBefore(mk,cap);card.classList.add('is-printing');
+    var plates=pl.querySelectorAll('.pr-plate'),fin=pl.querySelector('.pr-final');
+    function reset(){gsap.killTweensOf([plates,fin,mk,card]);plates.forEach(function(p){var o=OFF[p.dataset.p];gsap.set(p,{x:o[0],y:o[1],opacity:.92});});gsap.set(fin,{opacity:0});gsap.set(mk,{opacity:1});gsap.set(mk.children,{scale:.4,opacity:0});gsap.set(card,{clearProps:'transform,boxShadow'});card.classList.add('is-printing');card._pr='idle';}
+    reset();
+    card._prPlay=function(delay){card._pr='playing';
+      var tl=gsap.timeline({delay:delay,onComplete:function(){card._pr='done';card.classList.remove('is-printing');}});
+      tl.to(mk.children,{scale:1,opacity:1,duration:.35,stagger:.03,ease:'back.out(2)'})
+        .to(plates,{x:0,y:0,opacity:1,duration:.95,stagger:.07,ease:'power3.inOut'},.25)
+        .to(fin,{opacity:1,duration:.35,ease:'none'},1.2)
+        .to(mk,{opacity:0,duration:.35},1.25)
+        .to(card,{y:-7,boxShadow:'10px 14px 0 rgba(22,19,15,.18)',duration:.3,ease:'power2.out'},1.3)
+        .to(card,{y:0,boxShadow:'0px 0px 0 rgba(22,19,15,0)',duration:.55,ease:'power2.inOut',clearProps:'transform,boxShadow'},1.65);
+    };
+    card._prReset=reset;
+  });
+  var queue=0,qt=null;
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){var c=en.target;if(!c._prPlay)return;
+    if(en.intersectionRatio>=0.7&&c._pr==='idle'){c._prPlay(0.1+queue*0.35);queue++;clearTimeout(qt);qt=setTimeout(function(){queue=0;},500);}
+    else if(en.intersectionRatio===0&&c._pr!=='idle'){c._prReset();}});},{rootMargin:'0px 0px -8% 0px',threshold:[0,0.7]});
+  cards.forEach(function(c){io.observe(c);});
+});
+/* add-ons: pop in, magnetic lift, count bump */
+var grid=document.querySelector('.addon-grid.ad-live');
+if(grid){
+  var tiles=[].slice.call(grid.querySelectorAll('.addon-tile')),count=document.querySelector('.addon-count');
+  gsap.set(tiles,{opacity:0,y:34,scale:.86,rotation:function(i){return i%2?3:-3}});
+  var shown=false;
+  var io2=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!shown){shown=true;
+    gsap.to(tiles,{opacity:1,y:0,scale:1,rotation:0,duration:.6,ease:'back.out(1.7)',stagger:{each:.06,grid:'auto',from:'start'},clearProps:'opacity,scale,rotation,y'});
+    if(count){count.classList.remove('ad-bump');void count.offsetWidth;count.classList.add('ad-bump');}
+    io2.disconnect();}});},{threshold:.25});
+  io2.observe(grid);
+  if(matchMedia('(hover: hover) and (pointer: fine)').matches){
+    tiles.forEach(function(t){
+      t.addEventListener('pointermove',function(e){var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;gsap.to(t,{x:x*10,y:-5+y*8,rotation:x*2,duration:.35,ease:'power2.out',overwrite:'auto'});});
+      t.addEventListener('pointerleave',function(){gsap.to(t,{x:0,y:0,rotation:0,duration:.5,ease:'elastic.out(1,.5)',overwrite:'auto'});});
+    });
+  }
+  tiles.forEach(function(t){t.addEventListener('toggle',function(){if(t.open&&count){count.classList.remove('ad-bump');void count.offsetWidth;count.classList.add('ad-bump');gsap.fromTo(t.querySelector('summary svg'),{rotation:-25,scale:.8},{rotation:0,scale:1,duration:.6,ease:'back.out(3)',clearProps:'transform'});}});});
+}
+})();
+</script>
+<script>
+(function(){
+var grid=document.querySelector('.services-grid.sv-live');if(!grid)return;
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var I=[
+ '<circle class="ink draw" pathLength="1" cx="24" cy="24" r="16"/><path class="ink draw d2" pathLength="1" d="M31 18c-2-3-5-4-8-4-5 0-9 4-9 10s4 10 9 10c4 0 7-2 8-6h-8"/><circle class="acc pop" cx="38" cy="36" r="4"/>',
+ '<path class="ink draw" pathLength="1" d="M6 40c8-2 12-12 18-20s14-10 18-8"/><path class="acc pop" d="M36 8l6 6-12 12-7 1 1-7z"/><circle class="ink pop" cx="30" cy="20" r="1.5"/>',
+ '<rect class="acc fan1" x="12" y="10" width="22" height="28" rx="3"/><rect class="acc fan3" x="16" y="10" width="22" height="28" rx="3" style="fill:#fff"/><rect class="acc fan2" x="14" y="10" width="22" height="28" rx="3" style="fill:#fff"/><path class="ink draw" pathLength="1" d="M19 20h12M19 26h8"/>',
+ '<rect class="ink" x="8" y="10" width="16" height="28" rx="1"/><rect class="acc flap" x="24" y="10" width="16" height="28" rx="1"/><path class="ink draw" pathLength="1" d="M12 18h8M12 23h8M28 18h8M28 23h6"/>',
+ '<rect class="ink" x="6" y="10" width="36" height="28" rx="5"/><path class="ink strip" d="M6 14h36M6 34h36" stroke-dasharray="4 4"/><path class="acc pulse" d="M20 18l10 6-10 6z"/>',
+ '<path class="ink" d="M8 16h8l3-5h10l3 5h8v22H8z"/><circle class="ink" cx="24" cy="27" r="8"/><circle class="acc shutter" cx="24" cy="27" r="5"/><circle class="flash" cx="24" cy="27" r="12" style="fill:none;stroke:#FFC21A;stroke-width:3"/>'];
+var PEEK=[['assets/img/rows/branding-b1.webp',''],['assets/img/rows/logos-l10-c.webp','is-logo'],['assets/img/rows/social-s14_4.webp',''],['assets/img/rows/print-p3.webp',''],null,null];
+var cards=[].slice.call(grid.querySelectorAll('.service-card'));
+cards.forEach(function(c,i){
+  if(I[i]){var d=document.createElement('div');d.innerHTML='<svg aria-hidden="true" class="sv-icon" viewBox="0 0 48 48">'+I[i]+'</svg>';c.appendChild(d.firstChild);}
+  if(PEEK[i]){var im=document.createElement('img');im.className='sv-peek '+PEEK[i][1];im.alt='';im.setAttribute('aria-hidden','true');im.loading='lazy';im.src=PEEK[i][0];c.appendChild(im);}
+  c.addEventListener('pointerenter',function(){if(reduce)return;c.classList.remove('sv-play');void c.offsetWidth;c.classList.add('sv-play');});
+});
+if(reduce||!window.gsap||!('IntersectionObserver'in window)){cards.forEach(function(c){c.classList.add('sv-play');});return;}
+gsap.set(cards,{opacity:0,y:40,rotation:function(i){return [-4,3,-2,4,-3,2][i%6]},scale:.92});
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;io.disconnect();
+  gsap.to(cards,{opacity:1,y:0,rotation:0,scale:1,duration:.75,ease:'back.out(1.6)',stagger:.12,clearProps:'transform,opacity',
+    onStart:function(){},
+  });
+  cards.forEach(function(c,i){setTimeout(function(){c.classList.add('sv-play');},250+i*120);});
+});},{threshold:.2});
+io.observe(grid);
 })();
 </script>
 </body>
