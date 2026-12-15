@@ -848,6 +848,33 @@ html { max-width: 100%; overflow-x: hidden; }
   .wr-row[data-anim="float"] .wr-card { animation: none; }
 }
 
+
+/* Hero wall viewer: the VIEW cursor opens the piece full size */
+#top.lw .lw-card { cursor: pointer; }
+.lw-lb { position: fixed; inset: 0; z-index: 2000; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 14px; padding: 18px clamp(14px, 4vw, 48px) 22px; background: rgba(251,250,246,.97); color: var(--ink); opacity: 0; visibility: hidden; transition: opacity .28s ease, visibility 0s linear .28s; }
+.lw-lb.open { opacity: 1; visibility: visible; transition: opacity .28s ease; }
+.lw-lb-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lw-lb-count { font: 600 11px/1 var(--mono); letter-spacing: .14em; }
+.lw-lb-btn { width: 44px; height: 44px; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); color: var(--ink); font: 600 18px/1 var(--body); cursor: pointer; transition: background .2s ease; }
+.lw-lb-btn:hover, .lw-lb-btn:focus-visible { background: var(--yellow); }
+.lw-lb-btn:focus-visible, .lw-lb-more:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.lw-lb-stage { min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; touch-action: pan-y; }
+.lw-lb-fig { min-height: 0; height: 100%; margin: 0; display: grid; place-items: center; }
+.lw-lb-fig img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; border: 2px solid var(--ink); border-radius: 14px; background: #FFFFFF; box-shadow: 8px 8px 0 var(--ink); transition: opacity .25s ease, transform .35s cubic-bezier(.2,.8,.2,1); }
+.lw-lb-fig img.swap { opacity: 0; transform: scale(.97); }
+.lw-lb-info { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 14px; text-align: center; }
+.lw-lb-cat { padding: 6px 10px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--yellow); font: 600 9px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.lw-lb-name { margin: 0; font: 800 clamp(20px, 2.4vw, 28px)/1.05 var(--display); letter-spacing: -.03em; }
+.lw-lb-more { color: var(--ink); font: 600 13px/1.2 var(--body); text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+@media (max-width: 720px) {
+  .lw-lb { padding: 14px 12px 18px; gap: 10px; }
+  .lw-lb-stage { grid-template-columns: minmax(0, 1fr); }
+  .lw-lb-stage .lw-lb-btn { display: none; }
+  .lw-lb-fig img { box-shadow: 5px 5px 0 var(--ink); }
+  .lw-lb-info { flex-direction: column; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .lw-lb, .lw-lb.open, .lw-lb-fig img { transition: none; } }
+
 /* Living Wall v2 hero (scoped to #top) */
 #top.lw{position:relative;height:calc(100svh - var(--lw-hdr,0px));min-height:560px;overflow:hidden;background:#FBFAF6;color:#14110D;font-family:Geist,system-ui,sans-serif;cursor:none}
 #top.lw *{box-sizing:border-box}
@@ -3866,6 +3893,45 @@ document.querySelectorAll('.wr-row[data-anim="assemble"]').forEach(function(row)
   },{root:null,rootMargin:'0px 0px -8% 0px',threshold:[0,0.7]});
   row.querySelectorAll('.wr-card').forEach(function(c){io.observe(c);});
 });
+})();
+</script>
+<script>
+(function(){
+var hero=document.getElementById('top'),wall=document.getElementById('lw-wall');if(!hero||!wall)return;
+var P=[['panel5','Zochii Skincare','Branding & Identity','branding'],['panel6','Zochii Skincare','Branding & Identity','branding'],['panel7','Zochii Skincare','Packaging','branding'],['panel8','Zochii Skincare','Brand guidelines','branding'],['panel9','Zochii Skincare','Product visual','branding'],
+['panel11','Logofolio','Logo Design','logos'],['panel13','Vaaradhi Overseas','Social Media Creatives','social'],['panel14','FIA Home Foods','Social Media Creatives','social'],['panel15','Bima Street','Social Media Creatives','social'],['panel16','Axonify EV','Social Media Creatives','social'],['panel17','Abinandana Infra','Social Media Creatives','social'],
+['panel20','FIA Home Foods','Print & Advertising','print'],['panel21','FIA Home Foods','Print & Advertising','print'],['panel22','Guru The Global School','Print & Advertising','print'],['panel23','Surabhi Estates','Print & Advertising','print']];
+var byKey={};P.forEach(function(p,i){byKey[p[0]]=i;});
+var lb=document.createElement('div');lb.className='lw-lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-labelledby','lw-lb-name');lb.setAttribute('aria-hidden','true');
+lb.innerHTML='<div class="lw-lb-top"><span class="lw-lb-count" aria-live="polite"></span><button class="lw-lb-btn lw-lb-x" type="button" aria-label="Close viewer">&#10005;</button></div>'+
+'<div class="lw-lb-stage"><button class="lw-lb-btn lw-lb-prev" type="button" aria-label="Previous piece">&#8592;</button><figure class="lw-lb-fig"><img alt="" decoding="async"/></figure><button class="lw-lb-btn lw-lb-next" type="button" aria-label="Next piece">&#8594;</button></div>'+
+'<div class="lw-lb-info"><span class="lw-lb-cat"></span><h2 class="lw-lb-name" id="lw-lb-name"></h2><a class="lw-lb-more" href="#work-rows">See more like this &#8595;</a></div>';
+document.body.appendChild(lb);
+var img=lb.querySelector('img'),cnt=lb.querySelector('.lw-lb-count'),cat=lb.querySelector('.lw-lb-cat'),nm=lb.querySelector('.lw-lb-name'),more=lb.querySelector('.lw-lb-more'),idx=0,last=null;
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pad(n){return(n<10?'0':'')+n;}
+function show(i,anim){idx=(i+P.length)%P.length;var p=P[idx];
+  var set=function(){img.src='assets/img/full/'+p[0]+'.webp';img.alt=p[2]+' for '+p[1]+', by Graphicrafts';cnt.textContent=pad(idx+1)+' / '+pad(P.length);cat.textContent=p[2];nm.textContent=p[1];more.dataset.row=p[3];img.classList.remove('swap');};
+  if(anim&&!reduce){img.classList.add('swap');setTimeout(set,180);}else set();
+  var nx=new Image();nx.src='assets/img/full/'+P[(idx+1)%P.length][0]+'.webp';}
+function open(i){last=document.activeElement;show(i,false);lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';
+  var cur=document.getElementById('lw-cur');if(cur)cur.classList.remove('on');
+  setTimeout(function(){lb.querySelector('.lw-lb-x').focus();},30);}
+function close(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';if(last&&last.focus)last.focus();}
+wall.addEventListener('click',function(e){var c=e.target.closest('.lw-card');if(!c)return;var im=c.querySelector('img');if(!im)return;var m=(im.getAttribute('src')||'').match(/(panel\d+)\.webp/);if(!m||byKey[m[1]]==null)return;open(byKey[m[1]]);});
+lb.querySelector('.lw-lb-x').addEventListener('click',close);
+lb.querySelector('.lw-lb-prev').addEventListener('click',function(){show(idx-1,true);});
+lb.querySelector('.lw-lb-next').addEventListener('click',function(){show(idx+1,true);});
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('lw-lb-stage')||e.target.classList.contains('lw-lb-fig'))close();});
+more.addEventListener('click',function(e){e.preventDefault();var row=document.querySelector('.wr-row[data-row="'+more.dataset.row+'"]');close();if(row)setTimeout(function(){row.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});},60);});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape'){e.preventDefault();close();}
+  else if(e.key==='ArrowRight'){show(idx+1,true);}else if(e.key==='ArrowLeft'){show(idx-1,true);}
+  else if(e.key==='Tab'){var f=[].slice.call(lb.querySelectorAll('button,a')).filter(function(el){return el.offsetParent!==null;});if(!f.length)return;var a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}else if(f.indexOf(document.activeElement)<0){e.preventDefault();a.focus();}}});
+var sx=null,sy=null,stage=lb.querySelector('.lw-lb-stage');
+stage.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;},{passive:true});
+stage.addEventListener('touchend',function(e){if(sx==null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2){show(idx+(dx<0?1:-1),true);}},{passive:true});
 })();
 </script>
 </body>
