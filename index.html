@@ -1552,6 +1552,27 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
   #addons .ac-name { font-size: 15px; }
   #addons .ac-line { font-size: 12.5px; line-height: 1.4; }
 }
+/* ===== Audit layer (Dec 15): one label style, one tile style, no leftovers ===== */
+/* Labels: body type, sentence case, no wide tracking, never below 12px. Numbers keep the mono face. */
+.wr-cap span, .wr-cap b, .platform-row small, .delivery-count span, .split-static small, .split-reels small,
+.matrix-key, .matrix-key span, .matrix-head > [role="columnheader"], .matrix-group-label, .matrix-toggle, .matrix-footnotes span,
+.addon-count small, .kit-item b, .brand-kit-footer span, .footer-inner span, .footer-inner a, .footer-brand span, .pc-no, #top.lw .lw-card figcaption, .tier-topline span, .best-for {
+  font-family: var(--body, "Geist", sans-serif) !important; letter-spacing: 0 !important; text-transform: none !important; }
+.wr-cap span, .platform-row small, .delivery-count span, .split-static small, .split-reels small, .matrix-footnotes span, .addon-count small, .footer-inner span, .footer-inner a, .tier-topline span, .best-for { font-size: 12.5px !important; font-weight: 500 !important; }
+.wr-cap b, .kit-item b, .brand-kit-footer span, .matrix-group-label, .matrix-head > [role="columnheader"], .matrix-toggle { font-size: 13px !important; font-weight: 600 !important; }
+.matrix-key, .matrix-key span { font-size: 13px !important; }
+.addon-count small { line-height: 1.2 !important; }
+.pc-no { font-size: 12px !important; font-weight: 600 !important; }
+/* Step 04 carried a stray "Step" pill that no other step had */
+.process-card-launch > span i { display: none !important; }
+/* Tiles: one style inside every panel, a soft 1.5px line and 14px corners, no hard offset shadows */
+.tier-card, .kit-item, .wr-card, .wr-stats, .package-cta-row, .comparison-matrix, .matrix-footnotes, .brand-kit-footer, .services-grid {
+  border: 1.5px solid rgba(22,19,15,.18) !important; border-radius: 14px !important; box-shadow: none !important; }
+.tier-card.tier-premium { border: 2px solid var(--ink) !important; }
+.sv-peek, .kit-item i { box-shadow: none !important; }
+.comparison-matrix, .matrix-footnotes, .services-grid { overflow: hidden; }
+/* Logo row: the second line only repeated the name for several logos, so the row shows names only */
+.lm-card figcaption span { display: none; }
 </style>
 
 </head>
@@ -1809,7 +1830,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
       </span>
 <div>
 <h3>
-        Branding &amp; Identity
+        Branding &amp; identity
        </h3>
 <p>
         A clear, consistent look from first idea to final brand system.
@@ -1828,7 +1849,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
       </span>
 <div>
 <h3>
-        Logo Design
+        Logo design
        </h3>
 <p>
         Distinctive, memorable marks built to work everywhere.
@@ -1847,7 +1868,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
       </span>
 <div>
 <h3>
-        Social Media Creatives
+        Social media creatives
        </h3>
 <p>
         Scroll-stopping posts and campaigns with a consistent visual voice.
@@ -1866,7 +1887,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
       </span>
 <div>
 <h3>
-        Print &amp; Advertising
+        Print &amp; advertising
        </h3>
 <p>
         Posters, flyers, hoardings and in-store brand collateral.
@@ -1885,7 +1906,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
       </span>
 <div>
 <h3>
-        Video &amp; Reels
+        Video &amp; reels
        </h3>
 <p>
         Short-form edits and campaign reels made for real audiences.
@@ -1904,7 +1925,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
       </span>
 <div>
 <h3>
-        Content Shoots
+        Content shoots
        </h3>
 <p>
         Product, people and place shoots planned around your brand.
@@ -1934,7 +1955,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 <div class="wr-stat" role="listitem"><strong data-count="12">12</strong><span>Add-ons</span></div>
 </div>
 <div class="wr-row" data-anim="float" data-row="branding">
-<div class="wr-head"><h3>Branding &amp; Identity</h3><div class="wr-tools"><span class="wr-chip">5 pieces</span><button aria-label="Scroll Branding &amp; Identity left" class="wr-arrow" data-dir="-1" type="button">&#8592;</button><button aria-label="Scroll Branding &amp; Identity right" class="wr-arrow" data-dir="1" type="button">&#8594;</button></div></div>
+<div class="wr-head"><h3>Branding &amp; identity</h3><div class="wr-tools"><span class="wr-chip">5 pieces</span><button aria-label="Scroll Branding &amp; Identity left" class="wr-arrow" data-dir="-1" type="button">&#8592;</button><button aria-label="Scroll Branding &amp; Identity right" class="wr-arrow" data-dir="1" type="button">&#8594;</button></div></div>
 <div aria-label="Branding &amp; Identity work" class="wr-track" role="region" tabindex="0">
 <figure class="wr-card"><img alt="Campaign key visual for Zochii Skincare, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/branding-b1.webp" width="427"/><figcaption class="wr-cap"><span>Campaign key visual</span><b>Zochii Skincare</b></figcaption></figure>
 <figure class="wr-card"><img alt="Brand mark for Zochii Skincare, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/branding-b2.webp" width="427"/><figcaption class="wr-cap"><span>Brand mark</span><b>Zochii Skincare</b></figcaption></figure>
@@ -1944,7 +1965,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 </div>
 </div>
 <div class="wr-row" data-anim="blueprint" data-row="logos">
-<div class="wr-head"><h3>Logo Design</h3><div class="wr-tools"><span class="wr-chip">11 pieces</span><button aria-label="Scroll Logo Design left" class="wr-arrow" data-dir="-1" type="button">&#8592;</button><button aria-label="Scroll Logo Design right" class="wr-arrow" data-dir="1" type="button">&#8594;</button></div></div>
+<div class="wr-head"><h3>Logo design</h3><div class="wr-tools"><span class="wr-chip">11 pieces</span><button aria-label="Scroll Logo Design left" class="wr-arrow" data-dir="-1" type="button">&#8592;</button><button aria-label="Scroll Logo Design right" class="wr-arrow" data-dir="1" type="button">&#8594;</button></div></div>
 <div aria-label="Logo Design work" class="wr-track" role="region" tabindex="0">
 <figure class="wr-card is-logo"><img alt="Logo for Pavana Foods, designed by Graphicrafts" decoding="async" height="269" loading="lazy" src="assets/img/rows/logos-l1-c.webp" width="640"/><figcaption class="wr-cap"><span>Logo</span><b>Pavana Foods</b></figcaption></figure>
 <figure class="wr-card is-logo"><img alt="Logo for Padma Raga, designed by Graphicrafts" decoding="async" height="527" loading="lazy" src="assets/img/rows/logos-l10-c.webp" width="615"/><figcaption class="wr-cap"><span>Logo</span><b>Padma Raga</b></figcaption></figure>
@@ -1960,7 +1981,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 </div>
 </div>
 <div class="wr-row" data-anim="assemble" data-row="social">
-<div class="wr-head"><h3>Social Media Creatives</h3><div class="wr-tools"><span class="wr-chip">16 pieces</span><button aria-label="Scroll Social Media Creatives left" class="wr-arrow" data-dir="-1" type="button">&#8592;</button><button aria-label="Scroll Social Media Creatives right" class="wr-arrow" data-dir="1" type="button">&#8594;</button></div></div>
+<div class="wr-head"><h3>Social media creatives</h3><div class="wr-tools"><span class="wr-chip">16 pieces</span><button aria-label="Scroll Social Media Creatives left" class="wr-arrow" data-dir="-1" type="button">&#8592;</button><button aria-label="Scroll Social Media Creatives right" class="wr-arrow" data-dir="1" type="button">&#8594;</button></div></div>
 <div aria-label="Social Media Creatives work" class="wr-track" role="region" tabindex="0">
 <figure class="wr-card is-square"><img alt="Social post for FIA Home Foods, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/social-s14_4.webp" width="640"/><figcaption class="wr-cap"><span>Social post</span><b>FIA Home Foods</b></figcaption></figure>
 <figure class="wr-card is-square"><img alt="Social post for Vaaradhi Overseas, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/social-s13_0.webp" width="640"/><figcaption class="wr-cap"><span>Social post</span><b>Vaaradhi Overseas</b></figcaption></figure>
@@ -1981,7 +2002,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 </div>
 </div>
 <div class="wr-row" data-anim="registration" data-row="print">
-<div class="wr-head"><h3>Print &amp; Advertising</h3><div class="wr-tools"><span class="wr-chip">4 pieces</span><button aria-label="Scroll Print &amp; Advertising left" class="wr-arrow" data-dir="-1" type="button">&#8592;</button><button aria-label="Scroll Print &amp; Advertising right" class="wr-arrow" data-dir="1" type="button">&#8594;</button></div></div>
+<div class="wr-head"><h3>Print &amp; advertising</h3><div class="wr-tools"><span class="wr-chip">4 pieces</span><button aria-label="Scroll Print &amp; Advertising left" class="wr-arrow" data-dir="-1" type="button">&#8592;</button><button aria-label="Scroll Print &amp; Advertising right" class="wr-arrow" data-dir="1" type="button">&#8594;</button></div></div>
 <div aria-label="Print &amp; Advertising work" class="wr-track" role="region" tabindex="0">
 <figure class="wr-card"><img alt="Festive hoarding for FIA Home Foods, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/print-p1.webp" width="427"/><figcaption class="wr-cap"><span>Festive hoarding</span><b>FIA Home Foods</b></figcaption></figure>
 <figure class="wr-card"><img alt="Anniversary banner for FIA Home Foods, designed by Graphicrafts" decoding="async" height="640" loading="lazy" src="assets/img/rows/print-p2.webp" width="427"/><figcaption class="wr-cap"><span>Anniversary banner</span><b>FIA Home Foods</b></figcaption></figure>
@@ -2003,9 +2024,9 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
        01
       </strong>
 <span>
-       MONTH
+       Month
        <br/>
-       PER CYCLE
+       per cycle
       </span>
 <i aria-hidden="true">
 </i>
@@ -2013,9 +2034,9 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
        03
       </strong>
 <span>
-       GROWTH
+       Growth
        <br/>
-       LEVELS
+       levels
       </span>
 </div>
 </div>
@@ -2023,7 +2044,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 <article aria-labelledby="tier-basic-title" class="tier-card tier-basic">
 <div class="tier-topline">
 <span>
-        01 / BASIC
+        01 / Basic
        </span>
 <span class="tier-duration">
         1 month
@@ -2054,7 +2075,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
         02
        </strong>
 <small>
-        PLATFORMS
+        Platforms
        </small>
 </div>
 <div class="delivery-count">
@@ -2066,7 +2087,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
         03
        </strong>
 <span>
-        09 MONTHLY CONTENT
+        09 monthly content
        </span>
 </div>
 <div aria-label="6 static or carousel posts and 3 reels" class="delivery-split">
@@ -2083,7 +2104,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 </b>
 </i>
 <small>
-         STATIC / CAROUSEL
+         Static / carousel
         </small>
 </div>
 <div class="split-reels" style="--fill:33%">
@@ -2099,7 +2120,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 </b>
 </i>
 <small>
-         REELS
+         Reels
         </small>
 </div>
 </div>
@@ -2151,7 +2172,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 <article aria-labelledby="tier-standard-title" class="tier-card tier-standard">
 <div class="tier-topline">
 <span>
-        02 / STANDARD
+        02 / Standard
        </span>
 <span class="tier-duration">
         1 month
@@ -2186,7 +2207,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
         03
        </strong>
 <small>
-        PLATFORMS
+        Platforms
        </small>
 </div>
 <div class="delivery-count">
@@ -2198,7 +2219,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
         07
        </strong>
 <span>
-        15 MONTHLY CONTENT
+        15 monthly content
        </span>
 </div>
 <div aria-label="8 static or carousel posts and 7 reels" class="delivery-split">
@@ -2215,7 +2236,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 </b>
 </i>
 <small>
-         STATIC / CAROUSEL
+         Static / carousel
         </small>
 </div>
 <div class="split-reels" style="--fill:47%">
@@ -2231,7 +2252,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 </b>
 </i>
 <small>
-         REELS
+         Reels
         </small>
 </div>
 </div>
@@ -2295,7 +2316,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 <article aria-labelledby="tier-premium-title" class="tier-card tier-premium">
 <div class="tier-topline">
 <span>
-        03 / PREMIUM
+        03 / Premium
        </span>
 <span class="tier-duration">
         1 month
@@ -2334,7 +2355,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
         04
        </strong>
 <small>
-        PLATFORMS
+        Platforms
        </small>
 </div>
 <div class="delivery-count">
@@ -2346,7 +2367,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
         10
        </strong>
 <span>
-        25 MONTHLY CONTENT
+        25 monthly content
        </span>
 </div>
 <div aria-label="15 static or carousel posts and 10 reels or videos" class="delivery-split">
@@ -2363,7 +2384,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 </b>
 </i>
 <small>
-         STATIC / CAROUSEL
+         Static / carousel
         </small>
 </div>
 <div class="split-reels" style="--fill:40%">
@@ -2379,7 +2400,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 </b>
 </i>
 <small>
-         REELS / VIDEO
+         Reels / video
         </small>
 </div>
 </div>
@@ -2464,16 +2485,16 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 <div aria-label="Package feature comparison" class="comparison-matrix" id="comparison-matrix" role="table">
 <div class="matrix-row matrix-head" role="row">
 <div role="columnheader">
-       SERVICE LINE
+       Service
       </div>
 <div role="columnheader">
-       01 BASIC
+       01 Basic
       </div>
 <div role="columnheader">
-       02 STANDARD
+       02 Standard
       </div>
 <div role="columnheader">
-       03 PREMIUM
+       03 Premium
       </div>
 </div>
 <div class="matrix-group" role="rowgroup">
@@ -2482,7 +2503,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 <use href="#i-calendar">
 </use>
 </svg>
-       CONTENT
+       Content
       </div>
 <div class="matrix-row" role="row">
 <div class="matrix-service" role="rowheader">
@@ -2680,7 +2701,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 <use href="#i-design">
 </use>
 </svg>
-       DESIGN &amp; VIDEO
+       Design &amp; video
       </div>
 <div class="matrix-row" role="row">
 <div class="matrix-service" role="rowheader">
@@ -2796,7 +2817,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 <use href="#i-target">
 </use>
 </svg>
-       STRATEGY
+       Strategy
       </div>
 <div class="matrix-row matrix-extra" hidden="" role="row">
 <div class="matrix-service" role="rowheader">
@@ -2902,7 +2923,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 <use href="#i-google">
 </use>
 </svg>
-       GOOGLE &amp; SEO
+       Google &amp; SEO
       </div>
 <div class="matrix-row" role="row">
 <div class="matrix-service" role="rowheader">
@@ -3081,7 +3102,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 <use href="#i-ad">
 </use>
 </svg>
-       ADS
+       Ads
       </div>
 <div class="matrix-row" role="row">
 <div class="matrix-service" role="rowheader">
@@ -3221,7 +3242,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 <use href="#i-web">
 </use>
 </svg>
-       WEB
+       Web
       </div>
 <div class="matrix-row matrix-extra" hidden="" role="row">
 <div class="matrix-service" role="rowheader">
@@ -3293,7 +3314,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 <use href="#i-report">
 </use>
 </svg>
-       REPORTING &amp; SUPPORT
+       Reporting &amp; support
       </div>
 <div class="matrix-row matrix-extra" hidden="" role="row">
 <div class="matrix-service" role="rowheader">
@@ -3452,14 +3473,14 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 <span class="addon-count">
       12
       <small>
-       WAYS TO
+       ways to
        <br/>
-       ADD ON
+       add on
       </small>
 </span>
 </div>
 <div aria-hidden="true" class="ad-marquee"><div class="ad-mq-line"><span>Brand identity</span><i>&#10022;</i><span>Websites</span><i>&#10022;</i><span>Photoshoots</span><i>&#10022;</i><span>Videography</span><i>&#10022;</i><span>Video editing</span><i>&#10022;</i><span>Graphic design</span><i>&#10022;</i><span>SEO</span><i>&#10022;</i><span>Google Ads</span><i>&#10022;</i><span>Meta Ads</span><i>&#10022;</i><span>Logos</span><i>&#10022;</i><span>Influencers</span><i>&#10022;</i><span>Social audit</span><i>&#10022;</i><span>Brand identity</span><i>&#10022;</i><span>Websites</span><i>&#10022;</i><span>Photoshoots</span><i>&#10022;</i><span>Videography</span><i>&#10022;</i><span>Video editing</span><i>&#10022;</i><span>Graphic design</span><i>&#10022;</i><span>SEO</span><i>&#10022;</i><span>Google Ads</span><i>&#10022;</i><span>Meta Ads</span><i>&#10022;</i><span>Logos</span><i>&#10022;</i><span>Influencers</span><i>&#10022;</i><span>Social audit</span><i>&#10022;</i></div><div class="ad-mq-line ad-mq-rev"><span>Brand identity</span><i>&#10022;</i><span>Websites</span><i>&#10022;</i><span>Photoshoots</span><i>&#10022;</i><span>Videography</span><i>&#10022;</i><span>Video editing</span><i>&#10022;</i><span>Graphic design</span><i>&#10022;</i><span>SEO</span><i>&#10022;</i><span>Google Ads</span><i>&#10022;</i><span>Meta Ads</span><i>&#10022;</i><span>Logos</span><i>&#10022;</i><span>Influencers</span><i>&#10022;</i><span>Social audit</span><i>&#10022;</i><span>Brand identity</span><i>&#10022;</i><span>Websites</span><i>&#10022;</i><span>Photoshoots</span><i>&#10022;</i><span>Videography</span><i>&#10022;</i><span>Video editing</span><i>&#10022;</i><span>Graphic design</span><i>&#10022;</i><span>SEO</span><i>&#10022;</i><span>Google Ads</span><i>&#10022;</i><span>Meta Ads</span><i>&#10022;</i><span>Logos</span><i>&#10022;</i><span>Influencers</span><i>&#10022;</i><span>Social audit</span><i>&#10022;</i></div></div>
-<div class="ac-grid"><article class="ac-card"><div class="ac-cover"><img class="ac-img" alt="" decoding="async" loading="lazy" src="assets/img/rows/branding-b3.webp" style="object-position:50% 32%"/></div><div class="ac-body"><h3 class="ac-name">Brand identity &amp; kit</h3><p class="ac-line">Logo, typography, colour palette and brand guidelines.</p></div></article><article class="ac-card"><div class="ac-cover"><img class="ac-img" alt="" decoding="async" loading="lazy" src="assets/img/wall/sm/panel11.webp" style="object-position:50% 30%"/></div><div class="ac-body"><h3 class="ac-name">Logo designing</h3><p class="ac-line">Custom logo concepts and design.</p></div></article><article class="ac-card"><div class="ac-cover"><img class="ac-img" alt="" decoding="async" loading="lazy" src="assets/img/wall/sm/panel14.webp" style="object-position:50% 40%"/></div><div class="ac-body"><h3 class="ac-name">Graphic designing</h3><p class="ac-line">Brochures, flyers, posters and marketing creatives.</p></div></article><article class="ac-card"><div class="ac-cover"><img class="ac-img" alt="" decoding="async" loading="lazy" src="assets/img/wall/sm/panel15.webp" style="object-position:50% 30%"/></div><div class="ac-body"><h3 class="ac-name">Meta Ads</h3><p class="ac-line">Dedicated paid advertising campaigns.</p></div></article><article class="ac-card"><div class="ac-cover"><img class="ac-img" alt="" decoding="async" loading="lazy" src="assets/img/rows/branding-b4.webp" style="object-position:50% 45%"/><svg class="ac-over" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M28 62V28H62" fill="none" stroke="#FBFAF6" stroke-width="3"/><path d="M338 28H372V62" fill="none" stroke="#FBFAF6" stroke-width="3"/><path d="M28 238V272H62" fill="none" stroke="#FBFAF6" stroke-width="3"/><path d="M338 272H372V238" fill="none" stroke="#FBFAF6" stroke-width="3"/><rect x="176" y="126" width="48" height="48" fill="none" stroke="#FFC21A" stroke-width="3"/><text x="40" y="270" fill="#FBFAF6" font-size="15" font-family="Geist Mono, ui-monospace, monospace">1/250  f2.8  ISO 200</text><circle cx="356" cy="52" r="7" fill="#FFC21A"/></svg></div><div class="ac-body"><h3 class="ac-name">Professional photoshoot</h3><p class="ac-line">Product, corporate and brand photography.</p></div></article><article class="ac-card"><div class="ac-cover"><img class="ac-img" alt="" decoding="async" loading="lazy" src="assets/img/rows/branding-b1.webp" style="object-position:50% 30%"/><svg class="ac-over" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M28 62V28H62" fill="none" stroke="#FBFAF6" stroke-width="3"/><path d="M338 28H372V62" fill="none" stroke="#FBFAF6" stroke-width="3"/><path d="M28 238V272H62" fill="none" stroke="#FBFAF6" stroke-width="3"/><path d="M338 272H372V238" fill="none" stroke="#FBFAF6" stroke-width="3"/><circle cx="52" cy="54" r="8" fill="#E5484D"/><text x="68" y="60" fill="#FBFAF6" font-size="17" font-weight="700" font-family="Geist Mono, ui-monospace, monospace">REC</text><text x="250" y="60" fill="#FBFAF6" font-size="16" font-family="Geist Mono, ui-monospace, monospace">00:00:12:08</text><rect x="40" y="252" width="320" height="6" rx="3" fill="rgba(251,250,246,.35)"/><rect x="40" y="252" width="132" height="6" rx="3" fill="#FFC21A"/></svg></div><div class="ac-body"><h3 class="ac-name">Professional videography</h3><p class="ac-line">Brand films, promotional and commercial shoots.</p></div></article><article class="ac-card"><div class="ac-cover"><svg class="ac-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#16130F"/><rect x="24" y="28" width="352" height="150" rx="10" fill="#26221C"/><rect x="124" y="44" width="152" height="118" rx="6" fill="#3a342b"/><path d="M188 84l34 19-34 19z" fill="#FFC21A"/><rect x="24" y="190" width="352" height="86" rx="10" fill="#26221C"/><rect x="38" y="202" width="96" height="18" rx="4" fill="#FFC21A"/><rect x="138" y="202" width="70" height="18" rx="4" fill="#F2A900"/><rect x="212" y="202" width="120" height="18" rx="4" fill="#FFC21A"/><rect x="38" y="226" width="150" height="18" rx="4" fill="#6E8BFF"/><rect x="192" y="226" width="90" height="18" rx="4" fill="#9FB2FF"/><rect x="38" y="250" width="300" height="12" rx="3" fill="#4CC38A" opacity=".85"/><path d="M226 186v96" stroke="#E5484D" stroke-width="3"/><path d="M219 186h14l-7 9z" fill="#E5484D"/></svg></div><div class="ac-body"><h3 class="ac-name">Video editing</h3><p class="ac-line">Reels, ads, promotional and cinematic videos.</p></div></article><article class="ac-card"><div class="ac-cover"><svg class="ac-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#FBFAF6"/><rect x="40" y="34" width="320" height="232" rx="14" fill="#fff" stroke="#16130F" stroke-width="3"/><path d="M40 72h320" stroke="#16130F" stroke-width="3"/><circle cx="62" cy="53" r="6" fill="#16130F"/><circle cx="82" cy="53" r="6" fill="#CFC9BD"/><circle cx="102" cy="53" r="6" fill="#CFC9BD"/><rect x="124" y="45" width="196" height="16" rx="8" fill="#E9E6DF"/><rect x="60" y="92" width="150" height="16" rx="4" fill="#16130F"/><rect x="60" y="116" width="120" height="16" rx="4" fill="#16130F"/><rect x="60" y="146" width="130" height="8" rx="4" fill="#CFC9BD"/><rect x="60" y="162" width="110" height="8" rx="4" fill="#CFC9BD"/><rect x="60" y="188" width="92" height="28" rx="14" fill="#FFC21A"/><rect x="226" y="92" width="114" height="124" rx="10" fill="#FFC21A"/><rect x="246" y="116" width="74" height="74" rx="37" fill="#16130F" opacity=".9"/><rect x="60" y="232" width="80" height="18" rx="6" fill="#E9E6DF"/><rect x="150" y="232" width="80" height="18" rx="6" fill="#E9E6DF"/><rect x="240" y="232" width="100" height="18" rx="6" fill="#E9E6DF"/></svg></div><div class="ac-body"><h3 class="ac-name">Website development</h3><p class="ac-line">Business, portfolio and e-commerce websites.</p></div></article><article class="ac-card"><div class="ac-cover"><svg class="ac-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#E9E6DF"/><rect x="40" y="36" width="320" height="40" rx="20" fill="#fff" stroke="#16130F" stroke-width="3"/><circle cx="68" cy="56" r="8" fill="none" stroke="#16130F" stroke-width="3"/><path d="M74 62l7 7" stroke="#16130F" stroke-width="3" stroke-linecap="round"/><text x="92" y="62" fill="#16130F" font-size="16" font-family="Geist Mono, ui-monospace, monospace">your business near me</text><rect x="40" y="94" width="320" height="76" rx="12" fill="#fff" stroke="#FFC21A" stroke-width="3"/><rect x="56" y="108" width="30" height="20" rx="4" fill="#FFC21A"/><text x="62" y="123" fill="#16130F" font-size="13" font-weight="700" font-family="Geist Mono, ui-monospace, monospace">#1</text><rect x="96" y="110" width="170" height="14" rx="4" fill="#16130F"/><rect x="56" y="138" width="270" height="8" rx="4" fill="#CFC9BD"/><rect x="56" y="152" width="220" height="8" rx="4" fill="#CFC9BD"/><rect x="40" y="184" width="320" height="44" rx="10" fill="#fff" opacity=".8"/><rect x="56" y="196" width="150" height="10" rx="4" fill="#CFC9BD"/><rect x="56" y="212" width="230" height="7" rx="3" fill="#E9E6DF"/><rect x="40" y="240" width="320" height="36" rx="10" fill="#fff" opacity=".55"/><rect x="56" y="252" width="130" height="9" rx="4" fill="#E9E6DF"/></svg></div><div class="ac-body"><h3 class="ac-name">SEO services</h3><p class="ac-line">Dedicated SEO and website ranking services.</p></div></article><article class="ac-card"><div class="ac-cover"><svg class="ac-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#FFC21A"/><rect x="40" y="40" width="320" height="220" rx="16" fill="#fff" stroke="#16130F" stroke-width="3"/><rect x="60" y="62" width="62" height="24" rx="6" fill="#16130F"/><text x="70" y="79" fill="#FBFAF6" font-size="14" font-weight="700" font-family="Geist Mono, ui-monospace, monospace">Ad</text><rect x="132" y="66" width="140" height="14" rx="4" fill="#CFC9BD"/><rect x="60" y="102" width="250" height="20" rx="5" fill="#16130F"/><rect x="60" y="132" width="270" height="9" rx="4" fill="#CFC9BD"/><rect x="60" y="148" width="210" height="9" rx="4" fill="#CFC9BD"/><rect x="60" y="184" width="110" height="44" rx="22" fill="#FFC21A"/><text x="94" y="212" fill="#16130F" font-size="16" font-weight="700" font-family="Geist, sans-serif">Call</text><rect x="182" y="184" width="110" height="44" rx="22" fill="none" stroke="#16130F" stroke-width="3"/><text x="203" y="212" fill="#16130F" font-size="16" font-weight="700" font-family="Geist, sans-serif">Website</text></svg></div><div class="ac-body"><h3 class="ac-name">Google Ads</h3><p class="ac-line">Search, display and YouTube advertising.</p></div></article><article class="ac-card"><div class="ac-cover"><svg class="ac-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#FBFAF6"/><defs><clipPath id="acc1"><circle cx="110" cy="128" r="52"/></clipPath></defs><circle cx="110" cy="128" r="59" fill="none" stroke="#FFC21A" stroke-width="5"/><image href="assets/img/rows/social-s14_1.webp" x="58" y="76" width="104" height="104" preserveAspectRatio="xMidYMid slice" clip-path="url(#acc1)"/><defs><clipPath id="acc2"><circle cx="212" cy="112" r="64"/></clipPath></defs><circle cx="212" cy="112" r="71" fill="none" stroke="#FFC21A" stroke-width="5"/><image href="assets/img/rows/social-s16_0.webp" x="148" y="48" width="128" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#acc2)"/><defs><clipPath id="acc3"><circle cx="312" cy="134" r="48"/></clipPath></defs><circle cx="312" cy="134" r="55" fill="none" stroke="#FFC21A" stroke-width="5"/><image href="assets/img/rows/social-s17_3.webp" x="264" y="86" width="96" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#acc3)"/><rect x="96" y="222" width="208" height="42" rx="21" fill="#16130F"/><path d="M128 236c-4-6-14-3-12 4 2 6 12 11 12 11s10-5 12-11c2-7-8-10-12-4z" fill="#FFC21A"/><rect x="152" y="238" width="120" height="10" rx="5" fill="#FBFAF6" opacity=".85"/></svg></div><div class="ac-body"><h3 class="ac-name">Influencer marketing</h3><p class="ac-line">Influencer identification and campaign coordination.</p></div></article><article class="ac-card"><div class="ac-cover"><svg class="ac-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#FBFAF6"/><rect x="36" y="36" width="328" height="228" rx="16" fill="#fff" stroke="#16130F" stroke-width="3"/><text x="58" y="70" fill="#16130F" font-size="14" font-family="Geist Mono, ui-monospace, monospace">REACH</text><text x="58" y="70" fill="#16130F" font-size="14" font-family="Geist Mono, ui-monospace, monospace"></text><rect x="60" y="180" width="22" height="50" rx="4" fill="#CFC9BD"/><rect x="96" y="158" width="22" height="72" rx="4" fill="#CFC9BD"/><rect x="132" y="170" width="22" height="60" rx="4" fill="#CFC9BD"/><rect x="168" y="134" width="22" height="96" rx="4" fill="#CFC9BD"/><rect x="204" y="110" width="22" height="120" rx="4" fill="#FFC21A"/><rect x="240" y="88" width="22" height="142" rx="4" fill="#FFC21A"/><path d="M60 234h214" stroke="#16130F" stroke-width="2"/><rect x="290" y="86" width="22" height="22" rx="6" fill="#FFC21A" stroke="#16130F" stroke-width="2.5"/><path d="M295 97l5 5 9-10" fill="none" stroke="#16130F" stroke-width="3"/><rect x="318" y="92" width="30" height="9" rx="4" fill="#CFC9BD"/><rect x="290" y="130" width="22" height="22" rx="6" fill="#FFC21A" stroke="#16130F" stroke-width="2.5"/><path d="M295 141l5 5 9-10" fill="none" stroke="#16130F" stroke-width="3"/><rect x="318" y="136" width="30" height="9" rx="4" fill="#CFC9BD"/><rect x="290" y="174" width="22" height="22" rx="6" fill="#fff" stroke="#16130F" stroke-width="2.5"/><rect x="318" y="180" width="30" height="9" rx="4" fill="#CFC9BD"/></svg></div><div class="ac-body"><h3 class="ac-name">Social media audit</h3><p class="ac-line">Account analysis and improvement recommendations.</p></div></article></div>
+<div class="ac-grid"><article class="ac-card"><div class="ac-cover"><img class="ac-img" alt="" decoding="async" loading="lazy" src="assets/img/rows/branding-b3.webp" style="object-position:50% 32%"/></div><div class="ac-body"><h3 class="ac-name">Brand identity &amp; kit</h3><p class="ac-line">Logo, typography, colour palette and brand guidelines.</p></div></article><article class="ac-card"><div class="ac-cover"><img class="ac-img" alt="" decoding="async" loading="lazy" src="assets/img/wall/sm/panel11.webp" style="object-position:50% 30%"/></div><div class="ac-body"><h3 class="ac-name">Logo designing</h3><p class="ac-line">Custom logo concepts and design.</p></div></article><article class="ac-card"><div class="ac-cover"><img class="ac-img" alt="" decoding="async" loading="lazy" src="assets/img/wall/sm/panel14.webp" style="object-position:50% 40%"/></div><div class="ac-body"><h3 class="ac-name">Graphic designing</h3><p class="ac-line">Brochures, flyers, posters and marketing creatives.</p></div></article><article class="ac-card"><div class="ac-cover"><img class="ac-img" alt="" decoding="async" loading="lazy" src="assets/img/wall/sm/panel15.webp" style="object-position:50% 30%"/></div><div class="ac-body"><h3 class="ac-name">Meta Ads</h3><p class="ac-line">Dedicated paid advertising campaigns.</p></div></article><article class="ac-card"><div class="ac-cover"><img class="ac-img" alt="" decoding="async" loading="lazy" src="assets/img/rows/branding-b4.webp" style="object-position:50% 45%"/><svg class="ac-over" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M28 62V28H62" fill="none" stroke="#16130F" stroke-width="3"/><path d="M338 28H372V62" fill="none" stroke="#16130F" stroke-width="3"/><path d="M28 238V272H62" fill="none" stroke="#16130F" stroke-width="3"/><path d="M338 272H372V238" fill="none" stroke="#16130F" stroke-width="3"/><rect x="176" y="126" width="48" height="48" fill="none" stroke="#FFC21A" stroke-width="3"/><text x="40" y="270" fill="#16130F" font-size="15" font-family="Geist Mono, ui-monospace, monospace">1/250  f2.8  ISO 200</text><circle cx="356" cy="52" r="7" fill="#FFC21A"/></svg></div><div class="ac-body"><h3 class="ac-name">Professional photoshoot</h3><p class="ac-line">Product, corporate and brand photography.</p></div></article><article class="ac-card"><div class="ac-cover"><img class="ac-img" alt="" decoding="async" loading="lazy" src="assets/img/rows/branding-b1.webp" style="object-position:50% 30%"/><svg class="ac-over" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M28 62V28H62" fill="none" stroke="#FBFAF6" stroke-width="3"/><path d="M338 28H372V62" fill="none" stroke="#FBFAF6" stroke-width="3"/><path d="M28 238V272H62" fill="none" stroke="#FBFAF6" stroke-width="3"/><path d="M338 272H372V238" fill="none" stroke="#FBFAF6" stroke-width="3"/><circle cx="52" cy="54" r="8" fill="#E5484D"/><text x="68" y="60" fill="#FBFAF6" font-size="17" font-weight="700" font-family="Geist Mono, ui-monospace, monospace">REC</text><text x="250" y="60" fill="#FBFAF6" font-size="16" font-family="Geist Mono, ui-monospace, monospace">00:00:12:08</text><rect x="40" y="252" width="320" height="6" rx="3" fill="rgba(251,250,246,.35)"/><rect x="40" y="252" width="132" height="6" rx="3" fill="#FFC21A"/></svg></div><div class="ac-body"><h3 class="ac-name">Professional videography</h3><p class="ac-line">Brand films, promotional and commercial shoots.</p></div></article><article class="ac-card"><div class="ac-cover"><svg class="ac-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#16130F"/><rect x="24" y="28" width="352" height="150" rx="10" fill="#26221C"/><rect x="124" y="44" width="152" height="118" rx="6" fill="#3a342b"/><path d="M188 84l34 19-34 19z" fill="#FFC21A"/><rect x="24" y="190" width="352" height="86" rx="10" fill="#26221C"/><rect x="38" y="202" width="96" height="18" rx="4" fill="#FFC21A"/><rect x="138" y="202" width="70" height="18" rx="4" fill="#F2A900"/><rect x="212" y="202" width="120" height="18" rx="4" fill="#FFC21A"/><rect x="38" y="226" width="150" height="18" rx="4" fill="#6E8BFF"/><rect x="192" y="226" width="90" height="18" rx="4" fill="#9FB2FF"/><rect x="38" y="250" width="300" height="12" rx="3" fill="#4CC38A" opacity=".85"/><path d="M226 186v96" stroke="#E5484D" stroke-width="3"/><path d="M219 186h14l-7 9z" fill="#E5484D"/></svg></div><div class="ac-body"><h3 class="ac-name">Video editing</h3><p class="ac-line">Reels, ads, promotional and cinematic videos.</p></div></article><article class="ac-card"><div class="ac-cover"><svg class="ac-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#FBFAF6"/><rect x="40" y="34" width="320" height="232" rx="14" fill="#fff" stroke="#16130F" stroke-width="3"/><path d="M40 72h320" stroke="#16130F" stroke-width="3"/><circle cx="62" cy="53" r="6" fill="#16130F"/><circle cx="82" cy="53" r="6" fill="#CFC9BD"/><circle cx="102" cy="53" r="6" fill="#CFC9BD"/><rect x="124" y="45" width="196" height="16" rx="8" fill="#E9E6DF"/><rect x="60" y="92" width="150" height="16" rx="4" fill="#16130F"/><rect x="60" y="116" width="120" height="16" rx="4" fill="#16130F"/><rect x="60" y="146" width="130" height="8" rx="4" fill="#CFC9BD"/><rect x="60" y="162" width="110" height="8" rx="4" fill="#CFC9BD"/><rect x="60" y="188" width="92" height="28" rx="14" fill="#FFC21A"/><rect x="226" y="92" width="114" height="124" rx="10" fill="#FFC21A"/><rect x="246" y="116" width="74" height="74" rx="37" fill="#16130F" opacity=".9"/><rect x="60" y="232" width="80" height="18" rx="6" fill="#E9E6DF"/><rect x="150" y="232" width="80" height="18" rx="6" fill="#E9E6DF"/><rect x="240" y="232" width="100" height="18" rx="6" fill="#E9E6DF"/></svg></div><div class="ac-body"><h3 class="ac-name">Website development</h3><p class="ac-line">Business, portfolio and e-commerce websites.</p></div></article><article class="ac-card"><div class="ac-cover"><svg class="ac-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#E9E6DF"/><rect x="40" y="36" width="320" height="40" rx="20" fill="#fff" stroke="#16130F" stroke-width="3"/><circle cx="68" cy="56" r="8" fill="none" stroke="#16130F" stroke-width="3"/><path d="M74 62l7 7" stroke="#16130F" stroke-width="3" stroke-linecap="round"/><text x="92" y="62" fill="#16130F" font-size="16" font-family="Geist Mono, ui-monospace, monospace">your business near me</text><rect x="40" y="94" width="320" height="76" rx="12" fill="#fff" stroke="#FFC21A" stroke-width="3"/><rect x="56" y="108" width="30" height="20" rx="4" fill="#FFC21A"/><text x="62" y="123" fill="#16130F" font-size="13" font-weight="700" font-family="Geist Mono, ui-monospace, monospace">#1</text><rect x="96" y="110" width="170" height="14" rx="4" fill="#16130F"/><rect x="56" y="138" width="270" height="8" rx="4" fill="#CFC9BD"/><rect x="56" y="152" width="220" height="8" rx="4" fill="#CFC9BD"/><rect x="40" y="184" width="320" height="44" rx="10" fill="#fff" opacity=".8"/><rect x="56" y="196" width="150" height="10" rx="4" fill="#CFC9BD"/><rect x="56" y="212" width="230" height="7" rx="3" fill="#E9E6DF"/><rect x="40" y="240" width="320" height="36" rx="10" fill="#fff" opacity=".55"/><rect x="56" y="252" width="130" height="9" rx="4" fill="#E9E6DF"/></svg></div><div class="ac-body"><h3 class="ac-name">SEO services</h3><p class="ac-line">Dedicated SEO and website ranking services.</p></div></article><article class="ac-card"><div class="ac-cover"><svg class="ac-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#FFC21A"/><rect x="40" y="40" width="320" height="220" rx="16" fill="#fff" stroke="#16130F" stroke-width="3"/><rect x="60" y="62" width="62" height="24" rx="6" fill="#16130F"/><text x="70" y="79" fill="#FBFAF6" font-size="14" font-weight="700" font-family="Geist Mono, ui-monospace, monospace">Ad</text><rect x="132" y="66" width="140" height="14" rx="4" fill="#CFC9BD"/><rect x="60" y="102" width="250" height="20" rx="5" fill="#16130F"/><rect x="60" y="132" width="270" height="9" rx="4" fill="#CFC9BD"/><rect x="60" y="148" width="210" height="9" rx="4" fill="#CFC9BD"/><rect x="60" y="184" width="110" height="44" rx="22" fill="#FFC21A"/><text x="94" y="212" fill="#16130F" font-size="16" font-weight="700" font-family="Geist, sans-serif">Call</text><rect x="182" y="184" width="110" height="44" rx="22" fill="none" stroke="#16130F" stroke-width="3"/><text x="203" y="212" fill="#16130F" font-size="16" font-weight="700" font-family="Geist, sans-serif">Website</text></svg></div><div class="ac-body"><h3 class="ac-name">Google Ads</h3><p class="ac-line">Search, display and YouTube advertising.</p></div></article><article class="ac-card"><div class="ac-cover"><svg class="ac-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#FBFAF6"/><defs><clipPath id="acc1"><circle cx="110" cy="128" r="52"/></clipPath></defs><circle cx="110" cy="128" r="59" fill="none" stroke="#FFC21A" stroke-width="5"/><image href="assets/img/rows/social-s14_1.webp" x="58" y="76" width="104" height="104" preserveAspectRatio="xMidYMid slice" clip-path="url(#acc1)"/><defs><clipPath id="acc2"><circle cx="212" cy="112" r="64"/></clipPath></defs><circle cx="212" cy="112" r="71" fill="none" stroke="#FFC21A" stroke-width="5"/><image href="assets/img/rows/social-s16_0.webp" x="148" y="48" width="128" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#acc2)"/><defs><clipPath id="acc3"><circle cx="312" cy="134" r="48"/></clipPath></defs><circle cx="312" cy="134" r="55" fill="none" stroke="#FFC21A" stroke-width="5"/><image href="assets/img/rows/social-s17_3.webp" x="264" y="86" width="96" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#acc3)"/><rect x="96" y="222" width="208" height="42" rx="21" fill="#16130F"/><path d="M128 236c-4-6-14-3-12 4 2 6 12 11 12 11s10-5 12-11c2-7-8-10-12-4z" fill="#FFC21A"/><rect x="152" y="238" width="120" height="10" rx="5" fill="#FBFAF6" opacity=".85"/></svg></div><div class="ac-body"><h3 class="ac-name">Influencer marketing</h3><p class="ac-line">Influencer identification and campaign coordination.</p></div></article><article class="ac-card"><div class="ac-cover"><svg class="ac-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#FBFAF6"/><rect x="36" y="36" width="328" height="228" rx="16" fill="#fff" stroke="#16130F" stroke-width="3"/><text x="58" y="70" fill="#16130F" font-size="14" font-family="Geist Mono, ui-monospace, monospace">REACH</text><text x="58" y="70" fill="#16130F" font-size="14" font-family="Geist Mono, ui-monospace, monospace"></text><rect x="60" y="180" width="22" height="50" rx="4" fill="#CFC9BD"/><rect x="96" y="158" width="22" height="72" rx="4" fill="#CFC9BD"/><rect x="132" y="170" width="22" height="60" rx="4" fill="#CFC9BD"/><rect x="168" y="134" width="22" height="96" rx="4" fill="#CFC9BD"/><rect x="204" y="110" width="22" height="120" rx="4" fill="#FFC21A"/><rect x="240" y="88" width="22" height="142" rx="4" fill="#FFC21A"/><path d="M60 234h214" stroke="#16130F" stroke-width="2"/><rect x="290" y="86" width="22" height="22" rx="6" fill="#FFC21A" stroke="#16130F" stroke-width="2.5"/><path d="M295 97l5 5 9-10" fill="none" stroke="#16130F" stroke-width="3"/><rect x="318" y="92" width="30" height="9" rx="4" fill="#CFC9BD"/><rect x="290" y="130" width="22" height="22" rx="6" fill="#FFC21A" stroke="#16130F" stroke-width="2.5"/><path d="M295 141l5 5 9-10" fill="none" stroke="#16130F" stroke-width="3"/><rect x="318" y="136" width="30" height="9" rx="4" fill="#CFC9BD"/><rect x="290" y="174" width="22" height="22" rx="6" fill="#fff" stroke="#16130F" stroke-width="2.5"/><rect x="318" y="180" width="30" height="9" rx="4" fill="#CFC9BD"/></svg></div><div class="ac-body"><h3 class="ac-name">Social media audit</h3><p class="ac-line">Account analysis and improvement recommendations.</p></div></article></div>
 <p class="ac-note addon-note">Add-ons are purchased separately; not included in monthly packages unless specifically mentioned.</p>
 </section>
 <section aria-labelledby="brand-kit-title" class="brand-kit section-wrap section-space" id="brand-kit">
@@ -3582,7 +3603,7 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 </div>
 <div class="brand-kit-footer">
 <span>
-      ONE-TIME PROJECT
+      One-time project
      </span>
 <strong>
       Quoted on scope
