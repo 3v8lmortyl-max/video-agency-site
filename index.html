@@ -3,6 +3,7 @@
 
 <html lang="en">
 <head>
+<meta http-equiv="Cache-Control" content="no-cache"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#FBFAF6" name="theme-color"/>
@@ -4429,63 +4430,50 @@ deck.addEventListener('scroll',function(){var x=deck.scrollLeft,best=0,bd=1e9;[]
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var phone=matchMedia('(max-width: 820px)').matches;
 function loop(track,speed){
+  /* v3: the row is the browser's own sideways scroller, so a finger drag and a fling feel exactly like any phone scroll.
+     The script only nudges it along while nobody is touching it, and quietly jumps it back by one set of cards to loop. */
   if(!track||track._al)return;track._al=1;
-  var started=false,visible=false,hover=false,touching=false,pos=0,half=0,last=0,inner,drag=null,nudge=0,cur=0,vel=0,inertia=false,moved=false;
-  function measure(){var first=inner.querySelector('.al-clone');half=first?first.offsetLeft-inner.firstElementChild.offsetLeft:0;}
-  function start(){
-    if(started)return;started=true;
-    var cs=getComputedStyle(track);
-    inner=document.createElement('div');inner.className='al-inner';
-    inner.style.cssText='display:flex;gap:'+cs.columnGap+';width:max-content;will-change:transform;backface-visibility:hidden;';
-    var kids=[].slice.call(track.children);
-    kids.forEach(function(k){inner.appendChild(k);});
-    kids.forEach(function(k){var c=k.cloneNode(true);c.classList.add('al-clone');c.setAttribute('aria-hidden','true');c.removeAttribute('id');
+  var started=false,visible=false,hover=false,touching=false,userUntil=0,pos=0,set=0,last=0,mine=-1;
+  function measure(){var c1=track.querySelector('.al-clone[data-set="1"]');set=c1?c1.offsetLeft-track.firstElementChild.offsetLeft:0;}
+  function clone(k,n){var c=k.cloneNode(true);c.classList.add('al-clone');c.setAttribute('data-set',n);c.setAttribute('aria-hidden','true');c.removeAttribute('id');
       [].forEach.call(c.querySelectorAll('[id]'),function(e){e.removeAttribute('id');});
       [].forEach.call(c.querySelectorAll('a,button,[tabindex],summary,input'),function(e){e.setAttribute('tabindex','-1');});
       [].forEach.call(c.querySelectorAll('.bp-stage,.wr-pieces,.pr-plates,.pr-marks'),function(e){e.remove();});
       [c].concat([].slice.call(c.querySelectorAll('.wr-card'))).forEach(function(e){if(e.classList){e.classList.remove('is-bp','is-assembling','is-printing');}});
       [].forEach.call(c.querySelectorAll('img'),function(i){i.loading='eager';i.removeAttribute('style');});
-      inner.appendChild(c);});
-    [].forEach.call(inner.querySelectorAll('img'),function(i){i.draggable=false;});
-    pos=track.scrollLeft;track.scrollLeft=0;
-    track.appendChild(inner);
-    track.style.overflow='hidden';track.style.scrollSnapType='none';track.style.touchAction='pan-y';track.style.userSelect='none';track.style.webkitUserSelect='none';
-    measure();addEventListener('resize',measure,{passive:true});
+      return c;}
+  function start(){
+    if(started)return;started=true;
+    var kids=[].slice.call(track.children);
+    [1,2].forEach(function(n){kids.forEach(function(k){track.appendChild(clone(k,n));});});
+    [].forEach.call(track.querySelectorAll('img'),function(i){i.draggable=false;});
+    track.style.scrollSnapType='none';track.style.scrollBehavior='auto';track.style.webkitOverflowScrolling='touch';track.style.overscrollBehaviorX='contain';
+    measure();addEventListener('resize',function(){var r=set?(pos%set)/set:0;measure();pos=set+r*set;put();},{passive:true});
+    pos=set;put();
     requestAnimationFrame(tick);
   }
-  function wrap(){if(half>0){while(pos>=half)pos-=half;while(pos<0)pos+=half;}}
-  function paint(){wrap();inner.style.transform='translate3d('+(-pos).toFixed(2)+'px,0,0)';}
+  function put(){track.scrollLeft=pos;mine=track.scrollLeft;}
+  function idle(){return !touching&&!hover&&performance.now()>userUntil;}
   function tick(t){
     var dt=last?Math.min(50,t-last):16;last=t;
-    if(visible&&!document.hidden&&half>0&&!drag){
-      if(nudge){var step=nudge*Math.min(1,dt/140);pos+=step;nudge-=step;if(Math.abs(nudge)<.5)nudge=0;cur=0;}
-      else if(inertia){pos+=vel*dt/1000;vel*=Math.exp(-dt/330);
-        var target=(hover||touching)?0:speed;if(Math.abs(vel)<=Math.max(30,Math.abs(target))){inertia=false;cur=vel;}}
-      else{var tg=(hover||touching)?0:speed;cur+=(tg-cur)*Math.min(1,dt/420);pos+=cur*dt/1000;}
-      paint();
+    if(visible&&!document.hidden&&set>0&&idle()){
+      if(Math.abs(track.scrollLeft-mine)>1.5)pos=track.scrollLeft;
+      pos+=speed*dt/1000;
+      if(pos>=2*set)pos-=set;else if(pos<set*0.5)pos+=set;
+      put();
     }
     requestAnimationFrame(tick);
   }
-  /* finger and mouse drag: the cards follow the pointer exactly, then glide on with the release speed and ease back into the loop */
-  var samples=[];
-  track.addEventListener('pointerdown',function(e){if(!inner||(e.pointerType==='mouse'&&e.button!==0))return;
-    drag={id:e.pointerId,x:e.clientX,y:e.clientY,p:pos,lock:0};samples=[[e.timeStamp,e.clientX]];inertia=false;nudge=0;moved=false;touching=e.pointerType!=='mouse';});
-  track.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-    if(!drag.lock){if(Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)){drag.lock=1;moved=true;try{track.setPointerCapture(e.pointerId);}catch(_){}}else if(Math.abs(dy)>8){drag=null;touching=false;return;}else return;}
-    pos=drag.p-dx;paint();samples.push([e.timeStamp,e.clientX]);if(samples.length>6)samples.shift();
-    if(e.cancelable)e.preventDefault();});
-  function end(e){if(!drag||(e&&e.pointerId!==drag.id))return;
-    if(drag.lock&&samples.length>1){var a=samples[0],b=samples[samples.length-1],dtm=Math.max(16,b[0]-a[0]);
-      if(e&&e.timeStamp-b[0]>90){vel=0;}else{vel=-(b[1]-a[1])/dtm*1000;}
-      vel=Math.max(-4000,Math.min(4000,vel));inertia=Math.abs(vel)>40;cur=inertia?0:cur;}
-    drag=null;touching=false;}
-  track.addEventListener('pointerup',end);track.addEventListener('pointercancel',end);track.addEventListener('lostpointercapture',function(e){end(e);});
-  track.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+  /* any scroll that the script did not make is the visitor's: hold the auto-move until 2s after it settles */
+  track.addEventListener('scroll',function(){if(Math.abs(track.scrollLeft-mine)>1.5){userUntil=performance.now()+2000;pos=track.scrollLeft;}},{passive:true});
+  track.addEventListener('touchstart',function(){touching=true;},{passive:true});
+  track.addEventListener('touchend',function(){touching=false;userUntil=performance.now()+2000;},{passive:true});
+  track.addEventListener('touchcancel',function(){touching=false;userUntil=performance.now()+2000;},{passive:true});
   track.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hover=true;});
-  track.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hover=false;});
+  track.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){hover=false;userUntil=performance.now()+600;}});
   track.addEventListener('focusin',function(){hover=true;});track.addEventListener('focusout',function(){hover=false;});
   var row=track.closest('.wr-row')||track;
-  [].forEach.call(row.querySelectorAll('.wr-arrow'),function(b){b.addEventListener('click',function(e){e.stopImmediatePropagation();inertia=false;nudge+=(+b.dataset.dir||1)*track.clientWidth*0.7;},true);});
+  [].forEach.call(row.querySelectorAll('.wr-arrow'),function(b){b.addEventListener('click',function(){userUntil=performance.now()+2500;});});
   new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible&&!started)setTimeout(start,phone?1500:2200);},{rootMargin:'0px 0px -10% 0px'}).observe(row);
 }
 function advance(deck){
