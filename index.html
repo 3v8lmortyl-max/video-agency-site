@@ -1394,6 +1394,21 @@ main > #work-rows .wr-row { margin-inline: calc(-1 * max(var(--pad-panel), calc(
 .lw-curtain.gi-skip { animation: gi-fade .3s ease forwards !important; }
 @keyframes gi-fade { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .lw-curtain { display: none !important; } }
+
+/* ===== Colour hold: keep the page rich white after scrolling (Dec 15) =====
+   1. The board between panels was a warm beige (#ECE8DE) that read as yellow next to the white panels; it is now a neutral grey-white.
+   2. html carries the same white, so pulling past the top or bottom on a phone shows white, not beige.
+   3. On touch screens a tap leaves :hover switched on, which painted add-on tiles, row arrows and hero cards yellow; those hover colours now apply only with a real mouse. */
+:root { --board: #EFEEEB; }
+html, body { background-color: var(--board); }
+html { background-color: #FBFAF6; }
+@media (hover: none), (pointer: coarse) {
+  .addon-tile:hover:not([open]), .ad-live .addon-tile:hover:not([open]) { background: var(--paper) !important; }
+  .ad-live .addon-tile:hover:not([open]) summary b { background: transparent; }
+  .wr-arrow:hover { background: transparent; }
+  .lw-lb-btn:hover { background: transparent; }
+  #top.lw .lw-card:hover { transform: none; filter: saturate(.9); box-shadow: 0 0 0 1.5px rgba(22,19,15,.12); z-index: auto; }
+}
 </style>
 
 </head>
