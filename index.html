@@ -1267,6 +1267,44 @@ main > .contact { padding: calc(var(--pad-panel) * 1.4) var(--pad-panel); }
   #top.lw .lw-rot { display: block; width: fit-content; margin-top: .04em; }
 }
 main > .client-band { width: min(100% - 2 * var(--gut), var(--content) + 2 * var(--pad-panel)); margin: var(--gut) auto 0; border: 2px solid var(--ink); border-radius: var(--r-panel); overflow: clip; }
+/* ===== Editorial layer: fewer gimmicks, real hierarchy, the work leads ===== */
+/* type: Instrument Serif for section headings, Bricolage only for the hero line and numbers, Geist for the rest */
+.section-heading h2, .package-heading h2, .addons-heading h2, .brand-kit-heading h2, .logofolio-heading h2, .process-heading h2, .matrix-heading h3, .contact h2 {
+  font-family: var(--serif) !important; font-weight: 400 !important; letter-spacing: -.015em !important; line-height: 1 !important; text-transform: none; }
+.section-heading h2, .package-heading h2, .addons-heading h2, .brand-kit-heading h2, .process-heading h2 { font-size: clamp(44px, 6.4vw, 96px) !important; }
+.logofolio-heading h2 { font-size: clamp(44px, 5.4vw, 84px) !important; }
+.matrix-heading h3 { font-size: clamp(32px, 3.6vw, 52px) !important; }
+.contact h2 { font-size: clamp(52px, 8vw, 128px) !important; }
+.package-heading h2 .highlight-word, .contact h2 .cx-hl { font-style: italic; }
+/* labels: plain small text, no pills, no caps, no dots, no numbers */
+.section-kicker, .contact-kicker { padding: 0 !important; border: 0 !important; border-radius: 0 !important; font: 500 14px/1.2 var(--body) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--muted); margin: 0 0 12px !important; }
+.section-kicker::before, .contact-kicker::before { display: none !important; }
+.section-kicker-light { color: rgba(251,250,246,.66) !important; }
+.contact-kicker { color: rgba(251,250,246,.7) !important; }
+.wr-chip { padding: 0 !important; border: 0 !important; background: none !important; font: 500 13px/1 var(--body) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--muted); }
+/* hero: one strong line, one primary action */
+#top.lw h1 { font-weight: 700; letter-spacing: -.035em; }
+#top.lw h1 .lw-mark { background: var(--yellow); color: var(--ink); padding: 0 .12em; border-radius: .1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+#top.lw .lw-kick { font: 500 14px/1.2 var(--body); letter-spacing: 0; color: var(--muted); }
+#top.lw .lw-kick i { display: none; }
+#top.lw .lw-btns { align-items: center; gap: 22px; }
+#top.lw .lw-link { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; pointer-events: auto; }
+#top.lw .lw-badge { display: none !important; }
+/* rhythm: the work and the Logofolio run edge to edge, everything else stays in panels */
+main > #work-rows, main > .logofolio { width: 100%; border-radius: 0; border-left: 0; border-right: 0; padding-inline: max(var(--pad-panel), calc((100% - var(--content)) / 2)); }
+main > #work-rows > .section-heading { margin-inline: calc(-1 * max(var(--pad-panel), calc((100vw - var(--content)) / 2))); padding-inline: max(var(--pad-panel), calc((100vw - var(--content)) / 2)); }
+main > #work-rows .wr-row { margin-inline: calc(-1 * max(var(--pad-panel), calc((100vw - var(--content)) / 2))); padding-inline: max(var(--pad-panel), calc((100vw - var(--content)) / 2)); }
+.wr-card { --h: 440px !important; }
+@media (max-width: 820px) { .wr-card { --h: 320px !important; } }
+/* the band of outlined words added noise, not meaning */
+.ad-marquee { display: none !important; }
+/* one main action per section: the rest are quiet */
+.package-cta-row .button, .brand-kit-footer .button { background: transparent !important; color: var(--ink) !important; border: 2px solid var(--ink) !important; box-shadow: none !important; }
+.kit-item:hover, .exploded-kit .kit-item:hover { transform: none !important; }
+@media (max-width: 640px) {
+  #top.lw .lw-btns { flex-wrap: wrap !important; gap: 14px; }
+  .section-kicker, .contact-kicker { font-size: 13px !important; }
+}
 </style>
 
 </head>
@@ -1501,10 +1539,10 @@ main > .client-band { width: min(100% - 2 * var(--gut), var(--content) + 2 * var
 <div aria-hidden="true" class="lw-veil"></div>
 <div aria-hidden="true" class="lw-grain"></div>
 <div class="lw-copy">
-<p class="lw-kick"><i></i>DESIGN STUDIO · HYDERABAD</p>
-<h1 id="hero-title"><span class="lw-l"><span>Brands that</span></span><span class="lw-l"><span>get <span class="lw-rot" id="lw-rot"><span>noticed.</span></span></span></span></h1>
-<p class="lw-sub">Logos, branding, social, print and shoots, by Saikiran Talla.</p>
-<div class="lw-btns"><a class="lw-b lw-y" href="#work-rows">See the work</a><a class="lw-b" href="#contact">WhatsApp us</a></div>
+<p class="lw-kick">Saikiran Talla · Graphicrafts, Hyderabad</p>
+<h1 id="hero-title"><span class="lw-l"><span>I design brands for</span></span><span class="lw-l"><span><mark class="lw-mark">homegrown</mark> businesses</span></span></h1>
+<p class="lw-sub">Logos, social posts, print and shoots for food brands, schools, real estate and skincare. From the first sketch to the files you print.</p>
+<div class="lw-btns"><a class="lw-b lw-y" href="#work-rows">See my work</a><a class="lw-link" href="#contact">Or message me on WhatsApp →</a></div>
 </div>
 <div aria-hidden="true" class="lw-badge"><svg viewBox="0 0 100 100"><defs><path d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" id="lw-c"></path></defs><text font-family="Geist Mono" font-size="7.6" letter-spacing="1.6"><textPath href="#lw-c">GRAPHICRAFTS · BRANDING · SOCIAL · PRINT · </textPath></text></svg><b>g.</b></div>
 <div aria-hidden="true" class="lw-tick" id="lw-tick"><div id="lw-tk"></div></div>
@@ -1512,11 +1550,9 @@ main > .client-band { width: min(100% - 2 * var(--gut), var(--content) + 2 * var
 <section aria-labelledby="services-title" class="services section-wrap section-space" id="services">
 <div class="section-heading services-heading">
 <p class="section-kicker">
-      01 / What I do
+      Services
      </p>
-<h2 id="services-title">
-      One studio for the whole brand.
-     </h2>
+<h2 id="services-title">What I do</h2>
 </div>
 <div class="services-grid sv-live">
 <article class="service-card">
@@ -1638,11 +1674,9 @@ main > .client-band { width: min(100% - 2 * var(--gut), var(--content) + 2 * var
 <section aria-labelledby="work-rows-title" class="work-rows section-wrap section-space" id="work-rows">
 <div class="section-heading">
 <p class="section-kicker">
-      02 / Work by service
+      Work
      </p>
-<h2 id="work-rows-title">
-      Real work, row by row.
-     </h2>
+<h2 id="work-rows-title">Recent work, by service</h2>
 </div>
 <div aria-label="Graphicrafts in numbers" class="wr-stats" role="list">
 <div class="wr-stat" role="listitem"><strong data-count="20">20</strong><span>Brands in portfolio</span></div>
@@ -1712,15 +1746,9 @@ main > .client-band { width: min(100% - 2 * var(--gut), var(--content) + 2 * var
 <div class="package-heading">
 <div>
 <p class="section-kicker">
-       03 / Monthly packages
+       Monthly packages
       </p>
-<h2 id="packages-title">
-       Pick your pace.
-       <br/>
-<span class="highlight-word">
-        Build your presence.
-       </span>
-</h2>
+<h2 id="packages-title">Monthly <span class="highlight-word">digital marketing</span> plans</h2>
 </div>
 <div aria-label="All packages are one month" class="package-heading-note">
 <strong>
@@ -2170,9 +2198,7 @@ main > .client-band { width: min(100% - 2 * var(--gut), var(--content) + 2 * var
 </article>
 </div>
 <div class="package-cta-row">
-<span>
-      One month. Clear deliverables. Built around your next stage.
-     </span>
+<span>Each plan runs for one month at a time.</span>
 <a class="button button-dark" href="#contact">
       Ask for a quote
       <span aria-hidden="true">
@@ -2182,14 +2208,9 @@ main > .client-band { width: min(100% - 2 * var(--gut), var(--content) + 2 * var
 </div>
 <div class="matrix-heading">
 <p class="section-kicker">
-      Included by tier
+      Compare plans
      </p>
-<h3>
-      Every moving part,
-      <span>
-       mapped.
-      </span>
-</h3>
+<h3>What each plan includes</h3>
 <p class="matrix-key" aria-label="How to read the table"><span><span class="matrix-level level-1" aria-hidden="true"><i></i><i></i><i></i></span>Light</span><span><span class="matrix-level level-2" aria-hidden="true"><i></i><i></i><i></i></span>More</span><span><span class="matrix-level level-3" aria-hidden="true"><i></i><i></i><i></i></span>Full depth</span><span><b aria-hidden="true">—</b>Not included</span></p>
 </div>
 <div aria-label="Package feature comparison" class="comparison-matrix" id="comparison-matrix" role="table">
@@ -3176,11 +3197,9 @@ main > .client-band { width: min(100% - 2 * var(--gut), var(--content) + 2 * var
 <div class="addons-heading">
 <div>
 <p class="section-kicker">
-       04 / Add-ons
+       Add-ons
       </p>
-<h2 id="addons-title">
-       Need one more thing?
-      </h2>
+<h2 id="addons-title">Add-ons, booked on their own</h2>
 </div>
 <span class="addon-count">
       12
@@ -3430,13 +3449,11 @@ main > .client-band { width: min(100% - 2 * var(--gut), var(--content) + 2 * var
 <section aria-labelledby="brand-kit-title" class="brand-kit section-wrap section-space" id="brand-kit">
 <div class="brand-kit-heading">
 <p class="section-kicker">
-      05 / Brand kit, one-time
+      Brand kit · one-time project
      </p>
-<h2 id="brand-kit-title">
-      The Brand Kit.
-     </h2>
+<h2 id="brand-kit-title">Brand kit</h2>
 <p>
-      One complete visual language, built to stay consistent.
+      A one-time project: your logo and its variations, colours, type and guidelines, plus the everyday files like business cards and letterheads.
      </p>
 </div>
 <div aria-label="Brand kit deliverables" class="exploded-kit">
@@ -3569,11 +3586,9 @@ main > .client-band { width: min(100% - 2 * var(--gut), var(--content) + 2 * var
 <div class="logofolio-inner section-wrap">
 <div class="logofolio-heading">
 <p class="section-kicker section-kicker-light">
-       06 / Logofolio
+       Logofolio
       </p>
-<h2 id="logofolio-title">
-       Marks I've drawn for local businesses.
-      </h2>
+<h2 id="logofolio-title">Marks I've drawn for local businesses</h2>
 </div>
 <div class="lf-stage">
 <div class="lf-feature">
@@ -3588,11 +3603,9 @@ main > .client-band { width: min(100% - 2 * var(--gut), var(--content) + 2 * var
 <section aria-labelledby="process-title" class="process section-wrap section-space" id="process">
 <div class="section-heading process-heading">
 <p class="section-kicker">
-      07 / How we work
+      How we work
      </p>
-<h2 id="process-title">
-      Four steps, no surprises.
-     </h2>
+<h2 id="process-title">Four steps, no surprises</h2>
 </div>
 <div class="process-grid ps-live">
 <article class="process-card">
@@ -3653,123 +3666,83 @@ main > .client-band { width: min(100% - 2 * var(--gut), var(--content) + 2 * var
 <span>
        FIA Home Foods
       </span>
-<b aria-hidden="true">
-       ✦
-      </b>
+<b aria-hidden="true">/</b>
 <span>
        Bima Street
       </span>
-<b aria-hidden="true">
-       ✦
-      </b>
+<b aria-hidden="true">/</b>
 <span>
        Axonify EV
       </span>
-<b aria-hidden="true">
-       ✦
-      </b>
+<b aria-hidden="true">/</b>
 <span>
        Keha Skin Clinic
       </span>
-<b aria-hidden="true">
-       ✦
-      </b>
+<b aria-hidden="true">/</b>
 <span>
        Zochii
       </span>
-<b aria-hidden="true">
-       ✦
-      </b>
+<b aria-hidden="true">/</b>
 <span>
        Guru The Global School
       </span>
-<b aria-hidden="true">
-       ✦
-      </b>
+<b aria-hidden="true">/</b>
 <span>
        MK Dental
       </span>
-<b aria-hidden="true">
-       ✦
-      </b>
+<b aria-hidden="true">/</b>
 <span>
        Amista Cosmetology
       </span>
-<b aria-hidden="true">
-       ✦
-      </b>
+<b aria-hidden="true">/</b>
 <span>
        Greenstone AAC
       </span>
-<b aria-hidden="true">
-       ✦
-      </b>
+<b aria-hidden="true">/</b>
 <span>
        Orient Spectra
       </span>
-<b aria-hidden="true">
-       ✦
-      </b>
+<b aria-hidden="true">/</b>
 <span aria-hidden="true">
        FIA Home Foods
       </span>
-<b aria-hidden="true">
-       ✦
-      </b>
+<b aria-hidden="true">/</b>
 <span aria-hidden="true">
        Bima Street
       </span>
-<b aria-hidden="true">
-       ✦
-      </b>
+<b aria-hidden="true">/</b>
 <span aria-hidden="true">
        Axonify EV
       </span>
-<b aria-hidden="true">
-       ✦
-      </b>
+<b aria-hidden="true">/</b>
 <span aria-hidden="true">
        Keha Skin Clinic
       </span>
-<b aria-hidden="true">
-       ✦
-      </b>
+<b aria-hidden="true">/</b>
 <span aria-hidden="true">
        Zochii
       </span>
-<b aria-hidden="true">
-       ✦
-      </b>
+<b aria-hidden="true">/</b>
 <span aria-hidden="true">
        Guru The Global School
       </span>
-<b aria-hidden="true">
-       ✦
-      </b>
+<b aria-hidden="true">/</b>
 <span aria-hidden="true">
        MK Dental
       </span>
-<b aria-hidden="true">
-       ✦
-      </b>
+<b aria-hidden="true">/</b>
 <span aria-hidden="true">
        Amista Cosmetology
       </span>
-<b aria-hidden="true">
-       ✦
-      </b>
+<b aria-hidden="true">/</b>
 <span aria-hidden="true">
        Greenstone AAC
       </span>
-<b aria-hidden="true">
-       ✦
-      </b>
+<b aria-hidden="true">/</b>
 <span aria-hidden="true">
        Orient Spectra
       </span>
-<b aria-hidden="true">
-       ✦
-      </b>
+<b aria-hidden="true">/</b>
 </div>
 </div>
 </section>
@@ -3779,9 +3752,7 @@ main > .client-band { width: min(100% - 2 * var(--gut), var(--content) + 2 * var
 <p class="contact-kicker">
       Got a brand to build?
      </p>
-<h2 id="contact-title">
-      Let's make yours the one they <span class="cx-hl">remember.</span>
-</h2>
+<h2 id="contact-title">Tell me what you're <span class="cx-hl">building</span></h2>
 <div class="contact-actions">
 <a class="button cx-main" href="#">
 <i aria-hidden="true" class="cx-dot"></i>
@@ -3980,7 +3951,7 @@ return {phone:phone,whenLoaded:whenLoaded,preload:preload,watch:watch,near:near}
   gsap.from('#top .lw-badge', { scale: 0, rotation: -180, duration: 1, ease: 'back.out(1.8)', delay: D + 1.1 });
   const words = ['noticed.', 'remembered.', 'loved.', 'talked about.']; let w = 0; const rot = document.getElementById('lw-rot');
   let heroOn = true;
-  setInterval(() => { if (!heroOn || document.hidden) return; w = (w + 1) % words.length; const old = rot.firstElementChild; const nu = document.createElement('span'); nu.textContent = words[w]; rot.appendChild(nu); gsap.set(rot, { width: old.offsetWidth }); gsap.set(nu, { position: 'absolute', left: 0, top: 0, yPercent: 110 });
+  if (rot) setInterval(() => { if (!heroOn || document.hidden) return; w = (w + 1) % words.length; const old = rot.firstElementChild; const nu = document.createElement('span'); nu.textContent = words[w]; rot.appendChild(nu); gsap.set(rot, { width: old.offsetWidth }); gsap.set(nu, { position: 'absolute', left: 0, top: 0, yPercent: 110 });
     gsap.to(old, { yPercent: -110, duration: .6, ease: 'power3.inOut' }); gsap.to(nu, { yPercent: 0, duration: .6, ease: 'power3.inOut', onComplete: () => { old.remove(); gsap.set(nu, { position: 'relative' }); } }); gsap.to(rot, { width: nu.offsetWidth, duration: .6, ease: 'power3.inOut' }); }, 2200);
   if (fine) hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; gsap.to(wall, { x: -x * 24, y: -y * 16, rotation: -8 + x * 1.5, duration: 1.2, ease: 'power3.out', overwrite: 'auto' }); });
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { heroOn = es[0].isIntersecting; hero.classList.toggle('lw-off', !heroOn); [...loops, tl].forEach(l => heroOn ? l.resume() : l.pause()); }).observe(hero);
@@ -4142,7 +4113,7 @@ document.querySelectorAll('.wr-row[data-anim="blueprint"]').forEach(function(row
     card._bpPlay=GC.watch(card,{dur:PH?1.7:2.5,idle:function(){return card._bp==='idle'},done:function(){return card._bp==='done'},play:card._bpPlay,
       finish:function(){if(card._bpTl)card._bpTl.progress(1);else{gsap.killTweensOf(slices.concat(lines,[art,sh,svg,dot]));gsap.set(slices,{clipPath:'inset(0% 0 0% 0)',y:0});gsap.set([svg,sh,dot],{opacity:0});}card._bp='done';}});
     if(io)io.observe(card);
-    if(matchMedia('(hover: hover) and (pointer: fine)').matches){
+    if(false){
       card.addEventListener('pointermove',function(e){var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;gsap.to(card,{rotationY:x*14,rotationX:-y*12,scale:1.06,transformPerspective:700,duration:.4,ease:'power2.out',overwrite:'auto'});});
       card.addEventListener('pointerleave',function(){gsap.to(card,{rotationY:0,rotationX:0,scale:1,duration:.6,ease:'power3.out',overwrite:'auto',clearProps:'transform'});});
     }
@@ -4295,7 +4266,7 @@ if(pg){var cards=[].slice.call(pg.querySelectorAll('.process-card'));
 }
 /* contact: magnetic button */
 var cx=document.querySelector('.contact.cx'),btn=cx&&cx.querySelector('.cx-main');
-if(cx&&btn&&!reduce&&window.gsap&&matchMedia('(hover: hover) and (pointer: fine)').matches){
+if(false){
   cx.addEventListener('pointermove',function(e){var r=btn.getBoundingClientRect(),bx=r.left+r.width/2,by=r.top+r.height/2,dx=e.clientX-bx,dy=e.clientY-by,dist=Math.hypot(dx,dy);
     if(dist<220){gsap.to(btn,{x:dx*.32,y:dy*.32,duration:.4,ease:'power3.out'});}else{gsap.to(btn,{x:0,y:0,duration:.6,ease:'elastic.out(1,.5)'});}});
   cx.addEventListener('pointerleave',function(){gsap.to(btn,{x:0,y:0,duration:.6,ease:'elastic.out(1,.5)'});});
