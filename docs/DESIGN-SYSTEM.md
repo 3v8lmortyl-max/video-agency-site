@@ -26,13 +26,14 @@ The page reads as a board of panels fitted together. Every section below the her
 - Shadow: only raised, clickable tiles get 4px 4px 0 ink. No soft shadows.
 
 ## Panel anatomy
-1. Header strip: section chip (mono, numbered "01" to "07"), H2, optional one-line sub.
+1. Header strip: plain section label, H2, optional one-line sub.
    Separated from the body by a full-width 2px ink seam.
 2. Body: tiles.
 
-## Type scale
-- Chip / label: Geist Mono 11px (phone 10px min), 600, +0.14em, uppercase.
-- H2: Bricolage Grotesque 800, clamp(34px, 5.2vw, 68px), line-height .95, -0.045em.
+## Type scale (editorial pass)
+- Section label: Geist 14px, 500, muted, sentence case. No pills, no numbers, no caps.
+- H2: Instrument Serif 400, clamp(44px, 6.4vw, 96px), line-height 1, no full stop.
+- Hero line: Bricolage Grotesque 700, one yellow word. Bricolage otherwise only for numbers and tile titles.
 - Tile title: Bricolage 700, 20 to 24px.
 - Body: Geist 15px (phone 14px), muted #6E675C.
 - Nothing smaller than 10px anywhere.
@@ -43,3 +44,11 @@ The page reads as a board of panels fitted together. Every section below the her
   loaded and the animation is about to start; a watchdog forces the finished state.
 - Phones: play once, shorter (about 0.6 to 1s), no replays on scroll back, no pinning.
 - Off-screen loops pause. prefers-reduced-motion shows finished states only.
+
+## Rhythm
+- Work rows and the Logofolio run edge to edge; everything else sits in panels.
+- One main action per section; secondary actions are outlined buttons or text links.
+
+## Copy
+- First person, Saikiran's voice. Specific to his clients and work. Facts only, no new claims.
+- No stock taglines, no sparkles or stars, no rotating badges, no decorative word bands.
