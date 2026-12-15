@@ -1573,6 +1573,19 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 .comparison-matrix, .matrix-footnotes, .services-grid { overflow: hidden; }
 /* Logo row: the second line only repeated the name for several logos, so the row shows names only */
 .lm-card figcaption span { display: none; }
+/* Stats: soft dividers like every other tile; the fifth stat fills the last row on phones */
+.wr-stats { background: rgba(22,19,15,.16) !important; }
+@media (max-width: 820px) { .wr-stats > .wr-stat:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+/* Plans: every tier card on the same white; Premium alone carries the accent */
+.tier-standard { background: #FFFFFF !important; }
+.matrix-group-label { background: #F3F1EC !important; }
+.matrix-heading .section-kicker { flex: 0 0 100% !important; width: 100% !important; }
+/* Footer on phones: brand on its own row, then a tidy two-column list instead of a ragged wrap */
+@media (max-width: 820px) {
+  .footer-inner { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0 16px !important; padding-block: 18px !important; }
+  .footer-inner .footer-brand { grid-column: 1 / -1; margin-bottom: 6px; }
+  .footer-inner > span, .footer-inner > a:not(.footer-brand) { justify-content: flex-start !important; min-height: 40px; }
+}
 </style>
 
 </head>
