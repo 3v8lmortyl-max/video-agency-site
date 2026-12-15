@@ -1107,8 +1107,6 @@ html { max-width: 100%; overflow-x: hidden; }
 #top.lw .lw-tick span{margin:0 22px}
 #top.lw .lw-tick em{font-style:normal;color:#FFC21A}
 .lw-curtain{position:fixed;inset:0;z-index:100;background:#FFC21A;display:grid;place-items:center;pointer-events:none}
-.lw-curtain b{font:800 clamp(60px,12vw,180px) 'Bricolage Grotesque',sans-serif;letter-spacing:-.06em;color:#14110D;display:block;overflow:hidden}
-.lw-curtain b span{display:inline-block}
 .lw-cur{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#14110D;z-index:99;pointer-events:none;transform:translate(-50%,-50%);display:grid;place-items:center;font:600 11px 'Geist Mono',monospace;letter-spacing:.1em;color:#14110D;overflow:hidden;white-space:nowrap;opacity:0;transition:opacity .2s}
 .lw-cur.on{opacity:1}
 .lw-cur.big{background:#FFC21A}
@@ -1341,6 +1339,62 @@ main > #work-rows .wr-row { margin-inline: calc(-1 * max(var(--pad-panel), calc(
   #top.lw .lw-copy { left: 20px !important; right: 20px !important; top: auto !important; bottom: 26px !important; transform: none !important; width: auto; }
   #top.lw h1 { font-size: clamp(34px, 9.4vw, 52px) !important; }
 }
+
+
+
+/* ===== Opening: the tools build the brand. Pen draws the mark, swatch fills it, crop marks frame it, type sets the name, the page opens through the frame ===== */
+.lw-curtain:not(.gi-run) { display: none !important; }
+.lw-curtain.gi-run { z-index: 300; background: transparent !important; overflow: hidden; color: var(--ink); pointer-events: none; }
+/* the yellow is the outside of a window; the window opens at the end */
+.gb-win { position: absolute; left: 50%; top: 50%; width: min(88vw, 640px); height: clamp(150px, 26vmin, 210px); transform: translate(-50%, -50%); background: #FFC21A; box-shadow: 0 0 0 160vmax #FFC21A;
+  animation: gb-open .01s linear 3.12s forwards, gb-grow .8s cubic-bezier(.65,0,.25,1) 3.15s forwards; }
+.gb-crop { position: absolute; width: 26px; height: 26px; border: 0 solid var(--ink); opacity: 0; animation: gb-snap .42s cubic-bezier(.3,1.6,.5,1) forwards; }
+.gb-tl { left: -2px; top: -2px; border-width: 3px 0 0 3px; --cx: -18vmin; --cy: -14vmin; animation-delay: 1.85s; }
+.gb-tr { right: -2px; top: -2px; border-width: 3px 3px 0 0; --cx: 18vmin; --cy: -14vmin; animation-delay: 1.92s; }
+.gb-bl { left: -2px; bottom: -2px; border-width: 0 0 3px 3px; --cx: -18vmin; --cy: 14vmin; animation-delay: 1.99s; }
+.gb-br { right: -2px; bottom: -2px; border-width: 0 3px 3px 0; --cx: 18vmin; --cy: 14vmin; animation-delay: 2.06s; }
+/* the lockup */
+.gb-lock { position: relative; z-index: 2; display: flex; align-items: center; gap: clamp(12px, 2.4vmin, 20px); animation: gb-leave .25s ease-in 2.95s forwards; }
+.gb-mark { position: relative; width: 100px; height: 100px; flex: none; }
+.gb-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.gb-line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: gb-draw .8s cubic-bezier(.45,0,.3,1) .5s forwards; }
+.gb-fill { fill: var(--ink); transform-origin: 50px 60px; transform: scale(0); animation: gb-fill .38s cubic-bezier(.3,1.3,.5,1) 1.45s forwards; }
+.gb-glyph { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 6px; color: #FFC21A; font: 800 60px/1 var(--display); letter-spacing: -.08em; opacity: 0; transform: scale(.6); animation: gb-pop .3s cubic-bezier(.3,1.6,.5,1) 1.72s forwards; }
+/* pen: flies in from the left, then draws the outline by riding its path */
+.gb-nib { position: absolute; left: 0; top: 0; width: 34px; height: 34px; z-index: 3;
+  offset-path: path('M 24 4 H 76 A 20 20 0 0 1 96 24 V 76 A 20 20 0 0 1 76 96 H 24 A 20 20 0 0 1 4 76 V 24 A 20 20 0 0 1 24 4 Z'); offset-rotate: 0deg; offset-anchor: 4px 30px; offset-distance: 0%;
+  transform: translateX(-60vw); animation: gb-nib-in .45s cubic-bezier(.2,.8,.2,1) .05s forwards, gb-nib-draw .8s cubic-bezier(.45,0,.3,1) .5s forwards, gb-nib-out .3s ease-in 1.32s forwards; }
+.gb-nib svg { width: 100%; height: 100%; display: block; }
+/* swatch: drops onto the outline and pours into the fill */
+.gb-swatch { position: absolute; left: 50%; top: 50%; width: 54px; height: 30px; margin: -15px 0 0 -27px; display: flex; gap: 3px; padding: 3px; border: 2px solid var(--ink); border-radius: 6px; background: #FBFAF6; transform: translateY(70vh) rotate(-20deg); z-index: 3;
+  animation: gb-sw-in .4s cubic-bezier(.2,.8,.2,1) 1.05s forwards, gb-sw-pour .22s ease-in 1.45s forwards; }
+.gb-swatch b { flex: 1; border-radius: 2px; background: var(--ink); }
+.gb-swatch b:nth-child(2) { background: #FFC21A; }
+.gb-swatch b:nth-child(3) { background: #FBFAF6; border: 1px solid var(--ink); }
+/* type: the Aa glyph slides in and sets the name */
+.gb-type { position: relative; display: flex; align-items: center; }
+.gb-aa { position: absolute; left: 0; top: 50%; font: italic 400 clamp(40px, 8vmin, 64px)/1 var(--serif); transform: translate(60vw, -50%); opacity: 1;
+  animation: gb-aa-in .35s cubic-bezier(.2,.8,.2,1) 2.05s forwards, gb-aa-out .18s ease-in 2.34s forwards; }
+.gb-word { font: 800 clamp(34px, 7.4vmin, 66px)/1 var(--display); letter-spacing: -.05em; clip-path: inset(0 100% 0 0); animation: gb-set .45s steps(12, end) 2.3s forwards; }
+@keyframes gb-draw { to { stroke-dashoffset: 0; } }
+@keyframes gb-fill { to { transform: scale(1); } }
+@keyframes gb-pop { to { opacity: 1; transform: none; } }
+@keyframes gb-nib-in { to { transform: none; } }
+@keyframes gb-nib-draw { to { offset-distance: 100%; } }
+@keyframes gb-nib-out { to { transform: translate(-30px, -50px) rotate(-30deg); opacity: 0; } }
+@keyframes gb-sw-in { to { transform: none; } }
+@keyframes gb-sw-pour { to { transform: scale(.2); opacity: 0; } }
+@keyframes gb-snap { from { opacity: 0; transform: translate(var(--cx), var(--cy)) rotate(25deg); } to { opacity: 1; transform: none; } }
+@keyframes gb-aa-in { to { transform: translate(0, -50%); } }
+@keyframes gb-aa-out { to { opacity: 0; transform: translate(-10px, -50%) scale(.8); } }
+@keyframes gb-set { to { clip-path: inset(0 0 0 0); } }
+@keyframes gb-leave { to { opacity: 0; transform: scale(.94); } }
+@keyframes gb-open { to { background: transparent; } }
+@keyframes gb-grow { to { width: 170vmax; height: 170vmax; } }
+.lw-curtain.gi-skip { animation: gi-fade .3s ease forwards !important; }
+@keyframes gi-fade { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .lw-curtain { display: none !important; } }
+
 /* ===== Colour hold: keep the page rich white after scrolling (Dec 15) =====
    1. The board between panels was a warm beige (#ECE8DE) that read as yellow next to the white panels; it is now a neutral grey-white.
    2. html carries the same white, so pulling past the top or bottom on a phone shows white, not beige.
@@ -1760,7 +1814,8 @@ main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; gap:
 </div></header>
 <main id="main">
 <section aria-labelledby="hero-title" class="lw" id="top">
-<div aria-hidden="true" class="lw-curtain" id="lw-curtain"><b><span>g.</span></b></div>
+<div aria-hidden="true" class="lw-curtain" id="lw-curtain"><div class="gb-win"><i class="gb-crop gb-tl"></i><i class="gb-crop gb-tr"></i><i class="gb-crop gb-bl"></i><i class="gb-crop gb-br"></i></div><div class="gb-lock"><div class="gb-mark"><svg class="gb-svg" viewBox="0 0 100 100"><rect class="gb-fill" x="4" y="4" width="92" height="92" rx="20"/><rect class="gb-line" x="4" y="4" width="92" height="92" rx="20" pathLength="1"/></svg><b class="gb-glyph">g.</b><i class="gb-nib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l3.5-9 9-7.5 4 4-7.5 9z"/><path d="M3 21l6.5-6.5"/><circle cx="11" cy="13" r="1.5"/></svg></i><i class="gb-swatch"><b></b><b></b><b></b></i></div><div class="gb-type"><i class="gb-aa">Aa</i><span class="gb-word">graphicrafts</span></div></div></div>
+<script>(function(){var c=document.getElementById('lw-curtain');if(!c)return;function rm(){if(c.parentNode)c.parentNode.removeChild(c);}var ev=['pointerdown','keydown','wheel','touchstart'];function off(){ev.forEach(function(e){removeEventListener(e,skip);});}function skip(){off();c.classList.add('gi-skip');setTimeout(rm,320);}try{if(sessionStorage.getItem('gcIntro')||matchMedia('(prefers-reduced-motion: reduce)').matches){rm();return;}sessionStorage.setItem('gcIntro','1');}catch(e){}c.classList.add('gi-run');ev.forEach(function(e){addEventListener(e,skip,{passive:true});});c.addEventListener('animationend',function(e){if(e.animationName==='gb-grow'){off();rm();}});setTimeout(function(){off();rm();},6000);})();</script>
 <div aria-hidden="true" class="lw-cur" id="lw-cur"></div>
 <div class="lw-stage"><div aria-label="A moving wall of Graphicrafts work for real clients" class="lw-wall" id="lw-wall" role="img"></div></div>
 <div aria-hidden="true" class="lw-veil"></div>
@@ -3930,9 +3985,7 @@ return {phone:phone,whenLoaded:whenLoaded,preload:preload,watch:watch,near:near}
   if (reduce) { if (curtain) curtain.remove(); return; }
   const loops = cols.map((col, i) => { const up = i % 2 === 0; return gsap.fromTo(col, { yPercent: up ? 0 : -50 }, { yPercent: up ? -50 : 0, duration: 38 + i * 6, ease: 'none', repeat: -1 }); });
   const tl = gsap.to(tk, { xPercent: -50, duration: 40, ease: 'none', repeat: -1 });
-  const ct = gsap.timeline({ onComplete: () => curtain && curtain.remove() });
-  ct.from('#lw-curtain b span', { yPercent: 110, duration: .6, ease: 'power4.out' }).to('#lw-curtain b span', { yPercent: -110, duration: .45, ease: 'power4.in' }, '+=.25').to('#lw-curtain', { yPercent: -100, duration: .8, ease: 'expo.inOut' }, '-=.1');
-  const D = 1.3;
+  const D = (curtain && curtain.isConnected && curtain.classList.contains('gi-run')) ? 2.85 : 0.15;
   gsap.from(cols, { y: i => i % 2 ? -360 : 360, opacity: 0, duration: 1.6, stagger: .1, ease: 'expo.out', delay: D });
   gsap.from('#top .lw-kick', { y: 16, opacity: 0, duration: .6, delay: D + .3 });
   gsap.from('#top h1 .lw-l>span', { yPercent: 115, duration: 1.1, stagger: .12, ease: 'power4.out', delay: D + .4 });
