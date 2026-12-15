@@ -4347,7 +4347,7 @@ var plat=find(/platform/i),posts=find(/static|carousel/i),reels=find(/reel|video
 var hero=[plat,posts,reels,shoots];
 var IC={instagram:'i-instagram',facebook:'i-facebook',linkedin:'i-linkedin',youtube:'i-youtube'};
 var wrap=document.createElement('div');wrap.className='pc-wrap';
-var html='<p class="pc-hint">Swipe to compare the three plans.</p><div class="pc-deck" role="list">';
+var html='<p class="pc-hint">The three plans slide past on their own. Touch one to stop it.</p><div class="pc-deck" role="list">';
 for(var t=0;t<3;t++){
   var prem=t===2;html+='<article class="pc-card'+(prem?' pc-prem':'')+'" role="listitem" aria-label="'+esc(names[t])+'">';
   html+='<div class="pc-top"><span class="pc-no">0'+(t+1)+' / '+['BASIC','STANDARD','PREMIUM'][t]+'</span></div><h4 class="pc-name">'+esc(names[t])+'</h4><div class="pc-month">';
@@ -4374,7 +4374,7 @@ html+='</div><div class="pc-dots" aria-hidden="true"><i class="on"></i><i></i><i
 wrap.innerHTML=html;
 m.parentNode.insertBefore(wrap,m);
 var sec=m.closest('section')||m.parentNode;sec.classList.add('pc-on');
-[].forEach.call(wrap.querySelectorAll('.pc-more'),function(b){var n=b.textContent;b.addEventListener('click',function(){var card=b.closest('.pc-card');var on=card.classList.toggle('pc-all');b.setAttribute('aria-expanded',String(on));b.textContent=on?'Show fewer':n;});});
+[].forEach.call(wrap.querySelectorAll('.pc-more'),function(b){b.setAttribute('data-n',b.textContent);});wrap.addEventListener('click',function(e){var b=e.target.closest('.pc-more');if(!b)return;var card=b.closest('.pc-card');var on=card.classList.toggle('pc-all');b.setAttribute('aria-expanded',String(on));b.textContent=on?'Show fewer':b.getAttribute('data-n');});
 var deck=wrap.querySelector('.pc-deck'),dots=[].slice.call(wrap.querySelectorAll('.pc-dots i')),cards=[].slice.call(deck.children);
 deck.addEventListener('scroll',function(){var x=deck.scrollLeft,best=0,bd=1e9;[].forEach.call(deck.children,function(c,i){var d=Math.abs(c.offsetLeft-deck.offsetLeft-x);if(d<bd){bd=d;best=i;}});best=best%3;dots.forEach(function(d,i){d.classList.toggle('on',i===best);});},{passive:true});
 })();
