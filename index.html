@@ -880,7 +880,7 @@ html { max-width: 100%; overflow-x: hidden; }
 .wr-card.is-logo.is-drop > img { visibility: hidden; }
 .lg-stage { position: absolute; left: 14%; right: 14%; top: 16%; bottom: 30%; z-index: 1; pointer-events: none; }
 .lg-art { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
-.lg-art img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; clip-path: inset(var(--lvl, 0%) 0 0 0); }
+.wr-card.is-logo .lg-art img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; object-fit: fill; display: block; clip-path: inset(var(--lvl, 0%) 0 0 0); }
 .lg-ghost, .lg-water { position: absolute; inset: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 .lg-ghost { background: var(--ink); opacity: .1; }
 .lg-water { overflow: hidden; }
