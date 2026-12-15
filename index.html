@@ -1347,14 +1347,14 @@ main > #work-rows .wr-row { margin-inline: calc(-1 * max(var(--pad-panel), calc(
 .lw-curtain.gi-run { z-index: 300; background: transparent !important; overflow: hidden; color: var(--ink); pointer-events: none; }
 /* the yellow is the outside of a window; the window opens at the end */
 .gb-win { position: absolute; left: 50%; top: 50%; width: min(88vw, 640px); height: clamp(150px, 26vmin, 210px); transform: translate(-50%, -50%); background: #FFC21A; box-shadow: 0 0 0 160vmax #FFC21A;
-  animation: gb-open .01s linear 2.95s forwards, gb-grow .8s cubic-bezier(.65,0,.25,1) 3s forwards; }
+  animation: gb-open .01s linear 3.12s forwards, gb-grow .8s cubic-bezier(.65,0,.25,1) 3.15s forwards; }
 .gb-crop { position: absolute; width: 26px; height: 26px; border: 0 solid var(--ink); opacity: 0; animation: gb-snap .42s cubic-bezier(.3,1.6,.5,1) forwards; }
 .gb-tl { left: -2px; top: -2px; border-width: 3px 0 0 3px; --cx: -18vmin; --cy: -14vmin; animation-delay: 1.85s; }
 .gb-tr { right: -2px; top: -2px; border-width: 3px 3px 0 0; --cx: 18vmin; --cy: -14vmin; animation-delay: 1.92s; }
 .gb-bl { left: -2px; bottom: -2px; border-width: 0 0 3px 3px; --cx: -18vmin; --cy: 14vmin; animation-delay: 1.99s; }
 .gb-br { right: -2px; bottom: -2px; border-width: 0 3px 3px 0; --cx: 18vmin; --cy: 14vmin; animation-delay: 2.06s; }
 /* the lockup */
-.gb-lock { position: relative; z-index: 2; display: flex; align-items: center; gap: clamp(12px, 2.4vmin, 20px); animation: gb-leave .25s ease-in 2.8s forwards; }
+.gb-lock { position: relative; z-index: 2; display: flex; align-items: center; gap: clamp(12px, 2.4vmin, 20px); animation: gb-leave .25s ease-in 2.95s forwards; }
 .gb-mark { position: relative; width: 100px; height: 100px; flex: none; }
 .gb-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .gb-line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: gb-draw .8s cubic-bezier(.45,0,.3,1) .5s forwards; }
@@ -1374,8 +1374,8 @@ main > #work-rows .wr-row { margin-inline: calc(-1 * max(var(--pad-panel), calc(
 /* type: the Aa glyph slides in and sets the name */
 .gb-type { position: relative; display: flex; align-items: center; }
 .gb-aa { position: absolute; left: 0; top: 50%; font: italic 400 clamp(40px, 8vmin, 64px)/1 var(--serif); transform: translate(60vw, -50%); opacity: 1;
-  animation: gb-aa-in .4s cubic-bezier(.2,.8,.2,1) 2.1s forwards, gb-aa-out .2s ease-in 2.42s forwards; }
-.gb-word { font: 800 clamp(34px, 7.4vmin, 66px)/1 var(--display); letter-spacing: -.05em; clip-path: inset(0 100% 0 0); animation: gb-set .5s steps(12, end) 2.38s forwards; }
+  animation: gb-aa-in .35s cubic-bezier(.2,.8,.2,1) 2.05s forwards, gb-aa-out .18s ease-in 2.34s forwards; }
+.gb-word { font: 800 clamp(34px, 7.4vmin, 66px)/1 var(--display); letter-spacing: -.05em; clip-path: inset(0 100% 0 0); animation: gb-set .45s steps(12, end) 2.3s forwards; }
 @keyframes gb-draw { to { stroke-dashoffset: 0; } }
 @keyframes gb-fill { to { transform: scale(1); } }
 @keyframes gb-pop { to { opacity: 1; transform: none; } }
@@ -4030,7 +4030,7 @@ return {phone:phone,whenLoaded:whenLoaded,preload:preload,watch:watch,near:near}
   if (reduce) { if (curtain) curtain.remove(); return; }
   const loops = cols.map((col, i) => { const up = i % 2 === 0; return gsap.fromTo(col, { yPercent: up ? 0 : -50 }, { yPercent: up ? -50 : 0, duration: 38 + i * 6, ease: 'none', repeat: -1 }); });
   const tl = gsap.to(tk, { xPercent: -50, duration: 40, ease: 'none', repeat: -1 });
-  const D = (curtain && curtain.isConnected && curtain.classList.contains('gi-run')) ? 3.05 : 0.15;
+  const D = (curtain && curtain.isConnected && curtain.classList.contains('gi-run')) ? 2.85 : 0.15;
   gsap.from(cols, { y: i => i % 2 ? -360 : 360, opacity: 0, duration: 1.6, stagger: .1, ease: 'expo.out', delay: D });
   gsap.from('#top .lw-kick', { y: 16, opacity: 0, duration: .6, delay: D + .3 });
   gsap.from('#top h1 .lw-l>span', { yPercent: 115, duration: 1.1, stagger: .12, ease: 'power4.out', delay: D + .4 });
