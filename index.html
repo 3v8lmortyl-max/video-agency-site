@@ -1226,6 +1226,8 @@ main > .contact { padding: calc(var(--pad-panel) * 1.4) var(--pad-panel); }
 @media (max-width: 820px) { .gc-pre { transform: translateY(16px); } .gc-in { transition-duration: .45s, .5s; } }
 @media (prefers-reduced-motion: reduce) { .gc-pre { opacity: 1; transform: none; } }
 @media (max-width: 1024px) {
+  main > .logofolio .logofolio-inner { grid-template-columns: 1fr !important; }
+  .lf-name { word-break: normal; overflow-wrap: normal; hyphens: none; }
   .exploded-kit { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   .exploded-kit .kit-card, .exploded-kit .kit-letter, .exploded-kit .kit-stationery { grid-column: span 1 !important; }
 }
