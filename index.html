@@ -3994,7 +3994,7 @@ document.querySelectorAll('.wr-row[data-anim="blueprint"]').forEach(function(row
       var t2=el('text',{x:x0,y:y1+11});t2.textContent=Math.round(bw)+' \u00D7 '+Math.round(bh);svg.appendChild(t2);lines.push(t2);
       card._bpC=[cx-ox,cy-oy];
     }
-    build();addEventListener('resize',function(){if(card._bp==='idle')build();});
+    build();addEventListener('resize',function(){if(card._bp==='idle')card._bpReset();});
     function reset(){gsap.killTweensOf(slices.concat(lines,[art,sh,svg,dot]));build();
       lines.forEach(function(l){if(l.tagName==='text')gsap.set(l,{opacity:0});else{l.setAttribute('stroke-dasharray','1 1');l.setAttribute('stroke-dashoffset','1');}});
       gsap.set(svg,{opacity:1});gsap.set(slices,{clipPath:function(i){return i%2?'inset(100% 0 0 0)':'inset(0 0 100% 0)'},y:function(i){return i%2?10:-10}});
