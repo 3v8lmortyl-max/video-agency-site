@@ -2325,6 +2325,44 @@ html body footer.site-footer .footer-inner .footer-brand span.brand-mark { color
 html body .client-band .client-band-label { background: transparent !important; border: 0 !important; padding: 0 !important; color: #4A4A4A !important; font: 500 13px/1.5 "Sora", sans-serif !important; }
 html body .matrix-group-label, html body .matrix-group-label * { font: 600 13px/1.4 "Sora", sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #111 !important; }
 html body .tier-card, html body .pc-card { padding: 30px !important; }
+
+/* ===== Palette (Dec 16): one small palette from theartcode.org, used everywhere.
+   cream #FBF8E4 · beige #F3EDD7 · card white #FFFFFF · hairline #E8DFC2 · ink #1A1A1A · muted #4A4A4A
+   yellow #FFC21A (buttons, marks) · deep yellow #C98F00 (numbers, small accents on light) ===== */
+:root { --p-cream: #FBF8E4; --p-beige: #F3EDD7; --p-card: #FFFFFF; --p-hair: #E8DFC2; --p-ink: #1A1A1A; --p-muted: #4A4A4A; --p-yel: #FFC21A; --p-yel-d: #C98F00; --u-card-bd: 0.67px solid #E8DFC2; --u-card-sh: 0 10px 30px rgba(26,26,26,.06); }
+html, html body { background: var(--p-cream) !important; }
+/* rhythm: cream, beige, cream, beige ... then one dark closing block */
+html body main > #top { background: var(--p-cream) !important; }
+html body main > #services { background: var(--p-beige) !important; }
+html body main > #work-rows { background: var(--p-cream) !important; }
+html body main > #packages { background: var(--p-beige) !important; }
+html body main > #addons { background: var(--p-cream) !important; }
+html body main > #brand-kit { background: var(--p-beige) !important; }
+html body main > #logofolio { background: var(--p-cream) !important; }
+html body main > #process { background: var(--p-beige) !important; }
+html body main > .client-band { background: var(--p-cream) !important; border-top: 0 !important; }
+html body.page-plans main > #packages { background: var(--p-cream) !important; }
+html body .site-header { background: rgba(251,248,228,.94) !important; }
+/* cards and pills */
+html body .service-card, html body #work-rows .wr-card, html body #addons .ac-card, html body #brand-kit .kit-item, html body #logofolio .lm-card, html body #process .process-card, html body .tier-card, html body .pc-card, html body .comparison-matrix { background: var(--p-card) !important; border: var(--u-card-bd) !important; box-shadow: var(--u-card-sh) !important; }
+html body main > section .section-kicker, html body #top .lw-kick, html body #work-rows .wr-filters button { background: var(--p-card) !important; border-color: var(--p-hair) !important; color: var(--p-ink) !important; }
+html body #work-rows .wr-filters [aria-pressed="true"] { background: var(--p-yel) !important; border-color: var(--p-yel) !important; }
+html body .service-number, html body #process .process-card > span:first-child, html body #process [class*="num"], html body #work-rows .wr-card figcaption span, html body #work-rows .wr-card .wr-cap span { color: var(--p-yel-d) !important; }
+html body main > section:not(#contact) h2, html body main > section:not(#contact) h3 { color: var(--p-ink) !important; }
+html body main > section:not(#contact) p { color: var(--p-muted); }
+html body .matrix-group-label, html body .pc-vis, html body .tier-shoot, html body .tier-card .camera-pair { background: var(--p-cream) !important; }
+html body .comparison-matrix [class*="premium"], html body .comparison-matrix .is-premium { background: #FFF6D6 !important; }
+/* closing block: closer and footer share one dark ink ground */
+html body main > section#contact.contact.cx, html body #contact { background: var(--p-ink) !important; }
+html body #contact h2, html body #contact .cx-hl { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; }
+html body #contact .cx-hl { color: var(--p-yel) !important; -webkit-text-fill-color: var(--p-yel) !important; }
+html body #contact .contact-kicker { background: rgba(255,255,255,.06) !important; border: 0.67px solid rgba(255,255,255,.16) !important; color: #FFFFFF !important; }
+html body #contact .contact-actions .button:not(:first-child) { color: #FFFFFF !important; border: 0.67px solid rgba(255,255,255,.3) !important; }
+html body #contact .cx-note { color: rgba(255,255,255,.62) !important; }
+html body footer.site-footer, html body footer.site-footer .footer-inner span, html body footer.site-footer .footer-inner a, html body footer.site-footer .footer-brand span { background-color: transparent; color: rgba(255,255,255,.62) !important; -webkit-text-fill-color: rgba(255,255,255,.62) !important; }
+html body footer.site-footer { background: var(--p-ink) !important; border-top: 0.67px solid rgba(255,255,255,.1) !important; }
+html body footer.site-footer .footer-inner .footer-brand span:not(.brand-mark) { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; }
+html body footer.site-footer .footer-inner .footer-brand span.brand-mark { background: var(--p-yel) !important; color: var(--p-ink) !important; -webkit-text-fill-color: var(--p-ink) !important; }
 </style>
 
 </head>
