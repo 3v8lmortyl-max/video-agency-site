@@ -7,8 +7,8 @@ if(HAS)G.registerPlugin(ST);
 (function(){var rows=document.querySelectorAll('.vmx-tr');if(!rows.length||RM)return;var x=[0,0],vel=0,last=scrollY,vis=false,W=[0,0];addEventListener('resize',function(){W=[0,0]});
  if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(document.querySelector('.vmx'));
  (function loop(){requestAnimationFrame(loop);var d=scrollY-last;last=scrollY;vel+=(d-vel)*.15;if(!vis)return;
-  for(var i=0;i<2;i++){var w=W[i]||(W[i]=rows[i].scrollWidth/4),dir=i?1:-1,sp=(1.2+Math.min(14,Math.abs(vel)*.6));x[i]+=dir*sp;if(x[i]<-w)x[i]+=w;if(x[i]>0)x[i]-=w;
-   var sk=Math.max(-10,Math.min(10,vel*.35))*(i?-1:1);rows[i].style.transform='translate3d('+x[i]+'px,0,0) skewX('+sk+'deg)';}})();})();
+  for(var i=0;i<2;i++){var w=W[i]||(W[i]=rows[i].scrollWidth/2),dir=i?1:-1,sp=(1.2+Math.min(14,Math.abs(vel)*.6));x[i]+=dir*sp;if(x[i]<-w)x[i]+=w;if(x[i]>0)x[i]-=w;
+   var sk=Math.max(-10,Math.min(10,vel*.35))*(i?-1:1);var v='translate3d('+x[i].toFixed(1)+'px,0,0) skewX('+sk.toFixed(2)+'deg)';if(rows[i]._t!==v){rows[i].style.transform=v;rows[i]._t=v;}}})();})();
 /* ---------- what I do: pinned showcase ---------- */
 (function(){var st=document.querySelector('.svx-stage');if(!st)return;var its=st.querySelectorAll('.svx-it'),pr=st.querySelectorAll('.svx-prog i');
  function split(h){if(h.dataset.s)return h.querySelectorAll('.ch');h.dataset.s=1;var t=h.textContent;h.setAttribute('aria-label',t);h.innerHTML=t.split(' ').map(function(w){return '<span style="display:inline-block;white-space:nowrap">'+w.split('').map(function(c){return '<span class="ch">'+c+'</span>'}).join('')+'</span>'}).join(' ');return h.querySelectorAll('.ch');}
@@ -81,7 +81,7 @@ if(HAS)G.registerPlugin(ST);
  (function loop(){requestAnimationFrame(loop);var d=scrollY-last;last=scrollY;boost+=(d*.08-boost)*.1;if(!vis)return;
   if(!drag)iv*=.95;var ph=isPhone();[].forEach.call(rings,function(rg,ri){if(!drag)ang[ri]+=sp[ri]+boost*(ri?-1:1)+(ri?-iv:iv);var ps=rg.children,n=ps.length,r=R(ri);
    [].forEach.call(ps,function(p,i){var a=(ang[ri]+i*360/n)*Math.PI/180,x=Math.sin(a)*r,z=Math.cos(a)*r,y=(ri?1:-1)*(isPhone()?70:110)+Math.sin(a)*tilt[ri]*(isPhone()?2:4),f=(z/r+1)/2;
-    p.style.transform='translate(-50%,-50%) translate3d('+x+'px,'+y+'px,'+z+'px) scale('+(.72+f*.38)+')';p.style.opacity=(.18+f*.82).toFixed(2);p.style.zIndex=Math.round(f*100);if(!ph)p.style.filter=f<.35?'blur(1.5px)':'none';});});})();
+    p.style.transform='translate(-50%,-50%) translate3d('+x+'px,'+y+'px,'+z+'px) scale('+(.72+f*.38)+')';p.style.opacity=(.18+f*.82).toFixed(2);});});})();
  if(HAS)G.from(s.querySelector('.bwx-core'),{scale:.2,opacity:0,duration:1.6,ease:'expo.out',scrollTrigger:{trigger:s,start:'top 75%'}});
 })();
 /* ---------- plans page: swipe dots + compare tabs ---------- */
