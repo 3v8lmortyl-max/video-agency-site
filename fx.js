@@ -97,7 +97,7 @@ function scramble(el,dur){var orig=el.textContent,ch='ABCDEFGHJKLMNPQRSTUVWXYZ#%
 function afterIntro(){intro();var mk=document.querySelectorAll('.hrow h1 mark .ch');setTimeout(function(){[].forEach.call(mk,function(c,i){setTimeout(function(){scramble(c,.5)},i*40)})},1100);}
 if(root.classList.contains('intro')){
  scrollTo(0,0);if(lenis)lenis.stop();gsap.set('#gl',{opacity:1,scale:1});
- var ct=document.querySelector('.pl-ct'),o={v:0},fin={cx:G.cx,cy:G.cy,d:G.d};G.cx=.5;G.cy=PHONE?.56:.5;G.d=PHONE?6.2:4.6;G.a=0;
+ var ct=document.querySelector('.pl-ct'),o={v:0},fin={cx:G.cx,cy:G.cy,d:G.d};var hh=(document.querySelector('.hero')||{}).offsetHeight||innerHeight;G.cx=.5;G.cy=Math.max(.2,1-innerHeight*.47/hh);G.d=PHONE?6.2:4.6;G.a=0;
  var tl=gsap.timeline();
  tl.from('.pl-ct,.pl-tx',{yPercent:100,opacity:0,duration:.8,ease:E,stagger:.1})
    .to(o,{v:100,duration:G.ok?2.4:1.3,ease:'power2.inOut',onUpdate:function(){ct.textContent=('00'+Math.round(o.v)).slice(-3)}},'<.1')
@@ -150,7 +150,7 @@ gsap.from('.cx .acts .pill',{y:30,opacity:0,duration:1.2,ease:E,stagger:.1,scrol
 if(document.querySelector('.hero'))gsap.to(G,{hue:1,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 // background tone shifts between sections
 var tones=[['.hero','#F5F4F2'],['.stmt','#F5F4F2'],['.hz','#121212',1],['#work','#F5F4F2'],['.vm','#EDE8DE'],['#services','#FBF4E1'],['#logos','#F5F4F2'],['#brand-kit','#F5F4F2'],['#addons','#EDE8DE'],['#process','#F5F4F2'],['.cl','#FBF4E1']];
-tones.forEach(function(t){var el=document.querySelector(t[0]);if(!el)return;ScrollTrigger.create({trigger:el,start:'top 55%',end:'bottom 55%',onToggle:function(s){if(s.isActive){gsap.to(root,{'--page':t[1],duration:.9,ease:'power2.out',overwrite:'auto'});root.classList.toggle('dark',!!t[2]);}}});});
+tones.forEach(function(t){var el=document.querySelector(t[0]);if(!el)return;if(el.parentNode.classList.contains('pin-spacer'))el=el.parentNode;ScrollTrigger.create({trigger:el,start:'top 55%',end:'bottom 55%',onToggle:function(s){if(s.isActive){gsap.to(root,{'--page':t[1],duration:.9,ease:'power2.out',overwrite:'auto'});root.classList.toggle('dark',!!t[2]);}}});});
 // depth: headings drift slower than the page
 [].forEach.call(document.querySelectorAll('.sh h2,.hz .cap h2'),function(h){gsap.fromTo(h,{y:50},{y:-50,ease:'none',scrollTrigger:{trigger:h,start:'top bottom',end:'bottom top',scrub:true}})});
 [].forEach.call(document.querySelectorAll('.sh p.r,.hz .cap p'),function(h){gsap.fromTo(h,{y:-20},{y:30,ease:'none',scrollTrigger:{trigger:h,start:'top bottom',end:'bottom top',scrub:true}})});
