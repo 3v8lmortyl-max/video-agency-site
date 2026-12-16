@@ -28,7 +28,7 @@ var cv=document.getElementById('gl');
 if(cv){(function(){var hero=cv.parentNode;if(RM){hero.classList.add('no-gl');return;}
  var gl=cv.getContext('webgl',{premultipliedAlpha:false,alpha:true,antialias:false});if(!gl){hero.classList.add('no-gl');return;}
  var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
- var fs=['precision highp float;uniform vec2 R;uniform float T;uniform vec2 M;uniform float S;uniform vec2 C;',
+ var fs=['precision highp float;uniform vec2 R;uniform float T;uniform vec2 M;uniform float S;uniform vec2 C;uniform float D;',
  'float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}',
  'mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}',
  'float map(vec3 p){p.xz*=rot(T*.15+M.x*.8);p.yz*=rot(M.y*.6-S*1.2);',
@@ -36,19 +36,19 @@ if(cv){(function(){var hero=cv.parentNode;if(RM){hero.classList.add('no-gl');ret
  ' vec3 a=vec3(sin(T*.7)*1.25,cos(T*.5)*.55,cos(T*.7)*.6);d=smin(d,length(p-a)-.36,.55);',
  ' vec3 b=vec3(-cos(T*.6)*1.1,sin(T*.8)*.7,sin(T*.5)*.5);d=smin(d,length(p-b)-.26,.5);return d;}',
  'vec3 nor(vec3 p){vec2 e=vec2(.002,0.);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}',
- 'vec3 env(vec3 r){float y=r.y*.5+.5;vec3 c=mix(vec3(.16,.12,.05),vec3(1.,.97,.9),smoothstep(.0,1.,y));c+=vec3(1.)*pow(max(0.,dot(r,normalize(vec3(-.6,.7,.4)))),40.)*2.5;c+=vec3(1.,.9,.6)*pow(max(0.,dot(r,normalize(vec3(.8,.2,.6)))),12.)*.8;return c;}',
- 'void main(){vec2 uv=(gl_FragCoord.xy-C*R)/R.y;vec3 ro=vec3(0.,0.,4.2),rd=normalize(vec3(uv,-1.75));float t=0.,d;',
+ 'vec3 env(vec3 r){float y=r.y*.5+.5;vec3 c=mix(vec3(.62,.40,.06),vec3(1.,.98,.92),smoothstep(.15,.95,y));c=mix(c,vec3(1.,.86,.45),.25*sin(r.x*3.+T*.3)*.5+.12);c+=vec3(1.)*pow(max(0.,dot(r,normalize(vec3(-.6,.7,.4)))),40.)*2.5;c+=vec3(1.,.9,.6)*pow(max(0.,dot(r,normalize(vec3(.8,.2,.6)))),12.)*.8;return c;}',
+ 'void main(){vec2 uv=(gl_FragCoord.xy-C*R)/R.y;vec3 ro=vec3(0.,0.,D),rd=normalize(vec3(uv,-1.75));float t=0.,d;',
  ' for(int i=0;i<64;i++){d=map(ro+rd*t);if(d<.002||t>8.)break;t+=d*.9;}',
  ' if(t>8.){gl_FragColor=vec4(0.);return;}',
  ' vec3 p=ro+rd*t,n=nor(p),r=reflect(rd,n);float fr=pow(1.-max(0.,dot(n,-rd)),3.);',
- ' vec3 gold=vec3(1.,.76,.1);vec3 film=.5+.5*cos(6.2831*(fr*1.1+vec3(0.,.33,.67))+T*.2);',
- ' vec3 col=env(r)*mix(gold,vec3(1.),.25);col=mix(col,col*film*1.6,fr*.55);col+=gold*.12*max(0.,n.y);',
+ ' vec3 gold=vec3(1.,.8,.18);vec3 film=.5+.5*cos(6.2831*(fr*.6+vec3(0.,.12,.3))+T*.2);',
+ ' vec3 col=env(r)*mix(gold,vec3(1.),.3);col=mix(col,mix(col,film*vec3(1.,.9,.6),.5),fr*.35);col+=gold*.25*(.5+.5*n.y)+vec3(1.)*fr*.25;',
  ' col=col/(1.+col*.35);gl_FragColor=vec4(pow(col,vec3(.9)),1.);}'].join('\n');
  function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){throw gl.getShaderInfoLog(o)}return o;}
  var pr;try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);}catch(e){hero.classList.add('no-gl');return;}
  var bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);var lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
- var uR=gl.getUniformLocation(pr,'R'),uT=gl.getUniformLocation(pr,'T'),uM=gl.getUniformLocation(pr,'M'),uS=gl.getUniformLocation(pr,'S'),uC=gl.getUniformLocation(pr,'C');
- var q=PHONE?.45:Math.min(devicePixelRatio,1.5)*.6,mx=0,my=0,tmx=0,tmy=0,vis=true,slow=0,fr=0,last=performance.now(),run=true;
+ var uR=gl.getUniformLocation(pr,'R'),uT=gl.getUniformLocation(pr,'T'),uM=gl.getUniformLocation(pr,'M'),uS=gl.getUniformLocation(pr,'S'),uC=gl.getUniformLocation(pr,'C'),uD=gl.getUniformLocation(pr,'D');
+ var q=PHONE?.7:Math.min(devicePixelRatio,1.5)*.75,mx=0,my=0,tmx=0,tmy=0,vis=true,slow=0,fr=0,last=performance.now(),run=true;
  function size(){var r=hero.getBoundingClientRect();cv.width=Math.round(r.width*q);cv.height=Math.round(r.height*q);gl.viewport(0,0,cv.width,cv.height);}
  size();addEventListener('resize',size);
  addEventListener('pointermove',function(e){tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5;},{passive:true});
@@ -56,7 +56,7 @@ if(cv){(function(){var hero=cv.parentNode;if(RM){hero.classList.add('no-gl');ret
  var t0=performance.now();
  function draw(n){if(!run)return;requestAnimationFrame(draw);if(!vis||document.hidden)return;var dt=n-last;last=n;fr++;if(fr>20&&fr<140&&dt>42)slow++;if(slow>40){run=false;hero.classList.add('no-gl');cv.style.display='none';return;}
   mx+=(tmx-mx)*.06;my+=(tmy-my)*.06;var sc=Math.min(1,scrollY/innerHeight);
-  gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,(n-t0)/1000);gl.uniform2f(uM,mx,my);gl.uniform1f(uS,sc);gl.uniform2f(uC,PHONE?.5:.7,PHONE?.62:.52);gl.drawArrays(gl.TRIANGLES,0,3);}
+  gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,(n-t0)/1000);gl.uniform2f(uM,mx,my);gl.uniform1f(uS,sc);gl.uniform2f(uC,PHONE?.74:.76,PHONE?.84:.6);gl.uniform1f(uD,PHONE?7.:5.6);gl.drawArrays(gl.TRIANGLES,0,3);}
  requestAnimationFrame(draw);
 })();}
 /* ---------- GSAP + Lenis ---------- */
@@ -71,7 +71,7 @@ function split(el){if(el.dataset.split)return el.querySelectorAll('.ch');el.data
 [].forEach.call(document.querySelectorAll('.rv'),function(e){e.classList.add('in');e.style.transition='none';e.style.opacity='';e.style.transform='';});
 // hero intro (waits for the opening animation to finish)
 var wmc=document.querySelectorAll('.wm span'),h1=document.querySelector('.hrow h1'),c1=h1?split(h1):[];
-if(wmc.length)gsap.set(wmc,{transition:'none',yPercent:110,rotate:6});gsap.set(c1,{yPercent:120,opacity:0});gsap.set('.hrow .who,.hrow .acts',{y:24,opacity:0});gsap.set('#gl',{opacity:0,scale:.9});
+if(wmc.length)gsap.set(wmc,{transition:'none',y:0,yPercent:110,rotate:6});gsap.set(c1,{yPercent:120,opacity:0});gsap.set('.hrow .who,.hrow .acts',{y:24,opacity:0});gsap.set('#gl',{opacity:0,scale:.9});
 function intro(){gsap.to(wmc,{yPercent:0,rotate:0,duration:1.6,ease:E,stagger:.045});gsap.to(c1,{yPercent:0,opacity:1,duration:1.2,ease:E,stagger:.012,delay:.4});gsap.to('.hrow .who,.hrow .acts',{y:0,opacity:1,duration:1.2,ease:E,delay:.75,stagger:.1});gsap.to('#gl',{opacity:1,scale:1,duration:2.2,ease:E,delay:.2});}
 (function wait(n){if(document.querySelector('.lw-curtain')&&n<80){setTimeout(function(){wait(n+1)},100);}else intro();})(0);
 // wordmark drifts on scroll
