@@ -314,12 +314,12 @@ html.dark .hz .prog{background:rgba(255,255,255,.14)}html.dark .hz .prog i{backg
 @media (prefers-reduced-motion:reduce){.scn *,.fwm{animation:none!important}#dust{display:none}.pl{display:none!important}}
 
 /* ===== round 3: featured hi-res gallery, depth ===== */
-.hz figure.big{width:clamp(300px,58vw,1000px);aspect-ratio:16/10;padding:0;background:#0f0f0f;border-radius:14px;display:block;transform-style:preserve-3d}
-.hz figure.big img{position:absolute;top:0;left:-6%;width:112%;height:100%;max-width:none;max-height:none;object-fit:cover;box-shadow:none;border-radius:0}
+.hz figure.big{width:auto;height:min(62vh,640px);padding:0;background:#0f0f0f;border-radius:14px;display:block;transform-style:preserve-3d}
+.hz figure.big img{position:absolute;top:0;left:-4%;width:108%;height:100%;max-width:none;max-height:none;object-fit:cover;box-shadow:none;border-radius:0}
 .hz figure.big::before{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(transparent,rgba(0,0,0,.55));z-index:1;pointer-events:none}
 .hz figure.big figcaption{z-index:2;color:#fff;left:18px;right:18px;bottom:14px}.hz figure.big figcaption .mut{color:rgba(255,255,255,.7)}
 .hz .tk{align-items:center}
-@media (max-width:820px){.hz figure.big{width:88vw}}
+@media (max-width:820px){.hz figure.big{height:auto;width:88vw}}
 .tile .fd,.hz figure.big{will-change:transform}
 .tile .fd img{transition:transform .5s var(--ease)}
 
@@ -362,5 +362,5 @@ var els=document.querySelectorAll('.rv');[].forEach.call(els,function(e){var s=[
 if(!('IntersectionObserver' in window)){[].forEach.call(els,function(e){e.classList.add('in')});}else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -6% 0px'});[].forEach.call(els,function(e){io.observe(e)});}
 requestAnimationFrame(function(){document.body.classList.add('ld')});
 })();
-</script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script><script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script><script src="fx.js?v=6" defer></script></body>
+</script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script><script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script><script src="fx.js?v=7" defer></script></body>
 </html>
