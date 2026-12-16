@@ -7,13 +7,19 @@
 <meta name="theme-color" content="#FBF8E4"/>
 <title>Monthly plans · Graphicrafts</title>
 <meta name="description" content="Three monthly social media plans from Graphicrafts: Basic, Standard and Premium."/>
+<meta property="og:type" content="website"/><meta property="og:site_name" content="Graphicrafts"/>
+<meta property="og:title" content="Monthly plans · Graphicrafts"/><meta property="og:description" content="Three monthly social media plans from Graphicrafts: Basic, Standard and Premium."/>
+<meta property="og:image" content="https://3v8lmortyl-max.github.io/video-agency-site/assets/img/rows/branding-b1.webp"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFC21A'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='36' text-anchor='middle' fill='%231A1A1A'%3Eg.%3C/text%3E%3C/svg%3E"/>
+
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&amp;family=Sora:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <script>document.documentElement.classList.add('js')</script>
 <style>
 /* Graphicrafts v2 — one system.
    Palette: cream #FBF8E4 · beige #F3EDD7 · paper #FFFFFF · line #E8DFC2 · ink #1A1A1A · muted #57534A · yellow #FFC21A · deep yellow #B07D00
    Type: Outfit (display) + Sora (text). Spacing scale: 8 16 24 40 64 112. Radius 18 (cards), 12 (images), 999 (pills). */
-:root{--cream:#FBF8E4;--beige:#F3EDD7;--paper:#FFFFFF;--line:#E8DFC2;--ink:#1A1A1A;--muted:#57534A;--yel:#FFC21A;--yel-d:#B07D00;
+:root{--cream:#FBF8E4;--beige:#F3EDD7;--paper:#FFFFFF;--line:#E8DFC2;--ink:#1A1A1A;--muted:#57534A;--yel:#FFC21A;--yel-d:#8A6200;
 --d:"Outfit",system-ui,sans-serif;--t:"Sora",system-ui,sans-serif;--serif:"Outfit",serif;--display:"Outfit",sans-serif;--bg:#FBF8E4;
 --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:112px;--wrap:min(100% - 48px,1240px);--r:18px;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -209,6 +215,31 @@ mark::after{content:"";position:absolute;left:-.06em;right:-.06em;bottom:.08em;h
 .pl-line .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:32px 0;flex-wrap:wrap}
 .pl-line p{font:400 18px/1.4 var(--t);color:var(--muted)}.pl-line b{font:700 22px/1.2 var(--d);color:var(--ink);letter-spacing:-.02em;margin-right:6px}
 
+/* ===== polish round ===== */
+h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
+.hd{transition:transform .45s var(--ease),border-color .3s}.hd.away{transform:translateY(-100%)}
+.mb{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);cursor:pointer;position:relative;flex:none}
+.mb i{position:absolute;left:13px;right:13px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s var(--ease)}.mb i:first-child{top:17px}.mb i:last-child{top:25px}
+.mb[aria-expanded="true"] i:first-child{transform:translateY(4px) rotate(45deg)}.mb[aria-expanded="true"] i:last-child{transform:translateY(-4px) rotate(-45deg)}
+.mnav{display:flex;flex-direction:column;padding:8px 24px 28px;border-top:1px solid var(--line);background:var(--cream)}
+.mnav[hidden]{display:none}.mnav a{font:700 28px/1 var(--d);letter-spacing:-.02em;text-decoration:none;padding:14px 0;border-bottom:1px solid var(--line)}
+@media (max-width:860px){.mb{display:block}.hd .btn{margin-left:auto;padding:12px 16px}.hd .wrap{gap:12px;height:68px}}
+@media (min-width:861px){.mnav{display:none!important}}
+.filters button{min-height:44px}
+.piece .fr{position:relative}
+.vw{position:absolute;right:14px;bottom:14px;padding:8px 14px;border-radius:999px;background:var(--paper);font:600 13px/1 var(--t);opacity:0;transform:translateY(8px);transition:opacity .35s var(--ease),transform .35s var(--ease);box-shadow:0 6px 18px rgba(26,26,26,.12)}
+.piece:hover .vw,.piece:focus-visible .vw{opacity:1;transform:none}
+.piece:focus-visible,.wall figure:focus-visible,.logos figure:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:var(--r)}
+.js .rv{transition-delay:calc(var(--i,0) * 70ms)}
+.lb img{opacity:0;transform:scale(.97);transition:opacity .35s var(--ease),transform .45s var(--ease)}.lb img.on{opacity:1;transform:none}
+.lb .ct{margin-top:6px;font:500 12px/1 var(--t);color:rgba(255,255,255,.5);letter-spacing:.04em}
+main>.sec:nth-of-type(n+4){content-visibility:auto;contain-intrinsic-size:auto 1000px}
+.svc .card:focus-within,.ac-card:hover{box-shadow:0 18px 40px rgba(26,26,26,.09)}
+.ac-card{transition:transform .4s var(--ease),box-shadow .4s var(--ease)}.ac-card:hover{transform:translateY(-4px)}
+.head p{align-self:flex-end;max-width:36ch}
+@media (max-width:860px){.hero h1{font-size:clamp(38px,10.4vw,46px);margin:18px 0}.hero .sub{margin-bottom:28px}.wall{height:360px;border-radius:18px}.head h2{font-size:clamp(32px,9vw,40px)}}
+@media (prefers-reduced-motion:reduce){.js .rv{transition-delay:0s}.hd{transition:none}.lb img{transition:none;opacity:1;transform:none}}
+
 
 </style>
 </head>
@@ -220,7 +251,10 @@ mark::after{content:"";position:absolute;left:-.06em;right:-.06em;bottom:.08em;h
 <a href="index.html#work">Work</a><a href="index.html#services">Services</a><a href="index.html#logos">Logos</a><a href="plans.html" aria-current="page">Plans</a><a href="index.html#addons">Add-ons</a>
 </nav>
 <a class="btn" href="index.html#contact">Start a project</a>
-</div></header>
+<button class="mb" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><i></i><i></i></button>
+</div>
+<nav class="mnav" id="mnav" aria-label="Menu" hidden><a href="index.html#work">Work</a><a href="index.html#services">Services</a><a href="index.html#logos">Logos</a><a href="plans.html">Plans</a><a href="index.html#addons">Add-ons</a><a href="index.html#contact">Contact</a></nav>
+</header>
 <main id="main"><div class="wrap">
 <section class="ph rv" aria-labelledby="ph-t"><span class="kick">Monthly packages</span><h1 id="ph-t">Monthly digital marketing plans</h1><p>Three plans for your brand's social media. Each plan runs one month at a time.</p></section>
 <div class="tcards"><article class="card tc rv" id="basic"><div class="top"><b>Basic</b><span>1 month</span></div><h2>Basic digital presence</h2><p class="for">Startups &amp; local shops · 2 platforms (Instagram, Facebook)</p>
@@ -248,7 +282,9 @@ mark::after{content:"";position:absolute;left:-.06em;right:-.06em;bottom:.08em;h
 </div><script>
 (function(){
 var hd=document.querySelector('.hd');addEventListener('scroll',function(){hd.classList.toggle('scrolled',scrollY>8)},{passive:true});
-var els=document.querySelectorAll('.rv');
+var mb=document.querySelector('.mb'),mn=document.getElementById('mnav');if(mb){mb.addEventListener('click',function(){var o=mb.getAttribute('aria-expanded')!=='true';mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');mn.hidden=!o;hd.classList.toggle('menu',o);});[].forEach.call(mn.querySelectorAll('a'),function(a){a.addEventListener('click',function(){mb.click()})});}
+var ly=0;addEventListener('scroll',function(){var y=scrollY;hd.classList.toggle('away',y>480&&y>ly&&!hd.classList.contains('menu'));ly=y;},{passive:true});
+var els=document.querySelectorAll('.rv');[].forEach.call(els,function(e){var s=[].filter.call(e.parentNode.children,function(x){return x.classList.contains('rv')});var i=s.indexOf(e);e.style.setProperty('--i',Math.min(i%6,5));});
 if(!('IntersectionObserver' in window)){[].forEach.call(els,function(e){e.classList.add('in')});return;}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
 [].forEach.call(els,function(e){io.observe(e)});
