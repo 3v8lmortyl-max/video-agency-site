@@ -1928,6 +1928,21 @@ html body a, html body .button { transition: color .3s ease, background-color .3
 
 html body h1 *, html body h2 *, html body h3 *, html body .contact h2 * { font-family: inherit !important; }
 html body .tier-card h3 *, html body .service-card h3 * { font-family: inherit !important; }
+
+/* premium layer, pass 2: plans read as paper, soft highlight only */
+html body .matrix-heading { display: block !important; }
+html body .matrix-heading .section-kicker { margin-bottom: 12px !important; }
+html body .matrix-head { background: transparent !important; color: var(--ink) !important; border-bottom: 1px solid var(--ink) !important; }
+html body .matrix-head > div { color: var(--ink) !important; font: 500 13px/1.3 var(--sans-t) !important; letter-spacing: .02em !important; text-transform: none !important; }
+html body .matrix-row > .matrix-value:nth-child(4), html body .matrix-head > div:nth-child(4) { background: #F1EDE5 !important; }
+html body .pc-card.pc-prem { background: var(--white) !important; color: var(--ink) !important; box-shadow: none !important; }
+html body .pc-prem .pc-no, html body .pc-prem .pc-top, html body .pc-prem .pc-top * { color: var(--muted) !important; }
+html body .pc-prem .pc-post, html body .pc-prem .pc-meter i.on { background: var(--ink) !important; }
+html body .pc-vis { background: var(--bg) !important; border-radius: 3px !important; }
+html body .pc-all, html body .pc-more, html body .matrix-toggle { border-radius: 2px !important; border: 1px solid var(--hair) !important; background: transparent !important; color: var(--ink) !important; }
+html body .tier-shoot, html body .tier-card .camera-pair { border-radius: 3px !important; }
+/* phone hero: the copy sits on clear paper, the wall stays above it */
+@media (max-width: 820px) { html body #top.lw .lw-veil { background: linear-gradient(180deg, rgba(246,244,239,0) 8%, rgba(246,244,239,.92) 30%, rgba(246,244,239,.99) 40%) !important; } }
 </style>
 
 </head>
