@@ -139,7 +139,7 @@ gsap.from('.lg figure',{opacity:0,scale:.9,duration:1.1,ease:E,stagger:{each:.05
 // brand kit pics
 var kp=document.querySelectorAll('.kit .pic img');if(kp.length){gsap.from(kp,{y:120,rotate:function(i){return [-8,0,8][i]||0},opacity:0,duration:1.6,ease:E,stagger:.12,scrollTrigger:{trigger:'.kit .pic',start:'top 80%'}});gsap.to(kp,{y:function(i){return [-40,-90,-20][i]||0},ease:'none',scrollTrigger:{trigger:'.kit',start:'top bottom',end:'bottom top',scrub:true}});}
 // add-ons, steps, clients
-gsap.from('.ac-card',{y:60,opacity:0,duration:1.2,ease:E,stagger:.06,scrollTrigger:{trigger:'.ac-grid',start:'top 85%'}});
+
 [].forEach.call(document.querySelectorAll('.st b'),function(b){var n=parseInt(b.textContent,10),o={v:0};gsap.to(o,{v:n,duration:1.4,ease:'power2.out',scrollTrigger:{trigger:b,start:'top 90%'},onUpdate:function(){b.textContent=('0'+Math.round(o.v)).slice(-2)}});});
 gsap.from('.st article',{y:50,opacity:0,duration:1.2,ease:E,stagger:.1,scrollTrigger:{trigger:'.st',start:'top 85%'}});
 var cl=document.querySelector('.cl .big');if(cl){var cc=split(cl);gsap.from(cc,{opacity:.08,duration:.6,stagger:.006,ease:'none',scrollTrigger:{trigger:cl,start:'top 85%',end:'bottom 55%',scrub:true}});}
