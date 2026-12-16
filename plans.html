@@ -533,6 +533,15 @@ a[href$="#top"]:not(.hd a){display:inline-block;padding:13px 0}
 .bkx-c,.tc,.mxt,.gc,.vm,.sv li,.kit .pic,.ac-card,.st article,.cl-chips li,.cx .pill.o{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .tc{background:rgba(255,255,255,.88)!important}
 }
+/* round 9: instant feedback + calm image loading */
+html{-webkit-tap-highlight-color:transparent}
+a,button,[role=button],.adx-vp,.tg,label{touch-action:manipulation}
+.pill,.adx-b,.mxt button,.flt button,.mb{transition:transform .22s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
+.pill:active,.adx-b:active,.mxt button:active,.flt button:active,.mb:active{transform:scale(.94);transition-duration:.08s}
+.tile,.hz figure,.pic{background-color:#ece6d8}
+.tile img,.hz figure img,.pic img{transition:transform 1.1s var(--ease),opacity .55s cubic-bezier(.2,.8,.2,1)}
+img.ldg{opacity:0!important}
+html.lenis,html.lenis body{height:auto}
 
 
 </style>
@@ -573,5 +582,5 @@ var els=document.querySelectorAll('.rv');[].forEach.call(els,function(e){var s=[
 if(!('IntersectionObserver' in window)){[].forEach.call(els,function(e){e.classList.add('in')});}else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -6% 0px'});[].forEach.call(els,function(e){io.observe(e)});}
 requestAnimationFrame(function(){document.body.classList.add('ld')});
 })();
-</script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script><script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script><script src="fx.js?v=16" defer></script><script src="sx.js?v=8" defer></script></body>
+</script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script><script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script><script src="fx.js?v=17" defer></script><script src="sx.js?v=9" defer></script></body>
 </html>
