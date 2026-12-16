@@ -569,6 +569,13 @@ html.lenis,html.lenis body{scroll-behavior:auto!important}
 .bwx-stage{height:clamp(420px,46vw,620px)}
 .cx{margin-top:clamp(72px,7vw,120px)}
 }
+/* round 13: brand kit cards always in front of the open book, around it */
+@media (min-width:821px){
+.book{width:clamp(150px,14vw,220px);margin-left:clamp(150px,14vw,220px);z-index:1}
+.bkx-cards{z-index:3}
+.bk-in{background:#f4ecd6}
+.bk-back{background:#fffdf6}
+}
 
 /* ===== Add-on widgets in motion (Dec 15): each widget acts out its own service, loops gently, runs only on screen ===== */
 #addons .ac-svg [class*="a-"] { transform-box: fill-box; }
@@ -699,6 +706,6 @@ var sx=0;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{
 var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('ac-on',e.isIntersecting);});},{rootMargin:'40px 0px'});
 [].forEach.call(cards,function(c){io.observe(c);});})();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script><script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script><script src="fx.js?v=23" defer></script><script src="sx.js?v=11" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script><script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script><script src="fx.js?v=23" defer></script><script src="sx.js?v=12" defer></script>
 </body>
 </html>

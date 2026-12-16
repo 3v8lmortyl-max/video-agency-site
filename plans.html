@@ -569,6 +569,13 @@ html.lenis,html.lenis body{scroll-behavior:auto!important}
 .bwx-stage{height:clamp(420px,46vw,620px)}
 .cx{margin-top:clamp(72px,7vw,120px)}
 }
+/* round 13: brand kit cards always in front of the open book, around it */
+@media (min-width:821px){
+.book{width:clamp(150px,14vw,220px);margin-left:clamp(150px,14vw,220px);z-index:1}
+.bkx-cards{z-index:3}
+.bk-in{background:#f4ecd6}
+.bk-back{background:#fffdf6}
+}
 
 
 </style>
@@ -609,5 +616,5 @@ var els=document.querySelectorAll('.rv');[].forEach.call(els,function(e){var s=[
 if(!('IntersectionObserver' in window)){[].forEach.call(els,function(e){e.classList.add('in')});}else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -6% 0px'});[].forEach.call(els,function(e){io.observe(e)});}
 requestAnimationFrame(function(){document.body.classList.add('ld')});
 })();
-</script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script><script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script><script src="fx.js?v=23" defer></script><script src="sx.js?v=11" defer></script></body>
+</script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script><script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script><script src="fx.js?v=23" defer></script><script src="sx.js?v=12" defer></script></body>
 </html>
