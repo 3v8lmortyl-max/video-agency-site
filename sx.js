@@ -88,4 +88,6 @@ if(HAS)G.registerPlugin(ST);
 (function(){var tg=document.querySelector('.tg'),ds=document.querySelectorAll('.tg-dots i');if(tg&&ds.length){var cs=tg.children;tg.addEventListener('scroll',function(){var c=tg.scrollLeft+tg.clientWidth/2,b=0,bd=1e9;[].forEach.call(cs,function(x,i){var d=Math.abs(x.offsetLeft+x.offsetWidth/2-c);if(d<bd){bd=d;b=i}});[].forEach.call(ds,function(d,i){d.classList.toggle('on',i===b)})},{passive:true});}
  var mw=document.querySelector('.mxw[data-p]'),tb=document.querySelectorAll('.mxt button');[].forEach.call(tb,function(b){b.addEventListener('click',function(){mw.setAttribute('data-p',b.dataset.p);[].forEach.call(tb,function(x){x.setAttribute('aria-selected',x===b?'true':'false')})})});})();
 setTimeout(function(){window.ScrollTrigger&&ScrollTrigger.refresh()},400);
+/* phone <-> desktop layout switch (rotation, window resize): rebuild cleanly */
+(function(){var was=isPhone(),t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){if(isPhone()!==was)location.reload()},350)})})();
 })();
