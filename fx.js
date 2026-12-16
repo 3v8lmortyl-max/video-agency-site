@@ -59,12 +59,12 @@ if(cv){(function(){var hero=cv.parentNode;if(RM){hero.classList.add('no-gl');ret
  var bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);var lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
  var U={};['R','T','M','S','C','D','A','H'].forEach(function(k){U[k]=gl.getUniformLocation(pr,k)});
  var q=PHONE?.7:Math.min(devicePixelRatio,1.5)*.75,mx=0,my=0,tmx=0,tmy=0,vis=true,slow=0,fr=0,last=performance.now(),run=true;
- function size(){var r=hero.getBoundingClientRect();cv.width=Math.round(r.width*q);cv.height=Math.round(r.height*q);gl.viewport(0,0,cv.width,cv.height);}
+ var lw=0,lh=0;function size(){var r=hero.getBoundingClientRect();if(PHONE&&Math.abs(r.width-lw)<1&&Math.abs(r.height-lh)<140&&lw)return;lw=r.width;lh=r.height;cv.width=Math.round(r.width*q);cv.height=Math.round(r.height*q);gl.viewport(0,0,cv.width,cv.height);}
  size();addEventListener('resize',size);
  addEventListener('pointermove',function(e){tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5;},{passive:true});
  if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(hero);
  var t0=performance.now();G.ok=true;
- function draw(n){if(!run)return;requestAnimationFrame(draw);if(!vis||document.hidden)return;var dt=n-last;last=n;fr++;if(fr>20&&fr<140&&dt>42)slow++;if(slow>40){run=false;G.ok=false;hero.classList.add('no-gl');cv.style.display='none';return;}
+ function draw(n){if(!run)return;requestAnimationFrame(draw);if(!vis||document.hidden)return;if(PHONE&&n-last<30)return;var dt=n-last;last=n;fr++;if(fr>20&&fr<140&&dt>42)slow++;if(slow>40){run=false;G.ok=false;hero.classList.add('no-gl');cv.style.display='none';return;}
   mx+=(tmx-mx)*.06;my+=(tmy-my)*.06;var sc=Math.min(1,scrollY/innerHeight);
   gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,(n-t0)/1000);gl.uniform2f(U.M,mx,my);gl.uniform1f(U.S,sc);gl.uniform2f(U.C,G.cx,G.cy);gl.uniform1f(U.D,G.d+(DM?Math.sin((n-t0)/4200)*.25:0));gl.uniform1f(U.A,G.a);gl.uniform1f(U.H,G.hue);gl.drawArrays(gl.TRIANGLES,0,3);}
  requestAnimationFrame(draw);
@@ -72,7 +72,7 @@ if(cv){(function(){var hero=cv.parentNode;if(RM){hero.classList.add('no-gl');ret
 /* ---------- gold dust ---------- */
 var du=document.getElementById('dust');
 if(du&&!RM){(function(){var c=du.getContext('2d'),hero=du.parentNode,N=PHONE?26:70,P=[],w,h,dpr=Math.min(devicePixelRatio,2),vis=true,mx=0,my=0;
- function size(){var r=hero.getBoundingClientRect();w=r.width;h=r.height;du.width=w*dpr;du.height=h*dpr;c.setTransform(dpr,0,0,dpr,0,0);}
+ var lw=0,lh=0;function size(){var r=hero.getBoundingClientRect();if(PHONE&&Math.abs(r.width-lw)<1&&Math.abs(r.height-lh)<140&&lw)return;lw=r.width;lh=r.height;w=r.width;h=r.height;du.width=w*dpr;du.height=h*dpr;c.setTransform(dpr,0,0,dpr,0,0);}
  size();addEventListener('resize',size);
  for(var i=0;i<N;i++)P.push({x:Math.random(),y:Math.random(),z:.3+Math.random()*.7,s:.5+Math.random()*1.8,v:.0004+Math.random()*.0012,p:Math.random()*6.28});
  addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
@@ -83,7 +83,7 @@ if(du&&!RM){(function(){var c=du.getContext('2d'),hero=du.parentNode,N=PHONE?26:
 })();}
 /* ---------- GSAP + Lenis ---------- */
 if(RM||!window.gsap||!window.ScrollTrigger){root.classList.remove('intro');G.a=1;[].forEach.call(document.querySelectorAll('.rv'),function(e){e.classList.add('in')});return;}
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
 var lenis=null;if(window.Lenis){lenis=new Lenis({duration:1.15,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
  document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href');if(id.length<2)return;var el=document.querySelector(id);if(el){e.preventDefault();lenis.scrollTo(el,{offset:-10});}});}
 var E='expo.out';
