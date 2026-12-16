@@ -130,10 +130,10 @@ gsap.to('.hero .wm',{yPercent:-18,ease:'none',scrollTrigger:{trigger:'.hero',sta
 [].forEach.call(document.querySelectorAll('.sh h2,.hz .cap h2,.cx h2,.kit h3,.pl h3'),function(h){var c=split(h);gsap.from(c,{yPercent:110,opacity:0,rotate:4,duration:1.3,ease:E,stagger:.022,scrollTrigger:{trigger:h,start:'top 88%'}});});
 // statement: pinned while words light up
 var st=document.querySelector('.stmt');if(st){var ws=st.querySelectorAll('.w');gsap.set(ws,{color:'rgba(17,17,17,.12)'});
- gsap.to(ws,{color:'#111',stagger:.1,ease:'none',scrollTrigger:{trigger:st,start:PHONE?'top 70%':'top top',end:PHONE?'bottom 40%':'+=120%',scrub:true,pin:!PHONE}});}
+ gsap.to(ws,{color:'#111',stagger:.1,ease:'none',scrollTrigger:{trigger:st,start:PHONE?'top 70%':'top top',end:PHONE?'bottom 40%':'+=55%',scrub:true,pin:!PHONE}});}
 // pinned horizontal gallery
 var hz=document.querySelector('.hz');if(hz){var tk=hz.querySelector('.tk'),pg=hz.querySelector('.prog i');
- if(!PHONE){var dist=function(){return tk.scrollWidth-innerWidth+20};var hzTw=gsap.to(tk,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:hz,anticipatePin:1,start:'top top',end:function(){return '+='+dist()},scrub:1,pin:true,invalidateOnRefresh:true,onUpdate:function(s){if(pg)pg.style.transform='scaleX('+s.progress+')'}}});
+ if(!PHONE){var dist=function(){return tk.scrollWidth-innerWidth+20};var hzTw=gsap.to(tk,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:hz,anticipatePin:1,start:'top top',end:function(){return '+='+Math.round(dist()*.48)},scrub:1,pin:true,invalidateOnRefresh:true,onUpdate:function(s){if(pg)pg.style.transform='scaleX('+s.progress+')'}}});
   [].forEach.call(tk.querySelectorAll('figure'),function(fg){var im=fg.querySelector('img');gsap.fromTo(im,{xPercent:-3.4},{xPercent:3.4,ease:'none',scrollTrigger:{trigger:fg,containerAnimation:hzTw,start:'left right',end:'right left',scrub:true}});gsap.fromTo(fg,{scale:.88,rotateY:-8},{scale:1,rotateY:0,ease:'none',scrollTrigger:{trigger:fg,containerAnimation:hzTw,start:'left right',end:'center 60%',scrub:true}});});}
  gsap.from(tk.children,{y:80,opacity:0,duration:1.4,ease:E,stagger:.08,scrollTrigger:{trigger:hz,start:'top 80%'}});}
 // work tiles: clip-path unmask + slow image scale

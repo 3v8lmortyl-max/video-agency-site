@@ -558,6 +558,17 @@ html.lenis,html.lenis body{scroll-behavior:auto!important}
 .svx-it{will-change:transform}
 }
 .hwx-svg{will-change:transform}
+/* round 12: less scrolling on laptops and PCs (phones unchanged) */
+@media (min-width:821px){
+.sec{margin-top:clamp(72px,7vw,120px)}
+.vmx{margin-top:clamp(56px,6vw,96px)}
+.tile .fd{height:clamp(300px,30vw,460px)}
+.tile figcaption{padding-bottom:16px}
+.hwx-st{margin-bottom:clamp(8px,1.5vw,28px)}
+.hwx-stage{padding:10px 0 20px 64px}
+.bwx-stage{height:clamp(420px,46vw,620px)}
+.cx{margin-top:clamp(72px,7vw,120px)}
+}
 
 
 </style>
@@ -598,5 +609,5 @@ var els=document.querySelectorAll('.rv');[].forEach.call(els,function(e){var s=[
 if(!('IntersectionObserver' in window)){[].forEach.call(els,function(e){e.classList.add('in')});}else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -6% 0px'});[].forEach.call(els,function(e){io.observe(e)});}
 requestAnimationFrame(function(){document.body.classList.add('ld')});
 })();
-</script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script><script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script><script src="fx.js?v=21" defer></script><script src="sx.js?v=10" defer></script></body>
+</script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script><script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script><script src="fx.js?v=22" defer></script><script src="sx.js?v=11" defer></script></body>
 </html>
