@@ -46,7 +46,7 @@ if(cv){(function(){var hero=cv.parentNode;if(RM){hero.classList.add('no-gl');ret
  ' c+=vec3(1.,.95,.8)*pow(max(0.,dot(r,normalize(vec3(sin(T*.4),.35,cos(T*.4))))),70.)*3.;',
  ' c+=vec3(1.)*pow(max(0.,dot(r,normalize(vec3(M.x*2.2,-M.y*2.2,1.)))),28.)*2.2;return c;}',
  'void main(){vec2 uv=(gl_FragCoord.xy-C*R)/R.y;vec3 ro=vec3(0.,0.,D),rd=normalize(vec3(uv,-1.75));',
- ' float br=mix(7.4,2.35,A),bb=dot(ro,rd),hc=bb*bb-dot(ro,ro)+br*br;if(hc<0.){gl_FragColor=vec4(0.);return;}',
+ ' float br=mix(7.4,2.15,A),bb=dot(ro,rd),hc=bb*bb-dot(ro,ro)+br*br;if(hc<0.){gl_FragColor=vec4(0.);return;}',
  ' hc=sqrt(hc);float t=max(0.,-bb-hc),tx=-bb+hc,d=1.,pw=1.6/(R.y*1.75),m=1e9,tm=t;bool hit=false;',
  ' for(int i=0;i<72;i++){d=map(ro+rd*t);float k=d/(pw*t);if(k<m){m=k;tm=t;}if(d<max(.0015,.3*pw*t)){hit=true;break;}if(t>tx)break;t+=d*.92;}',
  ' float al=1.;if(!hit){al=1.-smoothstep(0.,1.,m);if(al<.004){gl_FragColor=vec4(0.);return;}t=tm;}',
@@ -60,7 +60,7 @@ if(cv){(function(){var hero=cv.parentNode;if(RM){hero.classList.add('no-gl');ret
  var pr;try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);}catch(e){hero.classList.add('no-gl');return;}
  var bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);var lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
  var U={};['R','T','M','S','C','D','A','H'].forEach(function(k){U[k]=gl.getUniformLocation(pr,k)});
- var q=PHONE?Math.min(devicePixelRatio,2)*.6:Math.min(devicePixelRatio,1.5)*.75,qMin=PHONE?.75:.6,mx=0,my=0,tmx=0,tmy=0,vis=true,slow=0,fr=0,last=performance.now(),run=true,cap=0,acc=0,an=0;
+ var q=PHONE?Math.min(devicePixelRatio,2)*.5:Math.min(devicePixelRatio,1.5)*.75,qMin=PHONE?.75:.6,mx=0,my=0,tmx=0,tmy=0,vis=true,slow=0,fr=0,last=performance.now(),run=true,cap=0,acc=0,an=0;
  function size(){var rw=cv.offsetWidth,rh=cv.offsetHeight;if(!rw||!rh)return;var w=Math.round(rw*q),h=Math.round(rh*q);if(w===cv.width&&h===cv.height)return;cv.width=w;cv.height=h;gl.viewport(0,0,w,h);}
  size();if('ResizeObserver' in window)new ResizeObserver(size).observe(cv);else addEventListener('resize',size);
  addEventListener('pointermove',function(e){tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5;},{passive:true});
