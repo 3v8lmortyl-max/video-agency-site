@@ -441,7 +441,7 @@ html.dark .hz .prog{background:rgba(255,255,255,.14)}html.dark .hz .prog i{backg
 .adx-vp{position:relative;z-index:1;overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;scrollbar-width:none;padding:70px 0 50px;cursor:grab;outline:none}
 .adx-vp::-webkit-scrollbar{display:none}
 .adx-vp.drag{cursor:grabbing;scroll-snap-type:none}
-.adx-tr{display:flex;gap:28px;padding:0 calc(50vw - clamp(260px,26vw,380px)/2);width:max-content;perspective:1400px;transform-style:preserve-3d}
+.adx-tr{display:flex;gap:28px;padding:0 calc(50vw - clamp(260px,26vw,380px)/2);width:max-content}
 .adx-c{flex:none;width:clamp(260px,26vw,380px);scroll-snap-align:center;transform-style:preserve-3d;will-change:transform,opacity;user-select:none}
 .adx-c img,.adx-c svg{pointer-events:none}
 .adx-c.on{box-shadow:0 1px 0 #fff inset,0 50px 90px -30px rgba(120,85,0,.45)}
@@ -604,6 +604,6 @@ var sx=0;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{
 var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('ac-on',e.isIntersecting);});},{rootMargin:'40px 0px'});
 [].forEach.call(cards,function(c){io.observe(c);});})();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script><script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script><script src="fx.js?v=11" defer></script><script src="sx.js?v=3" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script><script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script><script src="fx.js?v=11" defer></script><script src="sx.js?v=4" defer></script>
 </body>
 </html>
