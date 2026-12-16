@@ -16,7 +16,7 @@
 <link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect"/>
 <link as="image" href="assets/img/wall/sm/panel5.webp" media="(max-width: 820px)" rel="preload"/>
 <link as="image" href="assets/img/wall/panel5.webp" media="(min-width: 821px)" rel="preload"/>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&amp;family=Sora:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <style>:root {
   --cream: #FBFAF6;
   --grid: #ECEAE3;
@@ -2112,6 +2112,142 @@ html body main > section:not(#top) { min-height: 0 !important; padding-top: var(
 html body main > .contact { margin-top: var(--gap-sec) !important; padding: clamp(112px, 12vw, 176px) 0 !important; display: block !important; }
 html body main > .client-band { padding-bottom: 0 !important; }
 html body .matrix-heading { margin-top: var(--gap-sec) !important; }
+/* ===== References pass (Dec 16), from Kiran's three references: colours after theartcode.org, spacing after obladicreatives.com, work display and fonts after anyframe.in (Outfit + Sora). Overrides every layer above. ===== */
+:root {
+  --cream-y: #FBF8E4; --beige: #F5F2ED; --dark: #1A1A1A; --darker: #0D0D0D; --yel: #FFC21A;
+  --ink: #111111; --muted: #4A4A4A; --hair: #ECE6CF; --soft: #F5F2ED;
+  --bg: #FFFFFF; --white: #FFFFFF; --cream: #FFFFFF; --board: #FFFFFF; --yellow: #FFC21A;
+  --serif-d: "Outfit", system-ui, sans-serif; --sans-t: "Sora", system-ui, sans-serif;
+  --display: var(--serif-d); --serif: var(--serif-d); --body: var(--sans-t); --mono: var(--sans-t);
+  --gap-sec: 104px; --wrap: min(100% - 64px, 1200px);
+}
+@media (max-width: 820px) { :root { --gap-sec: 72px; --wrap: calc(100% - 40px); } }
+html, html body { background: #fff !important; color: var(--ink) !important; }
+html body { font-family: var(--sans-t) !important; font-size: 16px !important; line-height: 1.6 !important; }
+html body p { max-width: 60ch; }
+
+/* fonts: Outfit for display, Sora for text */
+html body h1, html body h2, html body h3, html body .pc-name, html body .wr-stat strong, html body .delivery-count strong, html body .platform-row strong, html body .pc-num, html body .addon-count { font-family: var(--serif-d) !important; }
+html body #top.lw h1 { font: 800 clamp(40px, 5.2vw, 72px)/1.0 var(--serif-d) !important; letter-spacing: -.04em !important; }
+html body .section-heading h2, html body .package-heading h2, html body .addons-heading h2, html body .brand-kit-heading h2, html body .logofolio-heading h2, html body .process-heading h2 { font: 800 clamp(32px, 3.3vw, 46px)/1.05 var(--serif-d) !important; letter-spacing: -.035em !important; max-width: 22ch; margin-left: auto !important; margin-right: auto !important; text-align: center !important; }
+html body .matrix-heading h3 { font: 800 clamp(26px, 2.4vw, 34px)/1.1 var(--serif-d) !important; letter-spacing: -.03em !important; text-align: center; }
+html body .contact h2 { font: 800 clamp(40px, 5.2vw, 72px)/1.02 var(--serif-d) !important; letter-spacing: -.04em !important; }
+html body .service-card h3, html body .wr-head h3, html body .tier-card h3, html body .process-card h3, html body .ac-name { font-family: var(--serif-d) !important; font-weight: 700 !important; letter-spacing: -.02em !important; }
+html body .service-card h3, html body .wr-head h3 { font-size: clamp(22px, 1.95vw, 28px) !important; }
+html body .lw-sub, html body .pt-line, html body .package-heading-note, html body .brand-kit-heading > p:last-child { font: 400 18px/1.6 var(--sans-t) !important; color: var(--muted) !important; }
+
+/* spacing: compact, centred, one block per section */
+html body main > section:not(#top) { min-height: 0 !important; padding-top: var(--gap-sec) !important; padding-bottom: var(--gap-sec) !important; margin: 0 !important; width: 100% !important; }
+html body main > section:not(#top) > *:not(.cx-bg) { width: var(--wrap) !important; margin-left: auto !important; margin-right: auto !important; }
+html body main > .section-space > .section-heading, html body main > .section-space > .package-heading, html body main > .section-space > .addons-heading, html body main > .section-space > .brand-kit-heading, html body main > #work-rows > .section-heading, html body .logofolio-heading, html body .process-heading { margin: 0 auto 56px !important; text-align: center !important; display: flex !important; flex-direction: column; align-items: center; }
+html body .brand-kit-heading > p:last-child, html body .package-heading-note, html body .addons-heading > p { margin-left: auto !important; margin-right: auto !important; text-align: center; }
+html body .addon-count { justify-content: center; }
+html body .section-kicker, html body .contact-kicker { display: inline-flex !important; align-items: center; gap: 8px; margin: 0 0 18px !important; padding: 7px 14px !important; border: 1px solid var(--hair) !important; border-radius: 999px !important; background: #fff !important; font: 500 13px/1 var(--sans-t) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--ink) !important; }
+html body .section-kicker::before, html body .contact-kicker::before { content: "" !important; display: block !important; width: 7px; height: 7px; border-radius: 50%; background: var(--yel); }
+html body .matrix-heading .section-kicker { display: inline-flex !important; }
+html body .matrix-heading { margin-top: var(--gap-sec) !important; display: flex !important; flex-direction: column; align-items: center; }
+
+/* section grounds, after theartcode.org: cream-yellow, white, dark and beige bands */
+html body #top.lw, html body #top.lw .lw-stage { background: var(--cream-y) !important; }
+html body #top.lw .lw-veil { background: linear-gradient(90deg, rgba(251,248,228,.99) 0%, rgba(251,248,228,.95) 40%, rgba(251,248,228,0) 70%) !important; }
+@media (max-width: 820px) { html body #top.lw .lw-veil { background: linear-gradient(180deg, rgba(251,248,228,0) 8%, rgba(251,248,228,.93) 30%, #FBF8E4 40%) !important; } }
+html body main > #services { background: #fff !important; }
+html body main > #work-rows { background: var(--dark) !important; color: #fff !important; }
+html body main > .plans-teaser, html body.page-plans main > #packages { background: var(--cream-y) !important; }
+html body main > #addons { background: #fff !important; }
+html body main > #brand-kit { background: var(--beige) !important; }
+html body main > #logofolio { background: #fff !important; }
+html body main > #process { background: var(--cream-y) !important; }
+html body main > .client-band { background: #fff !important; }
+html body main > .contact { background: var(--dark) !important; margin: 0 !important; padding: var(--gap-sec) 0 !important; }
+html body .site-footer { background: var(--darker) !important; }
+html body .site-header { background: rgba(255,255,255,.94) !important; }
+html body .lw-curtain, html body .gb-win { background: var(--cream-y) !important; }
+html body .gb-win { box-shadow: 0 0 0 160vmax var(--cream-y) !important; }
+
+/* hero */
+html body #top.lw .lw-kick { display: inline-flex !important; align-items: center; gap: 8px; width: fit-content; padding: 7px 14px !important; border: 1px solid var(--hair) !important; border-radius: 999px !important; background: #fff !important; font: 500 13px/1 var(--sans-t) !important; color: var(--ink) !important; }
+html body #top.lw .lw-kick::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--yel); }
+html body #top.lw h1 .lw-mark { font-style: normal !important; background: var(--yel) !important; color: var(--ink) !important; padding: 0 .12em !important; border-radius: .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* buttons: pills, primary in brand yellow */
+html body .button, html body #top.lw .lw-b, html body .cx-main, html body .cx-alt { border-radius: 999px !important; padding: 15px 26px !important; font: 600 15px/1 var(--sans-t) !important; letter-spacing: 0 !important; }
+html body .button-dark, html body #top.lw .lw-b.lw-y, html body .cx-main { background: var(--yel) !important; color: var(--ink) !important; border: 1px solid var(--yel) !important; }
+html body .button-dark:hover, html body #top.lw .lw-b.lw-y:hover, html body .cx-main:hover { background: #F5B400 !important; }
+html body .nav-cta { background: var(--ink) !important; color: #fff !important; border-color: var(--ink) !important; padding: 11px 20px !important; font-size: 14px !important; }
+html body .cx-alt { background: transparent !important; color: #fff !important; border: 1px solid rgba(255,255,255,.3) !important; }
+html body #top.lw .lw-link { font: 500 15px/1 var(--sans-t) !important; }
+
+/* services: white cards with a yellow number, two by two (Obladi pairs, TAC cards) */
+html body .services-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 20px !important; }
+html body .service-card { display: flex !important; flex-direction: column; gap: 10px !important; padding: 30px !important; border: 1px solid var(--hair) !important; border-radius: 18px !important; background: #fff !important; box-shadow: 0 10px 30px rgba(17,17,17,.05) !important; }
+html body .service-card:last-child { border-bottom: 1px solid var(--hair) !important; }
+html body .service-card > div { display: block !important; }
+html body .service-card h3 { margin: 0 0 8px !important; }
+html body .service-number { display: block !important; font: 700 15px/1 var(--serif-d) !important; color: #D9A000 !important; }
+html body .service-card a { margin-top: auto; font: 500 14px/1 var(--sans-t) !important; color: var(--ink) !important; }
+@media (max-width: 820px) { html body .services-grid { grid-template-columns: 1fr !important; gap: 14px !important; } html body .service-card { padding: 24px !important; } }
+
+/* work: dark section, filters, moving rows, rounded cards with captions below (anyframe) */
+html body main > #work-rows .section-heading h2 { color: #fff !important; }
+html body main > #work-rows .section-kicker { background: rgba(255,255,255,.06) !important; border-color: rgba(255,255,255,.14) !important; color: #fff !important; }
+html body .wr-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: -24px auto 48px; }
+html body .wr-filters button { padding: 10px 18px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; background: transparent; color: rgba(255,255,255,.8); font: 500 14px/1 var(--sans-t); cursor: pointer; }
+html body .wr-filters button[aria-pressed="true"] { background: var(--yel); border-color: var(--yel); color: var(--ink); }
+html body main > #work-rows .wr-row { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 0 48px !important; }
+html body main > #work-rows .wr-row[hidden] { display: none !important; }
+html body .wr-head { display: flex !important; justify-content: space-between; align-items: baseline; width: var(--wrap) !important; margin: 0 auto 20px !important; }
+html body .wr-head h3 { color: #fff !important; }
+html body .wr-tools { display: flex !important; gap: 8px; align-items: center; }
+html body .wr-chip { display: inline !important; color: rgba(255,255,255,.55) !important; font: 400 13px/1 var(--sans-t) !important; }
+html body .wr-arrow { display: none !important; }
+html body .wr-track { display: flex !important; grid-template-columns: none !important; gap: 20px !important; overflow-x: auto !important; overflow-y: hidden !important; padding: 0 max(20px, calc((100vw - 1200px) / 2)) 8px !important; margin: 0 !important; width: 100% !important; scrollbar-width: none; }
+html body .wr-track::-webkit-scrollbar { display: none; }
+html body .wr-track .al-clone { display: block !important; }
+html body .wr-card { --h: 340px; position: relative !important; flex: 0 0 auto !important; height: auto !important; width: auto !important; aspect-ratio: auto !important; overflow: visible !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; grid-column: auto !important; grid-row: auto !important; }
+html body .wr-card > img { position: static !important; display: block !important; height: var(--h) !important; width: auto !important; max-width: none !important; border-radius: 18px !important; background: #1C1C1C; object-fit: cover; transform: none !important; }
+html body .wr-row[data-row="logos"] { display: block !important; }
+html body .wr-card.is-logo > img { background: #fff !important; padding: 0 !important; }
+html body .wr-cap { display: flex !important; flex-direction: column; gap: 4px; position: static !important; transform: none !important; padding: 14px 4px 0 !important; background: none !important; border: 0 !important; color: #fff !important; max-width: 300px; }
+html body .wr-cap span { order: 2; color: var(--yel) !important; font: 500 12px/1.2 var(--sans-t) !important; letter-spacing: 0 !important; text-transform: none !important; }
+html body .wr-cap b { order: 1; color: #fff !important; font: 600 15px/1.2 var(--sans-t) !important; letter-spacing: 0 !important; }
+html body .wr-card.is-logo .wr-cap { color: #fff !important; border: 0 !important; }
+@media (max-width: 820px) { html body .wr-card { --h: 240px; } html body .wr-track { gap: 14px !important; } html body main > #work-rows .wr-row { padding-bottom: 36px !important; } }
+@media (hover: hover) { html body .wr-card > img { transition: transform .5s ease !important; } html body .wr-card:hover > img { transform: translateY(-4px) !important; } }
+
+/* add-ons: colour back, rounded */
+html body .ac-cover { filter: none !important; border-radius: 18px !important; background: var(--beige) !important; }
+html body .ac-card:hover .ac-cover, html body .ac-card:focus-within .ac-cover { filter: none !important; }
+html body .ac-name { font-size: 18px !important; }
+
+/* plans, brand kit, comparison: TAC cards */
+html body .tier-card, html body .pc-card, html body .exploded-kit .kit-item, html body .comparison-matrix { border-radius: 18px !important; border-color: var(--hair) !important; background: #fff !important; box-shadow: 0 10px 30px rgba(17,17,17,.05) !important; }
+html body .tier-card.tier-premium, html body .pc-card.pc-prem { border: 2px solid var(--yel) !important; }
+html body .matrix-row > .matrix-value:nth-child(4), html body .matrix-head > div:nth-child(4) { background: #FFF8DD !important; }
+html body .matrix-group-label, html body .pc-vis, html body .tier-shoot, html body .tier-card .camera-pair { background: var(--cream-y) !important; }
+html body .tier-card h3 { font-size: 26px !important; }
+
+/* logofolio: logos in white rounded tiles on white (Obladi's client wall) */
+html body .lm-card { aspect-ratio: 3 / 2; }
+
+/* process: four cards on cream */
+html body .process-card { padding: 28px !important; border: 1px solid var(--hair) !important; border-radius: 18px !important; background: #fff !important; }
+html body .process-card > span { color: #D9A000 !important; font: 800 28px/1 var(--serif-d) !important; }
+
+/* clients: a centred line of names */
+html body .client-band-label { text-align: center; font: 500 13px/1.2 var(--sans-t) !important; letter-spacing: 0 !important; text-transform: none !important; }
+html body .client-band .marquee-track { justify-content: center !important; }
+
+/* closer */
+html body .contact .contact-inner { text-align: center; display: flex; flex-direction: column; align-items: center; }
+html body .contact .contact-actions { justify-content: center; }
+html body .contact .contact-kicker { display: inline-flex !important; background: rgba(255,255,255,.06) !important; border-color: rgba(255,255,255,.14) !important; color: #fff !important; }
+html body .contact h2 { color: #fff !important; max-width: 16ch; margin: 0 auto !important; }
+html body .cx-hl { color: var(--yel) !important; }
+html body .cx-note { color: rgba(255,255,255,.6) !important; margin: 0 auto !important; }
+
+
+html body main > section#work-rows > .wr-row { width: 100% !important; max-width: none !important; }
 </style>
 
 </head>
@@ -3529,7 +3665,8 @@ function advance(deck){
   setInterval(go,3600);
 }
 function init(){
-  /* Studio pass: rows and plan cards move only when the visitor moves them */
+  /* References pass: work rows move on their own again (anyframe); plan cards stay still */
+  [].forEach.call(document.querySelectorAll('.wr-row .wr-track'),function(t){loop(t,phone?52:70);});
 }
 if(document.readyState==='complete')init();else addEventListener('load',init);
 })();
@@ -3543,5 +3680,11 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.cla
 <script>/* Taste pass: the hero wall enters, then rests */
 (function(){function rest(){if(!window.gsap)return;gsap.globalTimeline.getChildren(true,true,false).forEach(function(t){try{if(t.repeat&&t.repeat()===-1){var tg=t.targets?t.targets():[];if(tg.some(function(e){return e&&e.classList&&e.classList.contains('lw-col');}))t.pause();}}catch(e){}});}
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){addEventListener('load',rest);}else{addEventListener('load',function(){setTimeout(rest,4500);});}})();</script>
+<script>/* References pass: work filters (All / per service) */
+(function(){var sec=document.getElementById('work-rows');if(!sec)return;var rows=[].slice.call(sec.querySelectorAll('.wr-row'));if(!rows.length)return;
+var bar=document.createElement('div');bar.className='wr-filters';bar.setAttribute('role','group');bar.setAttribute('aria-label','Show work by service');
+var items=[['all','All']].concat(rows.map(function(r){var h=r.querySelector('.wr-head h3');return [r.getAttribute('data-row'),h?h.textContent.trim():r.getAttribute('data-row')];}));
+items.forEach(function(it){var b=document.createElement('button');b.type='button';b.textContent=it[1];b.setAttribute('aria-pressed',it[0]==='all'?'true':'false');b.addEventListener('click',function(){[].forEach.call(bar.children,function(x){x.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');rows.forEach(function(r){if(it[0]==='all'||r.getAttribute('data-row')===it[0])r.removeAttribute('hidden');else r.setAttribute('hidden','');});});bar.appendChild(b);});
+var head=sec.querySelector('.section-heading');if(head&&head.nextSibling)sec.insertBefore(bar,head.nextSibling);else sec.insertBefore(bar,rows[0]);})();</script>
 </body>
 </html>
