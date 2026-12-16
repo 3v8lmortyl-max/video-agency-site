@@ -542,6 +542,9 @@ a,button,[role=button],.adx-vp,.tg,label{touch-action:manipulation}
 .tile img,.hz figure img,.pic img{transition:transform 1.1s var(--ease),opacity .55s cubic-bezier(.2,.8,.2,1)}
 img.ldg{opacity:0!important}
 html.lenis,html.lenis body{height:auto}
+html.lenis,html.lenis body{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+.lenis.lenis-smooth iframe{pointer-events:none}
 
 /* ===== Add-on widgets in motion (Dec 15): each widget acts out its own service, loops gently, runs only on screen ===== */
 #addons .ac-svg [class*="a-"] { transform-box: fill-box; }
@@ -672,6 +675,6 @@ var sx=0;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{
 var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('ac-on',e.isIntersecting);});},{rootMargin:'40px 0px'});
 [].forEach.call(cards,function(c){io.observe(c);});})();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script><script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script><script src="fx.js?v=18" defer></script><script src="sx.js?v=9" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script><script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script><script src="fx.js?v=19" defer></script><script src="sx.js?v=9" defer></script>
 </body>
 </html>
