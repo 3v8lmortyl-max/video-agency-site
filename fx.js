@@ -151,7 +151,7 @@ gsap.from('.cx .acts .pill',{y:30,opacity:0,duration:1.2,ease:E,stagger:.1,scrol
 // hero form warms as you scroll away
 if(document.querySelector('.hero'))gsap.to(G,{hue:1,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 // background tone shifts between sections
-var tones=[['.hero','#F5F4F2'],['.stmt','#F5F4F2'],['.hz','#121212',1],['#work','#F5F4F2'],['.vm','#EDE8DE'],['#services','#FBF4E1'],['#logos','#F5F4F2'],['#brand-kit','#F5F4F2'],['#addons','#EDE8DE'],['#process','#F5F4F2'],['.cl','#FBF4E1']];
+var tones=[['.hero','#F5F4F2'],['.stmt','#F5F4F2'],['.hz','#121212',1],['#work','#F5F4F2'],['.cl','#F5F4F2']];
 tones.forEach(function(t){var el=document.querySelector(t[0]);if(!el)return;if(el.parentNode.classList.contains('pin-spacer'))el=el.parentNode;ScrollTrigger.create({trigger:el,start:'top 55%',end:'bottom 55%',onToggle:function(s){if(s.isActive){gsap.to(root,{'--page':t[1],duration:.9,ease:'power2.out',overwrite:'auto'});root.classList.toggle('dark',!!t[2]);}}});});
 // depth: headings drift slower than the page
 [].forEach.call(document.querySelectorAll('.sh h2,.hz .cap h2'),function(h){gsap.fromTo(h,{y:50},{y:-50,ease:'none',scrollTrigger:{trigger:h,start:'top bottom',end:'bottom top',scrub:true}})});
@@ -163,6 +163,10 @@ function lines(el){var html=el.innerHTML,txt=el.textContent.trim().split(/\s+/);
 var kick=document.querySelector('.cx>span.sm');if(kick)ScrollTrigger.create({trigger:kick,start:'top 85%',once:true,onEnter:function(){scramble(kick,1)}});
 // service scenes run only while on screen
 [].forEach.call(document.querySelectorAll('.sv li'),function(li){ScrollTrigger.create({trigger:li,start:'top bottom',end:'bottom top',toggleClass:'play'})});
+// steps line draws, brand chips rise in, kit pieces float
+var sl=document.querySelector('.st-line');if(sl)gsap.fromTo(sl,{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:'.st',start:'top 85%',end:'bottom 70%',scrub:true}});
+gsap.from('.cl-chips li',{y:30,opacity:0,scale:.9,duration:.9,ease:E,stagger:.04,scrollTrigger:{trigger:'.cl-chips',start:'top 88%'}});
+gsap.from('.vm',{scaleX:.9,opacity:0,duration:1.2,ease:E,scrollTrigger:{trigger:'.vm',start:'top 92%'}});
 // footer wordmark
 var fw=document.querySelector('.fwm');if(fw)gsap.fromTo(fw,{clipPath:'inset(0 0 100% 0)',y:60},{clipPath:'inset(0 0 0% 0)',y:0,duration:1.6,ease:'expo.out',scrollTrigger:{trigger:fw,start:'top 95%'}});
 addEventListener('load',function(){ScrollTrigger.refresh()});
