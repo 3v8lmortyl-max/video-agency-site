@@ -28,7 +28,7 @@ if(HAS)G.registerPlugin(ST);
 /* ---------- brand kit: book opens, pieces fly out ---------- */
 (function(){var s=document.querySelector('.bkx');if(!s)return;var cv=s.querySelector('.bk-cover'),book=s.querySelector('.book'),cs=s.querySelectorAll('.bkx-c');
  if(!HAS||RM){G&&G.set(cv,{rotateY:-160});[].forEach.call(cs,function(c){c.style.opacity=1});if(!isPhone())place(1);return;}
- function pos(i,n){var a=-Math.PI/2+i/n*Math.PI*2,stage=s.querySelector('.bkx-stage'),W=stage.clientWidth,H=stage.clientHeight;return {x:Math.cos(a)*W*.39,y:Math.sin(a)*H*.38,r:Math.cos(a)*-6}}
+ function pos(i,n){var a=-Math.PI/2+i/n*Math.PI*2,stage=s.querySelector('.bkx-stage'),W=stage.clientWidth,H=stage.clientHeight;return {x:Math.cos(a)*W*.39,y:Math.sin(a)*H*.33,r:Math.cos(a)*-6}}
  function place(p){[].forEach.call(cs,function(c,i){var q=pos(i,cs.length);c.style.transform='translate('+q.x*p+'px,'+q.y*p+'px) rotate('+q.r*p+'deg)';c.style.opacity=1})}
  if(isPhone()){var tl=G.timeline({scrollTrigger:{trigger:s,start:'top 70%'}});tl.to(cv,{rotateY:-160,duration:1.4,ease:'power3.inOut'}).from(cs,{y:40,opacity:0,scale:.8,duration:.8,ease:'back.out(1.6)',stagger:.06},'-=.4');G.set(cs,{opacity:1});return;}
  var tl=G.timeline({scrollTrigger:{trigger:s,start:'top 8%',end:'+=130%',pin:true,scrub:.8,invalidateOnRefresh:true}});

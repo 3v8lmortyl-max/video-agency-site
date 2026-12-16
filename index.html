@@ -391,7 +391,7 @@ html.dark .hz .prog{background:rgba(255,255,255,.14)}html.dark .hz .prog i{backg
 .vmx b{display:inline-block;width:.5em;height:.5em;font-size:clamp(48px,7vw,120px);border-radius:50%;background:radial-gradient(circle at 34% 28%,#fffbe8 0,#ffe08a 18%,#FFC21A 42%,#b07a00 75%,#5c3d00 100%);box-shadow:0 10px 26px rgba(201,143,0,.4),inset -5px -7px 12px rgba(90,60,0,.35);flex:none}
 @keyframes gshine{to{background-position:-220% 0}}
 /* what I do */
-.svx-stage{position:relative;margin:0 var(--pad);height:min(82vh,760px);border-radius:28px;overflow:hidden;background:radial-gradient(60% 70% at 72% 50%,rgba(255,194,26,.16),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.35));border:1px solid rgba(255,255,255,.9);box-shadow:var(--gshadow);isolation:isolate}
+.svx-stage{position:relative;margin:0 auto;width:calc(100% - 2*var(--pad));box-sizing:border-box;height:min(82vh,760px);border-radius:28px;overflow:hidden;background:radial-gradient(60% 70% at 72% 50%,rgba(255,194,26,.16),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.35));border:1px solid rgba(255,255,255,.9);box-shadow:var(--gshadow);isolation:isolate}
 .svx-it{position:absolute;inset:0;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:4vw;padding:clamp(28px,5vw,80px);visibility:hidden}
 .svx-it:first-of-type{visibility:visible}
 .svx-no{font:500 14px/1 var(--t);color:var(--mut);display:block;margin-bottom:22px}.svx-no i{font-style:normal;opacity:.6;margin-left:6px}
@@ -408,7 +408,7 @@ html.dark .hz .prog{background:rgba(255,255,255,.14)}html.dark .hz .prog i{backg
 .svx-prog{position:absolute;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:3}
 .svx-prog i{width:4px;height:26px;border-radius:4px;background:rgba(17,17,17,.12);overflow:hidden;position:relative}
 .svx-prog i.on{background:linear-gradient(#FFC21A,#b07a00)}
-@media (max-width:820px){.svx-stage{height:auto;background:none;border:0;box-shadow:none;margin:0 var(--pad);overflow:visible;display:grid;gap:18px}
+@media (max-width:820px){.svx-stage{height:auto;background:none;border:0;box-shadow:none;margin:0 auto;overflow:visible;display:grid;gap:18px}
 .svx-it{position:relative;inset:auto;visibility:visible;grid-template-columns:1fr;gap:18px;padding:26px 22px;border-radius:24px;background:radial-gradient(70% 60% at 50% 30%,rgba(255,194,26,.14),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.4));border:1px solid rgba(255,255,255,.9);box-shadow:var(--gshadow)}
 .svx-art{order:-1}.svx-disc{width:62vw}.svx-prog{display:none}.svx-h{font-size:clamp(40px,11vw,60px);margin-bottom:14px}}
 /* brand kit book */
@@ -434,14 +434,14 @@ html.dark .hz .prog{background:rgba(255,255,255,.14)}html.dark .hz .prog i{backg
 .bkx-c{position:absolute;left:50%;top:50%;width:clamp(150px,13vw,200px);margin:-34px 0 0 calc(clamp(150px,13vw,200px)/-2);display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:16px;background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(255,255,255,.6));border:1px solid rgba(255,255,255,.95);box-shadow:var(--gshadow);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:auto;will-change:transform}
 .bkx-ic{width:40px;height:40px;flex:none;border-radius:12px;background:#fbf6e8;display:grid;place-items:center}.bkx-ic svg{width:34px;height:34px}
 .bkx-l{font:500 14px/1.2 var(--d);letter-spacing:-.01em}
-@media (max-width:820px){.bkx-in{grid-template-columns:1fr}.bkx-stage{height:auto;display:block;padding-top:20px}.book{margin:0 auto 40px;width:46vw}.bkx-glow{left:15%;top:0;width:70%}.bkx-cards{position:relative;inset:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}.bkx-c{position:relative;left:auto;top:auto;margin:0;width:auto}}
+@media (max-width:820px){.bkx-in{grid-template-columns:1fr}.bkx-stage{height:auto;display:block;padding-top:20px}.book{margin:0 0 40px 46%;width:42vw}.bkx-glow{left:15%;top:0;width:70%}.bkx-cards{position:relative;inset:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}.bkx-c{position:relative;left:auto;top:auto;margin:0;width:auto}}
 /* add-ons carousel */
 .adx-wrap{position:relative}
 .adx-big{position:absolute;right:var(--pad);top:-.2em;font:800 clamp(120px,20vw,340px)/1 var(--d);letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1.5px rgba(201,143,0,.35);pointer-events:none;z-index:0}
 .adx-vp{position:relative;z-index:1;overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;scrollbar-width:none;padding:70px 0 50px;cursor:grab;outline:none}
 .adx-vp::-webkit-scrollbar{display:none}
 .adx-vp.drag{cursor:grabbing;scroll-snap-type:none}
-.adx-tr{display:flex;gap:28px;padding:0 calc(50% - clamp(260px,26vw,380px)/2);width:max-content;perspective:1400px;transform-style:preserve-3d}
+.adx-tr{display:flex;gap:28px;padding:0 calc(50vw - clamp(260px,26vw,380px)/2);width:max-content;perspective:1400px;transform-style:preserve-3d}
 .adx-c{flex:none;width:clamp(260px,26vw,380px);scroll-snap-align:center;transform-style:preserve-3d;will-change:transform,opacity;user-select:none}
 .adx-c img,.adx-c svg{pointer-events:none}
 .adx-c.on{box-shadow:0 1px 0 #fff inset,0 50px 90px -30px rgba(120,85,0,.45)}
@@ -604,6 +604,6 @@ var sx=0;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{
 var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('ac-on',e.isIntersecting);});},{rootMargin:'40px 0px'});
 [].forEach.call(cards,function(c){io.observe(c);});})();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script><script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script><script src="fx.js?v=11" defer></script><script src="sx.js?v=1" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script><script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script><script src="fx.js?v=11" defer></script><script src="sx.js?v=2" defer></script>
 </body>
 </html>
