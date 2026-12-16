@@ -585,5 +585,5 @@ var els=document.querySelectorAll('.rv');[].forEach.call(els,function(e){var s=[
 if(!('IntersectionObserver' in window)){[].forEach.call(els,function(e){e.classList.add('in')});}else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -6% 0px'});[].forEach.call(els,function(e){io.observe(e)});}
 requestAnimationFrame(function(){document.body.classList.add('ld')});
 })();
-</script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script><script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script><script src="fx.js?v=19" defer></script><script src="sx.js?v=9" defer></script></body>
+</script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script><script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script><script src="fx.js?v=20" defer></script><script src="sx.js?v=9" defer></script></body>
 </html>
