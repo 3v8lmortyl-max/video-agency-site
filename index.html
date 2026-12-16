@@ -524,6 +524,15 @@ a.sm.ul{display:inline-flex;align-items:center;min-height:44px}
 a[href$="#top"]:not(.hd a){display:inline-block;padding:13px 0}
 }
 @media (max-width:820px){.sh h2{font-size:clamp(46px,15vw,64px)}}
+/* round 8: smooth hero + lighter phones */
+.intro #gl,.intro-out #gl{position:fixed;inset:0;width:100vw;height:100vh;height:100svh}
+.pz,.pz *{animation-play-state:paused!important}
+@media (max-width:820px){
+.vmx span.g{animation:none;filter:none}
+.hwx-path{filter:none}
+.bkx-c,.tc,.mxt,.gc,.vm,.sv li,.kit .pic,.ac-card,.st article,.cl-chips li,.cx .pill.o{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.tc{background:rgba(255,255,255,.88)!important}
+}
 
 /* ===== Add-on widgets in motion (Dec 15): each widget acts out its own service, loops gently, runs only on screen ===== */
 #addons .ac-svg [class*="a-"] { transform-box: fill-box; }
@@ -654,6 +663,6 @@ var sx=0;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{
 var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('ac-on',e.isIntersecting);});},{rootMargin:'40px 0px'});
 [].forEach.call(cards,function(c){io.observe(c);});})();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script><script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script><script src="fx.js?v=13" defer></script><script src="sx.js?v=7" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script><script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script><script src="fx.js?v=14" defer></script><script src="sx.js?v=8" defer></script>
 </body>
 </html>

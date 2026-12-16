@@ -4,10 +4,10 @@ function isPhone(){return innerWidth<820}
 var G=window.gsap,ST=window.ScrollTrigger,HAS=!!(G&&ST);
 if(HAS)G.registerPlugin(ST);
 /* ---------- marquee: two rows, scroll velocity ---------- */
-(function(){var rows=document.querySelectorAll('.vmx-tr');if(!rows.length||RM)return;var x=[0,0],vel=0,last=scrollY,vis=false;
+(function(){var rows=document.querySelectorAll('.vmx-tr');if(!rows.length||RM)return;var x=[0,0],vel=0,last=scrollY,vis=false,W=[0,0];addEventListener('resize',function(){W=[0,0]});
  if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(document.querySelector('.vmx'));
  (function loop(){requestAnimationFrame(loop);var d=scrollY-last;last=scrollY;vel+=(d-vel)*.15;if(!vis)return;
-  for(var i=0;i<2;i++){var w=rows[i].scrollWidth/4,dir=i?1:-1,sp=(1.2+Math.min(14,Math.abs(vel)*.6));x[i]+=dir*sp;if(x[i]<-w)x[i]+=w;if(x[i]>0)x[i]-=w;
+  for(var i=0;i<2;i++){var w=W[i]||(W[i]=rows[i].scrollWidth/4),dir=i?1:-1,sp=(1.2+Math.min(14,Math.abs(vel)*.6));x[i]+=dir*sp;if(x[i]<-w)x[i]+=w;if(x[i]>0)x[i]-=w;
    var sk=Math.max(-10,Math.min(10,vel*.35))*(i?-1:1);rows[i].style.transform='translate3d('+x[i]+'px,0,0) skewX('+sk+'deg)';}})();})();
 /* ---------- what I do: pinned showcase ---------- */
 (function(){var st=document.querySelector('.svx-stage');if(!st)return;var its=st.querySelectorAll('.svx-it'),pr=st.querySelectorAll('.svx-prog i');
@@ -79,14 +79,16 @@ if(HAS)G.registerPlugin(ST);
  s.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX});['pointerup','pointercancel','blur'].forEach(function(t){addEventListener(t,function(){drag=false})});
  s.addEventListener('pointermove',function(e){if(drag){dx=e.clientX-lx;lx=e.clientX;ang[0]+=dx*.3;ang[1]-=dx*.3}});
  (function loop(){requestAnimationFrame(loop);var d=scrollY-last;last=scrollY;boost+=(d*.08-boost)*.1;if(!vis)return;
-  [].forEach.call(rings,function(rg,ri){if(!drag)ang[ri]+=sp[ri]+boost*(ri?-1:1);var ps=rg.children,n=ps.length,r=R(ri);
+  var ph=isPhone();[].forEach.call(rings,function(rg,ri){if(!drag)ang[ri]+=sp[ri]+boost*(ri?-1:1);var ps=rg.children,n=ps.length,r=R(ri);
    [].forEach.call(ps,function(p,i){var a=(ang[ri]+i*360/n)*Math.PI/180,x=Math.sin(a)*r,z=Math.cos(a)*r,y=(ri?1:-1)*(isPhone()?70:110)+Math.sin(a)*tilt[ri]*(isPhone()?2:4),f=(z/r+1)/2;
-    p.style.transform='translate(-50%,-50%) translate3d('+x+'px,'+y+'px,'+z+'px) scale('+(.72+f*.38)+')';p.style.opacity=(.18+f*.82).toFixed(2);p.style.zIndex=Math.round(f*100);p.style.filter=f<.35?'blur(1.5px)':'none';});});})();
+    p.style.transform='translate(-50%,-50%) translate3d('+x+'px,'+y+'px,'+z+'px) scale('+(.72+f*.38)+')';p.style.opacity=(.18+f*.82).toFixed(2);p.style.zIndex=Math.round(f*100);if(!ph)p.style.filter=f<.35?'blur(1.5px)':'none';});});})();
  if(HAS)G.from(s.querySelector('.bwx-core'),{scale:.2,opacity:0,duration:1.6,ease:'expo.out',scrollTrigger:{trigger:s,start:'top 75%'}});
 })();
 /* ---------- plans page: swipe dots + compare tabs ---------- */
 (function(){var tg=document.querySelector('.tg'),ds=document.querySelectorAll('.tg-dots i');if(tg&&ds.length){var cs=tg.children;tg.addEventListener('scroll',function(){var c=tg.scrollLeft+tg.clientWidth/2,b=0,bd=1e9;[].forEach.call(cs,function(x,i){var d=Math.abs(x.offsetLeft+x.offsetWidth/2-c);if(d<bd){bd=d;b=i}});[].forEach.call(ds,function(d,i){d.classList.toggle('on',i===b)})},{passive:true});}
  var mw=document.querySelector('.mxw[data-p]'),tb=document.querySelectorAll('.mxt button');[].forEach.call(tb,function(b){b.addEventListener('click',function(){mw.setAttribute('data-p',b.dataset.p);[].forEach.call(tb,function(x){x.setAttribute('aria-selected',x===b?'true':'false')})})});})();
+/* pause looping illustrations while they are off screen */
+(function(){if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('pz',!e.isIntersecting)})},{rootMargin:'120px'});[].forEach.call(document.querySelectorAll('.svx-it,.adx-c,.bkx-stage,.vmx,.bwx'),function(el){io.observe(el)})})();
 setTimeout(function(){window.ScrollTrigger&&ScrollTrigger.refresh()},400);
 /* phone <-> desktop layout switch (rotation, window resize): rebuild cleanly */
 (function(){var was=isPhone(),t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){if(isPhone()!==was)location.reload()},350)})})();
