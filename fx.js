@@ -26,7 +26,7 @@ var svg='<svg width="0" height="0" style="position:absolute" aria-hidden="true">
 var lqD=document.getElementById('lqD');
 if(!RM&&FINE){document.addEventListener('mouseover',function(e){var t=e.target.closest('.tile,.hz figure');if(!t||t.classList.contains('lq'))return;[].forEach.call(document.querySelectorAll('.lq'),function(x){x.classList.remove('lq')});t.classList.add('lq');var s=0,st=performance.now();(function go(n){var p=Math.min(1,(n-st)/900);s=Math.sin(p*Math.PI)*38;lqD.setAttribute('scale',s.toFixed(1));if(p<1)requestAnimationFrame(go);else t.classList.remove('lq');})(st);});}
 /* ---------- WebGL glossy hero (assembly, cursor light, chromatic edge) ---------- */
-var G=window.__G={a:root.classList.contains('intro')?0:1,cx:PHONE?.74:.76,cy:PHONE?.84:.6,d:PHONE?7.:5.6,hue:0,ok:false};
+var DM=document.body.classList.contains('demo');var G=window.__G={a:root.classList.contains('intro')?0:1,cx:PHONE?.74:(DM?.72:.76),cy:PHONE?.84:(DM?.56:.6),d:PHONE?7.:(DM?4.9:5.6),hue:0,ok:false};
 var cv=document.getElementById('gl');
 if(cv){(function(){var hero=cv.parentNode;if(RM){hero.classList.add('no-gl');return;}
  var gl=cv.getContext('webgl',{premultipliedAlpha:false,alpha:true,antialias:false});if(!gl){hero.classList.add('no-gl');return;}
@@ -66,7 +66,7 @@ if(cv){(function(){var hero=cv.parentNode;if(RM){hero.classList.add('no-gl');ret
  var t0=performance.now();G.ok=true;
  function draw(n){if(!run)return;requestAnimationFrame(draw);if(!vis||document.hidden)return;var dt=n-last;last=n;fr++;if(fr>20&&fr<140&&dt>42)slow++;if(slow>40){run=false;G.ok=false;hero.classList.add('no-gl');cv.style.display='none';return;}
   mx+=(tmx-mx)*.06;my+=(tmy-my)*.06;var sc=Math.min(1,scrollY/innerHeight);
-  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,(n-t0)/1000);gl.uniform2f(U.M,mx,my);gl.uniform1f(U.S,sc);gl.uniform2f(U.C,G.cx,G.cy);gl.uniform1f(U.D,G.d);gl.uniform1f(U.A,G.a);gl.uniform1f(U.H,G.hue);gl.drawArrays(gl.TRIANGLES,0,3);}
+  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,(n-t0)/1000);gl.uniform2f(U.M,mx,my);gl.uniform1f(U.S,sc);gl.uniform2f(U.C,G.cx,G.cy);gl.uniform1f(U.D,G.d+(DM?Math.sin((n-t0)/4200)*.25:0));gl.uniform1f(U.A,G.a);gl.uniform1f(U.H,G.hue);gl.drawArrays(gl.TRIANGLES,0,3);}
  requestAnimationFrame(draw);
 })();}
 /* ---------- gold dust ---------- */
