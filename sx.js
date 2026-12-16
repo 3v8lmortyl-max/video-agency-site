@@ -59,7 +59,7 @@ if(HAS)G.registerPlugin(ST);
 (function(){var s=document.querySelector('.hwx-stage');if(!s)return;var path=s.querySelector('.hwx-path'),gh=s.querySelector('.hwx-ghost'),svg=s.querySelector('.hwx-svg'),orb=s.querySelector('.hwx-orb'),sts=s.querySelectorAll('.hwx-st'),L=0,pts=[];
  function build(){var r=s.getBoundingClientRect();pts=[].map.call(sts,function(st){var n=st.querySelector('.hwx-node').getBoundingClientRect();return [n.left+n.width/2-r.left,n.top+n.height/2-r.top]});
   var d='M'+pts[0][0]+' '+(pts[0][1]-40)+' L'+pts[0][0]+' '+pts[0][1];
-  for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],my=(a[1]+b[1])/2;d+=' C'+a[0]+' '+my+' '+b[0]+' '+my+' '+b[0]+' '+b[1];}
+  for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],my=(a[1]+b[1])/2,w=Math.abs(a[0]-b[0])<4?(i%2?22:-22):0;d+=' C'+(a[0]+w)+' '+my+' '+(b[0]+w)+' '+my+' '+b[0]+' '+b[1];}
   d+=' L'+pts[pts.length-1][0]+' '+(pts[pts.length-1][1]+60);
   svg.setAttribute('viewBox','0 0 '+r.width+' '+r.height);path.setAttribute('d',d);gh.setAttribute('d',d);L=path.getTotalLength();path.style.strokeDasharray=L;set(cur);}
  var cur=RM||!HAS?1:0;
