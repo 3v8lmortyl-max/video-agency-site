@@ -300,9 +300,9 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 })();
 
 /* Reels: the two side reels slide out from behind the front one the first time
-   the stage is seen. All three short silent loops play while on screen. Swipe,
-   drag, the arrow keys or a tap on a side reel bring another one to the front;
-   a tap on the front reel opens it full size with sound. */
+   the stage is seen (unchanged). All three short silent loops play while on
+   screen. Swipe, drag, the arrow keys or a tap on a side reel bring another one
+   to the front; a tap on the front reel opens it full size with sound. */
 (() => {
   const dlg = document.querySelector('.reel-player');
   const pv = dlg && dlg.querySelector('video');
@@ -325,35 +325,43 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     });
   }
 
-  const POS = ['left', 'mid', 'right'];
+  const POS = ['reel--left', 'reel--mid', 'reel--right'];
   document.querySelectorAll('[data-reels]').forEach(stage => {
     const reels = [...stage.querySelectorAll('.reel')];
-    const order = POS.map(p => reels.find(r => r.dataset.pos === p));
+    const order = POS.map(c => reels.find(r => r.classList.contains(c)));
     const vids = reels.map(r => r.querySelector('video'));
 
     const place = () => order.forEach((r, i) => {
-      r.dataset.pos = POS[i];
+      r.classList.remove(...POS); r.classList.add(POS[i]);
       r.querySelector('.reel-play').setAttribute('aria-label', i === 1
         ? `Play the ${r.dataset.topic} reel for ${r.dataset.client}, with sound`
         : `Show the ${r.dataset.topic} reel for ${r.dataset.client}`);
     });
-    let wrapT;
+    let busyUntil = 0, wrapT, swapT;
     const step = dir => {           // dir 1: the right reel comes forward; -1: the left one
+      const now = performance.now();
+      if (now < busyUntil) return;
+      busyUntil = now + 380;
       const w = dir > 0 ? order.shift() : order.pop();
       dir > 0 ? order.push(w) : order.unshift(w);
       reels.forEach(r => r.classList.remove('is-wrap'));
-      w.classList.add('is-wrap');   // the one crossing to the far side passes behind the others
+      w.classList.add('is-wrap');
       clearTimeout(wrapT); wrapT = setTimeout(() => w.classList.remove('is-wrap'), 800);
+      // captions and play buttons step aside while the reels move, then fade back in
+      stage.classList.add('is-swapping');
+      clearTimeout(swapT); swapT = setTimeout(() => stage.classList.remove('is-swapping'), 450);
       place();
     };
+    place();
 
-    // Tap: front reel plays with sound, a side reel comes forward
+    // Tap: the front reel plays with sound, a side reel comes forward
     let swipedAt = 0;
     stage.addEventListener('click', e => {
       const btn = e.target.closest('.reel-play');
       if (!btn || performance.now() - swipedAt < 350) return;
-      const pos = btn.closest('.reel').dataset.pos;
-      if (pos === 'mid') openPlayer(btn); else step(pos === 'right' ? 1 : -1);
+      const r = btn.closest('.reel');
+      if (r.classList.contains('reel--mid')) openPlayer(btn);
+      else step(r.classList.contains('reel--right') ? 1 : -1);
     });
     stage.addEventListener('keydown', e => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); }
@@ -387,13 +395,15 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     stage.addEventListener('pointerup', end);
     stage.addEventListener('pointercancel', end);
 
+    // The reveal, exactly as before; swaps get their own quicker timing once it has played
     const play = on => vids.forEach(v => { if (on) v.play().catch(() => {}); else v.pause(); });
-    if (reduceMotion || !('IntersectionObserver' in window)) { stage.classList.add('is-open', 'is-live'); }
-    else new IntersectionObserver(([en], io) => {
-      if (!en.isIntersecting) return;
-      stage.classList.add('is-open'); io.disconnect();
-      setTimeout(() => stage.classList.add('is-live'), 1300);
+    if (reduceMotion || !('IntersectionObserver' in window)) { stage.classList.add('is-open', 'is-live'); return; }
+    new IntersectionObserver(([en], io) => {
+      if (en.isIntersecting) {
+        stage.classList.add('is-open'); io.disconnect();
+        setTimeout(() => stage.classList.add('is-live'), 1400);
+      }
     }, { threshold: .3 }).observe(stage);
-    if (!reduceMotion && 'IntersectionObserver' in window) new IntersectionObserver(([en]) => play(en.isIntersecting), { rootMargin: '80px' }).observe(stage);
+    new IntersectionObserver(([en]) => play(en.isIntersecting), { rootMargin: '80px' }).observe(stage);
   });
 })();

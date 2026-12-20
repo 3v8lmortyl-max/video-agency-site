@@ -451,50 +451,53 @@ p { margin: 0; }
   .plans { gap: 48px; }
 }
 
-/* ---------- Reels: one in front, two behind it; swipe or tap a side reel to bring it forward ---------- */
+/* ---------- Reels: one in front, two slide out from behind it ---------- */
 .reels-stage {
-  --w: clamp(200px, 19vw, 290px); --x: 92%; --s: .86; --r: 5deg; --dur: 1.25s; --drag: 0px;
-  display: grid; justify-content: center; padding: 8px 0 4px; overflow-x: clip;
-  touch-action: pan-y; -webkit-user-select: none; user-select: none;
+  --w: clamp(200px, 19vw, 290px);
+  position: relative; display: flex; justify-content: center;
+  padding: 8px 0 4px; overflow-x: clip;
 }
-.reels-stage.is-live { --dur: .7s; }
-.reel {
-  grid-area: 1 / 1; width: var(--w); margin: 0; z-index: 1;
-  transform-origin: 50% 60%; translate: var(--drag) 0;
-  transition: transform var(--dur) cubic-bezier(.22, .8, .16, 1), translate .45s var(--ease);
-}
-.reel[data-pos="mid"] { z-index: 2; }
-.reel.is-wrap { z-index: 0; }
-.reel[data-pos="left"]  { transform: translateX(calc(var(--x) * -1)) scale(var(--s)); }
-.reel[data-pos="right"] { transform: translateX(var(--x)) scale(var(--s)); }
-.reels-stage.is-dragging .reel { transition: transform var(--dur) cubic-bezier(.22, .8, .16, 1); }
-
+.reel { position: relative; width: var(--w); margin: 0; }
+.reel--mid { z-index: 2; }
+.reel--left, .reel--right { position: absolute; top: 8px; left: 50%; margin-left: calc(var(--w) / -2); z-index: 1; }
 .reel-play {
   position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: pointer;
   aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: var(--soft);
   box-shadow: 0 30px 60px -34px rgba(21, 19, 15, .45);
-  transition: rotate var(--dur) cubic-bezier(.22, .8, .16, 1), filter .5s var(--ease);
 }
-.reel[data-pos="left"] .reel-play  { rotate: calc(var(--r) * -1); filter: brightness(.94); }
-.reel[data-pos="right"] .reel-play { rotate: var(--r); filter: brightness(.94); }
-.reel:not([data-pos="mid"]) .reel-play:hover { filter: none; }
-.reel-play video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.reel-play video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .reel-icon {
   position: absolute; right: 14px; bottom: 14px; width: 42px; height: 42px; border-radius: 50%;
   display: grid; place-items: center; background: rgba(255, 255, 255, .92); color: var(--ink);
-  transition: transform .35s var(--ease), opacity .4s var(--ease);
+  transition: transform .35s var(--ease);
 }
 .reel-icon svg { width: 16px; height: 16px; fill: currentColor; margin-left: 2px; }
-.reel:not([data-pos="mid"]) .reel-icon { opacity: 0; transform: scale(.8); }
 .reel-play:hover .reel-icon { transform: scale(1.08); }
-.reel figcaption { margin-top: 16px; text-align: center; font: 500 15px/1.35 var(--f-sub); transition: opacity .5s var(--ease); }
+.reel figcaption { margin-top: 16px; font: 500 15px/1.35 var(--f-sub); }
 .reel figcaption span { display: block; color: var(--muted); font: 400 14px/1.4 var(--f-body); margin-top: 2px; }
+.reel--mid figcaption { text-align: center; }
+.reel--left figcaption { text-align: left; }
+.reel--left .reel-icon { right: auto; left: 14px; }
+.reel--right figcaption { text-align: right; }
+
+/* Where the side reels end up */
+.reels-stage { --x: 92%; --s: .86; --r: 5deg; }
+.reel--left  { transform: translateX(calc(var(--x) * -1)) scale(var(--s)); transform-origin: 50% 60%; }
+.reel--right { transform: translateX(var(--x)) scale(var(--s)); transform-origin: 50% 60%; }
+.reel--left .reel-play  { rotate: calc(var(--r) * -1); }
+.reel--right .reel-play { rotate: var(--r); }
+.reel--left .reel-play, .reel--right .reel-play { filter: brightness(.94); }
+.reel--left figcaption, .reel--right figcaption { transition: opacity .6s var(--ease) .7s; }
 
 /* Before it is seen: the side reels wait tucked behind the front one */
-.js .reels-stage:not(.is-open) .reel:not([data-pos="mid"]) { transform: scale(.9); }
-.js .reels-stage:not(.is-open) .reel[data-pos="mid"] { transform: scale(.97); }
+.js .reels-stage:not(.is-open) .reel--left,
+.js .reels-stage:not(.is-open) .reel--right { transform: translateX(0) scale(.9); }
 .js .reels-stage:not(.is-open) .reel-play { rotate: 0deg; }
-.js .reels-stage:not(.is-open) .reel:not([data-pos="mid"]) figcaption { opacity: 0; transition: none; }
+.js .reels-stage:not(.is-open) .reel--mid { transform: scale(.97); }
+.js .reels-stage:not(.is-open) .reel--left figcaption,
+.js .reels-stage:not(.is-open) .reel--right figcaption { opacity: 0; transition: none; }
+.js .reels-stage .reel, .js .reels-stage .reel-play { transition: transform 1.25s cubic-bezier(.22, .8, .16, 1), rotate 1.25s cubic-bezier(.22, .8, .16, 1); }
+.js .reels-stage .reel--left, .js .reels-stage .reel--right, .js .reels-stage .reel--left .reel-play, .js .reels-stage .reel--right .reel-play { transition-delay: .08s; }
 
 .reel-player {
   padding: 0; border: 0; background: transparent; overflow: visible;
@@ -511,9 +514,23 @@ p { margin: 0; }
   .reels-stage { --w: 50vw; --x: 70%; --s: .8; --r: 4deg; margin: 0 calc(var(--gut) * -1); }
   .reel-play { border-radius: 14px; }
   .reel-icon { width: 34px; height: 34px; right: 10px; bottom: 10px; }
-  .reel:not([data-pos="mid"]) figcaption { opacity: 0; }
-  .reel figcaption { font-size: 14px; }
+  .reel--left .reel-icon { left: 10px; }
+  .reel--left figcaption, .reel--right figcaption { display: none; }
+  .reel figcaption { text-align: center; font-size: 14px; }
 }
+
+/* Swiping (added on top of the reveal above, which is unchanged).
+   All three reels share one grid cell, so whichever is in front, the page never moves. */
+.reels-stage { display: grid; --drag: 0px; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.reel { grid-area: 1 / 1; align-self: start; }
+.reel--left, .reel--right { position: relative; top: auto; left: auto; margin-left: 0; }
+.reel.is-wrap { z-index: 0; }   /* the reel crossing to the far side passes behind the others */
+.reel-play video { pointer-events: none; }
+.js .reels-stage.is-live .reel { translate: var(--drag) 0; transition: transform .75s cubic-bezier(.22, .8, .16, 1), translate .45s var(--ease); }
+.js .reels-stage.is-live.is-dragging .reel { transition: transform .75s cubic-bezier(.22, .8, .16, 1); }
+.js .reels-stage.is-live .reel .reel-play { transition: rotate .75s cubic-bezier(.22, .8, .16, 1), filter .5s var(--ease); }
+.js .reels-stage.is-live .reel figcaption, .js .reels-stage.is-live .reel .reel-icon { transition: opacity .35s var(--ease), transform .35s var(--ease); }
+.js .reels-stage.is-live.is-swapping .reel figcaption, .js .reels-stage.is-live.is-swapping .reel .reel-icon { opacity: 0; transition: none; }
 
 /* ---------- Reveal on scroll (only when script runs) ---------- */
 .js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
@@ -522,7 +539,8 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .wall-col { animation: none; }
-  .reel, .reel-play { transition: none; }
+  .js .reels-stage .reel, .js .reels-stage .reel-play { transition: none; }
+  .js .reels-stage.is-live .reel, .js .reels-stage.is-live .reel .reel-play { transition: none; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   * { transition-duration: .01ms !important; }
 }
