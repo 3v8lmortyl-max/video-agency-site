@@ -96,7 +96,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 })();
 
 /* Logofolio: the logos sit on curved panels wound around a turning axis, like a ribbon.
-   It turns and climbs on its own; drag to spin it, arrows step one logo, "Pause motion" stops it.
+   It turns and climbs on its own; drag or flick to spin it.
    Each panel is cut into thin vertical strips laid on a cylinder, which is what makes it bend. */
 (() => {
   const root = document.querySelector('.hx');
@@ -111,9 +111,6 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const PER_TURN = 6;                       // panels per full turn
   const STEP = 360 / PER_TURN;
   const AUTO = 0.2;                         // panels per second when left alone
-  const count = root.querySelector('.hx-count'), nameEl = root.querySelector('.hx-name'), catEl = root.querySelector('.hx-cat');
-  const pauseBtn = root.querySelector('.hx-pause');
-  const pad = n => String(n).padStart(2, '0');
 
   let G = {}; // geometry, rebuilt on resize
   let panels = [];
@@ -143,7 +140,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     render();
   }
 
-  let pos = 0, vel = AUTO, auto = true, snapTo = null, holdUntil = 0, front = -1;
+  let pos = 0, vel = AUTO, auto = true, snapTo = null, holdUntil = 0;
 
   function render() {
     for (let i = 0; i < N; i++) {
@@ -161,13 +158,6 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
         s.style.opacity = (fade * (back ? .5 : 1)).toFixed(3);
         s.style.setProperty('--shade', (Math.max(0, .9 - Math.abs(facing)) * .32 + (1 - fade) * .05).toFixed(3));
       }
-    }
-    const f = ((Math.round(pos) % N) + N) % N;
-    if (f !== front) {
-      front = f;
-      count.textContent = pad(f + 1) + ' / ' + pad(N);
-      nameEl.textContent = items[f].name; catEl.textContent = items[f].cat;
-      if (nameEl.animate) [nameEl, catEl].forEach((el, k) => el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 450, delay: k * 60, easing: 'cubic-bezier(.16,1,.3,1)' }));
     }
   }
 
@@ -191,17 +181,6 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   };
   stage.addEventListener('pointerup', endDrag);
   stage.addEventListener('pointercancel', endDrag);
-
-  root.querySelectorAll('.hx-arrow').forEach(b => b.addEventListener('click', () => {
-    snapTo = (snapTo == null ? Math.round(pos) : snapTo) + Number(b.dataset.dir);
-    holdUntil = performance.now() + 2200;
-  }));
-  pauseBtn.addEventListener('click', () => {
-    auto = !auto;
-    pauseBtn.textContent = auto ? 'Pause motion' : 'Play motion';
-    pauseBtn.setAttribute('aria-pressed', String(!auto));
-    if (!auto && snapTo == null) snapTo = Math.round(pos + vel * .3);
-  });
 
   let last = 0, raf = 0, visible = false;
   function tick(t) {
