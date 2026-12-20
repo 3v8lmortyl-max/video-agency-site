@@ -471,3 +471,56 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (en.isIntersecting) { io.disconnect(); run(); }
   }, { rootMargin: `0px 0px -${margin}px 0px` }).observe(g);
 })();
+
+/* Branding: the other pieces wait beneath the key visual, then flow out to their
+   places like liquid: they stretch along the way, round off at the corners,
+   overshoot a touch and settle. Plays once. */
+(() => {
+  const g = document.querySelector('[data-pour]');
+  if (!g) return;
+  const figs = [...g.querySelectorAll('figure')];
+  const imgs = figs.map(f => f.querySelector('img'));
+  const finish = () => { g.classList.add('is-done'); imgs.forEach(i => { i.style.transform = ''; }); };
+  if (reduceMotion || !('IntersectionObserver' in window) || !imgs[0].animate || figs.length < 2) { finish(); return; }
+
+  // how far each piece is from the key visual (measured on the figures, which never move)
+  const offsets = () => {
+    const c = r => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+    const o = c(figs[0].getBoundingClientRect());
+    return figs.map(f => { const p = c(f.getBoundingClientRect()); return { x: o.x - p.x, y: o.y - p.y }; });
+  };
+  const under = (d) => `translate(${d.x}px, ${d.y}px) scale(.9, .9) skew(0deg, 0deg)`;
+  let D = offsets(), started = false;
+  const hide = () => { if (started) return; D = offsets(); imgs.forEach((im, i) => { if (i) im.style.transform = under(D[i]); }); };
+  hide();
+  figs.forEach((f, i) => { if (i) f.style.zIndex = 10 - i; });
+  addEventListener('resize', hide);
+  if (document.fonts) document.fonts.ready.then(hide);
+
+  const run = () => {
+    started = true; removeEventListener('resize', hide);
+    D = offsets();
+    const R = '6px';
+    const anims = [imgs[0].animate([            // the key visual gives a soft pulse as the others leave
+      { transform: 'scale(1)' }, { transform: 'scale(.975)', offset: .3 }, { transform: 'scale(1.012)', offset: .65 }, { transform: 'scale(1)' },
+    ], { duration: 1100, easing: 'ease-in-out' })];
+    imgs.slice(1).forEach((im, k) => {
+      const d = D[k + 1];
+      // stretch along the way it travels: sideways on wide screens, downwards on phones
+      const side = Math.abs(d.x) >= Math.abs(d.y), dir = (side ? d.x : d.y) > 0 ? -1 : 1;
+      const st = (a, b, k) => side ? `scale(${a}, ${b}) skew(${k * dir}deg, 0deg)` : `scale(${b}, ${a}) skew(0deg, ${k * dir * .6}deg)`;
+      anims.push(im.animate([
+        { transform: `translate(${d.x}px, ${d.y}px) ${st(.9, .9, 0)}`, borderRadius: R, offset: 0 },
+        { transform: `translate(${d.x * .42}px, ${d.y * .42}px) ${st(1.1, .9, -7)}`, borderRadius: '46% 54% 42% 58% / 38% 46% 54% 62%', offset: .42 },
+        { transform: `translate(${-d.x * .045}px, ${-d.y * .045}px) ${st(.96, 1.04, 2.5)}`, borderRadius: '22px', offset: .74 },
+        { transform: `translate(${d.x * .012}px, ${d.y * .012}px) ${st(1.01, .99, -.6)}`, borderRadius: '10px', offset: .88 },
+        { transform: `translate(0px, 0px) ${st(1, 1, 0)}`, borderRadius: R, offset: 1 },
+      ], { duration: 1500 + k * 120, delay: 120 + k * 130, easing: 'cubic-bezier(.33, .0, .25, 1)', fill: 'both' }));
+    });
+    imgs.forEach((im, i) => { if (i) im.style.transform = ''; });
+    Promise.all(anims.map(a => a.finished)).then(() => { finish(); anims.forEach(a => a.cancel()); });
+  };
+  new IntersectionObserver(([en], io) => {
+    if (en.isIntersecting) { io.disconnect(); run(); }
+  }, { threshold: .45 }).observe(g);
+})();

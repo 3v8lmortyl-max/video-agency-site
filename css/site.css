@@ -541,6 +541,14 @@ p { margin: 0; }
 .js .gallery--trick:not(.is-done) figcaption { opacity: 0; }
 .js .gallery--trick:not(.is-done) { pointer-events: none; }
 
+/* ---------- Branding: the other pieces flow out from beneath the key visual ---------- */
+.gallery--pour figure { position: relative; }
+.gallery--pour figure:first-child { z-index: 10; }
+.gallery--pour img { display: block; }
+.gallery--pour figcaption { transition: opacity .6s var(--ease); }
+.js .gallery--pour:not(.is-done) figcaption { opacity: 0; }
+.js .gallery--pour:not(.is-done) img { will-change: transform; }
+
 /* ---------- Reveal on scroll (only when script runs) ---------- */
 .js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }

@@ -55,3 +55,7 @@ To swap a reel, add the three files and edit `REELS` in the page generator. Make
 ## Social posts trick
 
 On the Social media page the posts start as one deck, spread into a fan like a poker spread (a wide arc on desktop, a rounder fan on phones), hold for a moment, then each post goes back to its place in the grid. It plays once, when the top of the grid is well on screen. With reduced motion or without script the grid simply shows. The spacing is set for 16 posts; with a very different number, change the fan angle in the "Social posts" block of `js/site.js`.
+
+## Branding pieces
+
+On the Branding & identity page the other Zochii pieces wait beneath the campaign key visual (the portrait), then flow out to their places in the grid like liquid: they stretch as they travel, round off at the corners, overshoot a touch and settle. It plays once, when the grid is about half on screen. With reduced motion or without script the grid simply shows. The first piece in `BRAND` in the page generator is the one the others come from.
