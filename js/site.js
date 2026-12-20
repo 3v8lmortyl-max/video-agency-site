@@ -300,35 +300,100 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 })();
 
 /* Reels: the two side reels slide out from behind the front one the first time
-   the stage is seen. Short silent loops play only while on screen; a click opens
-   the full reel with sound. */
+   the stage is seen. All three short silent loops play while on screen. Swipe,
+   drag, the arrow keys or a tap on a side reel bring another one to the front;
+   a tap on the front reel opens it full size with sound. */
 (() => {
-  document.querySelectorAll('[data-reels]').forEach(stage => {
-    // On phones only the front reel moves; the side ones show their first frame. Saves battery and keeps scrolling smooth.
-    const vids = [...stage.querySelectorAll(matchMedia('(max-width: 600px)').matches ? '.reel--mid video' : 'video')];
-    const play = on => vids.forEach(v => { if (on) v.play().catch(() => {}); else v.pause(); });
-    if (reduceMotion || !('IntersectionObserver' in window)) { stage.classList.add('is-open'); return; }
-    new IntersectionObserver(([en], io) => {
-      if (en.isIntersecting) { stage.classList.add('is-open'); io.disconnect(); }
-    }, { threshold: .3 }).observe(stage);
-    new IntersectionObserver(([en]) => play(en.isIntersecting), { rootMargin: '80px' }).observe(stage);
-  });
-
   const dlg = document.querySelector('.reel-player');
-  if (!dlg || !dlg.showModal) return;
-  const video = dlg.querySelector('video');
+  const pv = dlg && dlg.querySelector('video');
   let opener = null;
-  document.querySelectorAll('[data-reel]').forEach(btn => btn.addEventListener('click', () => {
+  const openPlayer = btn => {
+    if (!dlg || !dlg.showModal) return;
     opener = btn;
-    video.src = btn.dataset.reel;
-    dlg.setAttribute('aria-label', btn.getAttribute('aria-label').replace(/^Play the /, '').replace(/, with sound$/, ''));
+    pv.src = btn.dataset.reel;
+    const r = btn.closest('.reel');
+    dlg.setAttribute('aria-label', `The ${r.dataset.topic} reel for ${r.dataset.client}`);
     dlg.showModal();
-    video.play().catch(() => {});
-  }));
-  dlg.querySelector('.reel-close').addEventListener('click', () => dlg.close());
-  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener('close', () => {
-    video.pause(); video.removeAttribute('src'); video.load();
-    if (opener) opener.focus();
+    pv.play().catch(() => {});
+  };
+  if (dlg) {
+    dlg.querySelector('.reel-close').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => {
+      pv.pause(); pv.removeAttribute('src'); pv.load();
+      if (opener) opener.focus();
+    });
+  }
+
+  const POS = ['left', 'mid', 'right'];
+  document.querySelectorAll('[data-reels]').forEach(stage => {
+    const reels = [...stage.querySelectorAll('.reel')];
+    const order = POS.map(p => reels.find(r => r.dataset.pos === p));
+    const vids = reels.map(r => r.querySelector('video'));
+
+    const place = () => order.forEach((r, i) => {
+      r.dataset.pos = POS[i];
+      r.querySelector('.reel-play').setAttribute('aria-label', i === 1
+        ? `Play the ${r.dataset.topic} reel for ${r.dataset.client}, with sound`
+        : `Show the ${r.dataset.topic} reel for ${r.dataset.client}`);
+    });
+    let wrapT;
+    const step = dir => {           // dir 1: the right reel comes forward; -1: the left one
+      const w = dir > 0 ? order.shift() : order.pop();
+      dir > 0 ? order.push(w) : order.unshift(w);
+      reels.forEach(r => r.classList.remove('is-wrap'));
+      w.classList.add('is-wrap');   // the one crossing to the far side passes behind the others
+      clearTimeout(wrapT); wrapT = setTimeout(() => w.classList.remove('is-wrap'), 800);
+      place();
+    };
+
+    // Tap: front reel plays with sound, a side reel comes forward
+    let swipedAt = 0;
+    stage.addEventListener('click', e => {
+      const btn = e.target.closest('.reel-play');
+      if (!btn || performance.now() - swipedAt < 350) return;
+      const pos = btn.closest('.reel').dataset.pos;
+      if (pos === 'mid') openPlayer(btn); else step(pos === 'right' ? 1 : -1);
+    });
+    stage.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); }
+    });
+
+    // Swipe or drag sideways; the reels follow the finger a little, then settle
+    let x0 = null, y0 = 0, dx = 0, sideways = false;
+    stage.addEventListener('pointerdown', e => {
+      if (e.button) return;
+      x0 = e.clientX; y0 = e.clientY; dx = 0; sideways = false;
+    });
+    stage.addEventListener('pointermove', e => {
+      if (x0 === null) return;
+      dx = e.clientX - x0;
+      if (!sideways && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - y0)) {
+        sideways = true; stage.classList.add('is-dragging');
+        try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      if (sideways) stage.style.setProperty('--drag', (dx * .35).toFixed(1) + 'px');
+    });
+    const end = () => {
+      if (x0 === null) return;
+      x0 = null;
+      stage.classList.remove('is-dragging');
+      stage.style.setProperty('--drag', '0px');
+      if (sideways) {
+        swipedAt = performance.now();
+        if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+      }
+    };
+    stage.addEventListener('pointerup', end);
+    stage.addEventListener('pointercancel', end);
+
+    const play = on => vids.forEach(v => { if (on) v.play().catch(() => {}); else v.pause(); });
+    if (reduceMotion || !('IntersectionObserver' in window)) { stage.classList.add('is-open', 'is-live'); }
+    else new IntersectionObserver(([en], io) => {
+      if (!en.isIntersecting) return;
+      stage.classList.add('is-open'); io.disconnect();
+      setTimeout(() => stage.classList.add('is-live'), 1300);
+    }, { threshold: .3 }).observe(stage);
+    if (!reduceMotion && 'IntersectionObserver' in window) new IntersectionObserver(([en]) => play(en.isIntersecting), { rootMargin: '80px' }).observe(stage);
   });
 })();

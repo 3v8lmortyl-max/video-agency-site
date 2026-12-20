@@ -44,8 +44,10 @@ Design rules are in `docs/DESIGN-SYSTEM.md`.
 The home page (below "What we do") and the Video & reels page show three reels from `assets/reels/`. Each reel has three files:
 
 - `name.mp4`: the full reel with sound, loaded only when someone clicks to play it.
-- `name-loop.mp4`: a 9-second silent preview, 480px wide, that plays while the reels are on screen.
+- `name-loop.mp4`: a 9-second silent preview, 480px wide. All three play while the reels are on screen.
 - `name-poster.webp`: the still shown before the preview loads.
+
+Visitors swipe or drag sideways, use the arrow keys, or tap a side reel to bring it to the front; tapping the front reel opens it with sound.
 
 To swap a reel, add the three files and edit `REELS` in the page generator. Make the loop with:
 `ffmpeg -ss 0 -i name.mp4 -t 9 -an -vf scale=480:-2 -c:v libx264 -crf 29 -preset slow -pix_fmt yuv420p -movflags +faststart name-loop.mp4`
