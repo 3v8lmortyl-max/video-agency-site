@@ -26,7 +26,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wa = CONTACT.whatsapp ? 'https://wa.me/' + CONTACT.whatsapp : null;
   document.querySelectorAll('[data-whatsapp]').forEach(a => {
     if (wa) { a.href = wa; a.target = '_blank'; a.rel = 'noopener'; }
-    else if (!a.getAttribute('href') || a.getAttribute('href') === '#') a.href = a.dataset.fallback || '#contact';
+    else if (!a.getAttribute('href') || a.getAttribute('href') === '#') a.href = '#contact';
   });
   document.querySelectorAll('[data-email]').forEach(a => {
     if (CONTACT.email) { a.href = 'mailto:' + CONTACT.email; a.textContent = CONTACT.email; a.hidden = false; }
@@ -119,10 +119,10 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function build() {
     const small = innerWidth < 900, phone = innerWidth < 600;
     G = phone
-      ? { R: 108, W: 124, H: 78, S: 8, DY: 30, PX: 50 }
+      ? { R: 108, W: 124, H: 78, S: 5, DY: 30, PX: 50 }
       : small
-      ? { R: 150, W: 150, H: 94, S: 9, DY: 38, PX: 70 }
-      : { R: Math.min(340, innerWidth * .24), W: 240, H: 148, S: 11, DY: 58, PX: 110 };
+      ? { R: 150, W: 150, H: 94, S: 6, DY: 38, PX: 70 }
+      : { R: Math.min(340, innerWidth * .24), W: 240, H: 148, S: 7, DY: 58, PX: 110 };   // S: strips per panel
     G.SW = G.W / G.S;                                    // strip width
     G.DPHI = (G.SW / G.R) * 180 / Math.PI;               // degrees each strip turns
     spindle.innerHTML = '';

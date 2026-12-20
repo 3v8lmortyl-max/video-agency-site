@@ -30,7 +30,6 @@ body {
   color: var(--ink);
   font: 400 17px/1.65 var(--f-body);
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 img { display: block; max-width: 100%; height: auto; }
@@ -45,7 +44,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .skip:focus { top: 12px; }
 
 /* ---------- Type ---------- */
-h1, h2 { font-variant-numeric: lining-nums; font-family: var(--f-display); font-weight: 500; letter-spacing: -.015em; margin: 0; }
+h1, h2 { font-family: var(--f-display); font-weight: 500; letter-spacing: -.015em; margin: 0; }
 h1 { font-size: clamp(52px, 7.6vw, 124px); line-height: .96; }
 h2 { font-size: clamp(42px, 5.4vw, 84px); line-height: 1; }
 h1 em, h2 em { font-style: italic; font-weight: 500; }
@@ -67,10 +66,6 @@ p { margin: 0; }
   transition: background .25s var(--ease), color .25s var(--ease), transform .25s var(--ease);
 }
 .btn:hover { background: #000; transform: translateY(-1px); }
-.btn--accent { background: var(--accent); color: var(--ink); }
-.btn--accent:hover { background: #FFCB3D; }
-.btn--light { background: #fff; color: var(--ink); }
-.btn--light:hover { background: var(--accent); }
 .btn[hidden] { display: none; }
 .link-arrow {
   display: inline-flex; align-items: center; gap: 8px;
@@ -86,8 +81,7 @@ p { margin: 0; }
 /* ---------- Header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(255, 255, 255, .92);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px);
+  background: #fff;
   transition: box-shadow .3s;
 }
 .site-header.is-scrolled { box-shadow: 0 1px 0 var(--rule); }
@@ -142,7 +136,6 @@ p { margin: 0; }
 @keyframes wall-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
 @keyframes wall-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
 
-
 /* ---------- What we do (index list) ---------- */
 .services-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
 .services-list li { border-bottom: 1px solid var(--rule); }
@@ -153,14 +146,13 @@ p { margin: 0; }
 .service-link .num { font: 500 14px/1 var(--f-sub); color: var(--faint); }
 .service-link h3 { font: 500 clamp(30px, 3.4vw, 50px)/1.05 var(--f-display); letter-spacing: -.01em; transition: transform .45s var(--ease); }
 .service-link p { color: var(--muted); }
-.service-link .eg { display: block; margin-top: 6px; font: 500 14px/1.4 var(--f-sub); color: var(--faint); }
 .service-link .go { justify-self: end; font: 400 26px/1 var(--f-body); transform: translateX(-8px); opacity: .35; transition: transform .4s var(--ease), opacity .3s; }
 .service-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
 .service-link:hover::after, .service-link:focus-visible::after { transform: scaleX(1); }
 .service-link:hover h3 { transform: translateX(10px); }
 .service-link:hover .go { transform: none; opacity: 1; }
 
-/* ---------- Logofolio: a 3D ribbon of curved logo panels ---------- */
+/* ---------- Clients: a 3D ribbon of curved logo panels ---------- */
 .hx { overflow: hidden; }
 .hx-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); align-items: center; gap: 24px; }
 .hx-head { position: relative; z-index: 2; }
@@ -177,7 +169,7 @@ p { margin: 0; }
 .hx-slice.first { border-radius: 8px 0 0 8px; }
 .hx-slice.last { border-radius: 0 8px 8px 0; }
 
-/* Fallback (no script, reduced motion): a still grid of every logo */
+/* Fallback (no script, reduced motion): a still grid of every client */
 .lf-list { list-style: none; margin-top: clamp(48px, 6vw, 80px); padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 48px 40px; }
 .lf-list img { height: 100px; width: 100%; object-fit: contain; object-position: left center; margin-bottom: 14px; }
 .lf-list strong { display: block; font: 600 15px/1.4 var(--f-sub); }
@@ -187,15 +179,12 @@ p { margin: 0; }
 .hx.is-3d .hx-stage { display: block; }
 .hx.is-3d .lf-list { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); margin: 0; }
 
-
 /* ---------- Process ---------- */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
 .steps li { padding-top: 26px; border-top: 1px solid var(--ink); }
 .steps .num { display: block; font: 500 14px/1 var(--f-sub); color: var(--faint); margin-bottom: 40px; }
 .steps h3 { margin-bottom: 12px; }
 .steps p { color: var(--muted); font-size: 16px; }
-
-/* ---------- Clients ---------- */
 
 /* ---------- Contact: white frosted glass ---------- */
 .contact { position: relative; overflow: hidden; padding-block: var(--space); isolation: isolate;
@@ -204,7 +193,6 @@ p { margin: 0; }
 .glass {
   position: relative; padding: clamp(36px, 6vw, 88px); border-radius: 32px;
   background: linear-gradient(135deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .42));
-  -webkit-backdrop-filter: blur(30px) saturate(1.6); backdrop-filter: blur(30px) saturate(1.6);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .75), inset 0 1px 0 rgba(255, 255, 255, 1), 0 1px 2px rgba(21, 19, 15, .04), 0 40px 90px -50px rgba(21, 19, 15, .28);
 }
 .glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
@@ -234,13 +222,11 @@ p { margin: 0; }
 .gallery { display: grid; gap: clamp(16px, 2vw, 28px); grid-template-columns: repeat(3, 1fr); }
 .gallery--4 { grid-template-columns: repeat(4, 1fr); }
 .gallery--5 { grid-template-columns: repeat(5, 1fr); }
-.gallery--2 { grid-template-columns: repeat(2, 1fr); }
 .gallery figure { margin: 0; }
 .gallery img { width: 100%; border-radius: 6px; background: var(--soft); }
 .gallery figcaption { margin-top: 12px; font: 500 14px/1.4 var(--f-sub); }
 .gallery figcaption span { display: block; color: var(--faint); font-weight: 400; font-family: var(--f-body); }
 @media (max-width: 900px) { .gallery, .gallery--4, .gallery--5 { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 480px) { .gallery--2 { grid-template-columns: 1fr; } }
 
 .logo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(48px, 6vw, 90px) clamp(28px, 4vw, 64px); }
 .logo-grid figure { margin: 0; }
@@ -351,7 +337,6 @@ p { margin: 0; }
   .steps .num { font-size: 11px; margin-bottom: 14px; }
   .steps h3 { margin-bottom: 6px; }
   .steps p { font-size: 13px; line-height: 1.5; }
-
 
   .glass { padding: 30px 24px; border-radius: 22px; }
   .contact h2 { font-size: 36px; }

@@ -21,12 +21,14 @@ standalone numbers (counters, step numbers) use Schibsted.
 
 ## Colour
 White #FFFFFF page, ink #15130F, muted #6B655B, faint #A39D92, soft #F3F1EC for empty image slots.
-Yellow #FFC21A only for the logo mark, the WhatsApp button and the stressed word in the contact heading.
+Yellow #FFC21A only for the logo mark and text selection.
 
 ## Motion
 - Only the hero wall and the clients ribbon move on their own. Everything else fades up once as it enters.
 - No libraries. Animations use CSS and the Web Animations API, transform, opacity and clip-path only.
 - Off-screen loops pause. prefers-reduced-motion shows finished states only.
+- Keep scrolling cheap: no backdrop-filter (live blur redraws on every scroll frame), no scroll-driven work in script,
+  and in the clients ribbon only the ribbon as a whole moves each frame.
 
 ## Copy
 - "We", in Saikiran's studio voice. Specific to the clients and the work. Facts only, no new claims.

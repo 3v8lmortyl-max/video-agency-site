@@ -7,3 +7,6 @@ __pycache__/
 # Windows clutter
 Thumbs.db
 desktop.ini
+
+# screenshots from local checks
+/*.png
