@@ -95,130 +95,136 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 })();
 
-/* Logofolio: each mark is inked in black, then flooded with its colours, then handed to the next.
-   The index on the right follows along; click any name to jump. Pauses off screen and on hover. */
+/* Logofolio: the logos sit on curved panels wound around a turning axis, like a ribbon.
+   It turns and climbs on its own; drag to spin it, arrows step one logo, "Pause motion" stops it.
+   Each panel is cut into thin vertical strips laid on a cylinder, which is what makes it bend. */
 (() => {
-  const root = document.querySelector('.lf');
+  const root = document.querySelector('.hx');
   if (!root) return;
-  const items = [...root.querySelectorAll('.lf-list button')];
-  const stage = root.querySelector('.lf-stage');
-  if (!items.length || !stage) return;
-  if (reduceMotion || !Element.prototype.animate) { root.classList.add('is-static'); return; }
+  const items = [...root.querySelectorAll('.lf-list li')].map(li => ({ src: li.dataset.logo, name: li.dataset.name, cat: li.dataset.cat }));
+  const stage = root.querySelector('.hx-stage');
+  const spindle = root.querySelector('.hx-spindle');
+  if (!items.length || !stage || !spindle || reduceMotion) return;
+  root.classList.add('is-3d');
 
-  const tilt = stage.querySelector('.lf-tilt');
-  const frame = stage.querySelector('.lf-frame');
-  const disc = stage.querySelector('.lf-disc');
-  const ring = stage.querySelector('.lf-ring');
-  const now = stage.querySelector('.lf-now');
-  const total = stage.querySelector('.lf-total');
-  const capName = stage.querySelector('.lf-caption strong');
-  const capCat = stage.querySelector('.lf-caption span');
-  const HOLD = 3600;
+  const N = items.length;
+  const PER_TURN = 6;                       // panels per full turn
+  const STEP = 360 / PER_TURN;
+  const AUTO = 0.2;                         // panels per second when left alone
+  const count = root.querySelector('.hx-count'), nameEl = root.querySelector('.hx-name'), catEl = root.querySelector('.hx-cat');
+  const pauseBtn = root.querySelector('.hx-pause');
   const pad = n => String(n).padStart(2, '0');
-  if (total) total.textContent = '/ ' + pad(items.length);
 
-  // warm the cache so swaps never flash
-  items.forEach(b => { new Image().src = b.dataset.ink; new Image().src = b.dataset.colour; });
-
-  let idx = -1, timer = null, bar = null, visible = false, hovering = false, running = false, startedAt = 0, remaining = HOLD;
-  const E_OUT = 'cubic-bezier(.7,0,.84,0)', E_IN = 'cubic-bezier(.16,1,.3,1)', E_WIPE = 'cubic-bezier(.77,0,.18,1)';
-
-  function show(i) {
-    const prev = frame.querySelector('.lf-pair');
-    if (prev) {
-      prev.classList.remove('lf-pair');
-      prev.animate([{ opacity: 1, transform: 'none', filter: 'blur(0)' }, { opacity: 0, transform: 'translateY(-26px) scale(.94)', filter: 'blur(8px)' }],
-        { duration: 520, easing: E_OUT, fill: 'forwards' }).onfinish = () => prev.remove();
-    }
-    idx = (i + items.length) % items.length;
-    const b = items[idx];
-    const pair = document.createElement('div');
-    pair.className = 'lf-pair';
-    pair.style.cssText = 'position:absolute;inset:0';
-    const ink = new Image(); ink.src = b.dataset.ink; ink.alt = '';
-    const col = new Image(); col.src = b.dataset.colour; col.alt = b.dataset.name + ' logo, designed by Graphicrafts';
-    pair.append(ink, col);
-    frame.appendChild(pair);
-    const D = prev ? 300 : 0;
-
-    // 1. the black mark is drawn in, left to right
-    ink.animate([{ clipPath: 'inset(0 100% 0 0)', transform: 'scale(1.05)' }, { clipPath: 'inset(0 0% 0 0)', transform: 'scale(1)' }],
-      { duration: 900, delay: D, easing: E_WIPE, fill: 'both' });
-    // 2. colour floods out from the left edge of the mark
-    col.animate([{ clipPath: 'circle(0% at 18% 50%)' }, { clipPath: 'circle(150% at 18% 50%)' }],
-      { duration: 1100, delay: D + 700, easing: E_IN, fill: 'both' });
-    ink.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, delay: D + 1500, fill: 'forwards' });
-    // 3. a slow drift while it holds
-    pair.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.035)' }], { duration: HOLD + 1200, delay: D, easing: 'ease-out', fill: 'forwards' });
-    // the soft disc breathes in, the yellow ring ripples out as the colour lands
-    disc.animate([{ transform: 'scale(.82)', opacity: .5 }, { transform: 'scale(1)', opacity: 1 }], { duration: 1300, delay: D, easing: E_IN, fill: 'both' });
-    ring.animate([{ transform: 'scale(.4)', opacity: 0 }, { transform: 'scale(1.1)', opacity: .9, offset: .35 }, { transform: 'scale(3.2)', opacity: 0 }],
-      { duration: 1500, delay: D + 650, easing: 'cubic-bezier(.2,.7,.1,1)', fill: 'both' });
-
-    // counter rolls to the new number
-    const old = now.firstElementChild;
-    const nu = document.createElement('span'); nu.textContent = pad(idx + 1); now.appendChild(nu);
-    if (old) old.animate([{ transform: 'none' }, { transform: 'translateY(-105%)' }], { duration: 600, easing: E_WIPE, fill: 'forwards' }).onfinish = () => old.remove();
-    nu.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 600, easing: E_WIPE, fill: 'both' });
-
-    // caption
-    capName.textContent = b.dataset.name; capCat.textContent = b.dataset.cat;
-    stage.querySelector('.lf-caption').animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: D + 900, easing: E_IN, fill: 'both' });
-
-    // index
-    items.forEach((x, n) => { x.classList.toggle('is-on', n === idx); x.setAttribute('aria-current', n === idx ? 'true' : 'false'); });
-    if (matchMedia('(max-width: 900px)').matches) {
-      const list = root.querySelector('.lf-list');
-      const pad0 = parseFloat(getComputedStyle(list).paddingLeft) || 0;
-      list.scrollBy({ left: b.getBoundingClientRect().left - list.getBoundingClientRect().left - pad0, behavior: 'smooth' });
-    }
-    if (bar) bar.cancel();
-    bar = b.querySelector('.bar i').animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: HOLD, easing: 'linear', fill: 'forwards' });
-    remaining = HOLD; running = false;
-    schedule();
-  }
-
-  function schedule() {
-    clearTimeout(timer);
-    if (!visible || hovering || document.hidden) { pause(); return; }
-    if (bar) bar.play();
-    running = true;
-    startedAt = performance.now();
-    timer = setTimeout(() => show(idx + 1), remaining);
-  }
-  function pause() {
-    clearTimeout(timer);
-    if (running) remaining = Math.max(400, remaining - (performance.now() - startedAt));
-    running = false;
-    if (bar) bar.pause();
-  }
-
-  items.forEach((b, n) => b.addEventListener('click', () => show(n)));
-
-  stage.addEventListener('pointerenter', () => { hovering = true; pause(); });
-  stage.addEventListener('pointerleave', () => { hovering = false; schedule(); tilt.style.transform = ''; });
-  document.addEventListener('visibilitychange', () => document.hidden ? pause() : schedule());
-
-  // the mark leans toward the pointer
-  if (matchMedia('(pointer: fine)').matches) {
-    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
-    const loop = () => {
-      cx += (tx - cx) * .08; cy += (ty - cy) * .08;
-      tilt.style.transform = 'rotateY(' + (cx * 10).toFixed(2) + 'deg) rotateX(' + (-cy * 8).toFixed(2) + 'deg)';
-      raf = Math.abs(tx - cx) + Math.abs(ty - cy) > .001 ? requestAnimationFrame(loop) : 0;
-    };
-    stage.addEventListener('pointermove', e => {
-      const r = stage.getBoundingClientRect();
-      tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5;
-      if (!raf) raf = requestAnimationFrame(loop);
+  let G = {}; // geometry, rebuilt on resize
+  let panels = [];
+  function build() {
+    const small = innerWidth < 900;
+    G = small
+      ? { R: 165, W: 150, H: 94, S: 9, DY: 36, PX: 70 }
+      : { R: Math.min(340, innerWidth * .24), W: 240, H: 148, S: 11, DY: 58, PX: 110 };
+    G.SW = G.W / G.S;                                    // strip width
+    G.DPHI = (G.SW / G.R) * 180 / Math.PI;               // degrees each strip turns
+    spindle.innerHTML = '';
+    panels = items.map(it => {
+      const strips = [];
+      for (let j = 0; j < G.S; j++) {
+        const s = document.createElement('div');
+        s.className = 'hx-slice' + (j === 0 ? ' first' : '') + (j === G.S - 1 ? ' last' : '');
+        s.style.width = (G.SW + .6) + 'px'; s.style.height = G.H + 'px';
+        s.style.marginLeft = (-G.SW / 2) + 'px'; s.style.marginTop = (-G.H / 2) + 'px';
+        const f = document.createElement('div');
+        f.className = 'hx-face';
+        f.style.width = G.W + 'px'; f.style.left = (-j * G.SW) + 'px';
+        f.style.backgroundImage = 'url("' + it.src + '")';
+        s.appendChild(f); spindle.appendChild(s); strips.push(s);
+      }
+      return { strips };
     });
-    stage.addEventListener('pointerleave', () => { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(loop); });
+    render();
   }
 
-  new IntersectionObserver(([en]) => {
-    visible = en.isIntersecting;
-    if (visible && idx === -1) show(0);
-    else if (visible) schedule();
-    else pause();
-  }, { threshold: .25 }).observe(stage);
+  let pos = 0, vel = AUTO, auto = true, snapTo = null, holdUntil = 0, front = -1;
+
+  function render() {
+    for (let i = 0; i < N; i++) {
+      let rel = ((i - pos) % N + N) % N; if (rel >= N / 2) rel -= N;   // -N/2 .. N/2, 0 = facing us
+      const theta = rel * STEP, y = rel * G.DY;
+      const fade = Math.max(0, Math.min(1, (N / 2 - Math.abs(rel)) / 2));
+      const P = panels[i];
+      for (let j = 0; j < G.S; j++) {
+        const a = theta + (j - (G.S - 1) / 2) * G.DPHI;
+        const s = P.strips[j];
+        s.style.transform = 'translateY(' + y.toFixed(1) + 'px) rotateY(' + a.toFixed(2) + 'deg) translateZ(' + G.R + 'px)';
+        const facing = Math.cos(a * Math.PI / 180);
+        const back = facing < 0;
+        if (back !== s._back) { s._back = back; s.classList.toggle('is-back', back); }
+        s.style.opacity = (fade * (back ? .5 : 1)).toFixed(3);
+        s.style.setProperty('--shade', (Math.max(0, .9 - Math.abs(facing)) * .32 + (1 - fade) * .05).toFixed(3));
+      }
+    }
+    const f = ((Math.round(pos) % N) + N) % N;
+    if (f !== front) {
+      front = f;
+      count.textContent = pad(f + 1) + ' / ' + pad(N);
+      nameEl.textContent = items[f].name; catEl.textContent = items[f].cat;
+      if (nameEl.animate) [nameEl, catEl].forEach((el, k) => el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 450, delay: k * 60, easing: 'cubic-bezier(.16,1,.3,1)' }));
+    }
+  }
+
+  // drag with a flick
+  let drag = null;
+  stage.addEventListener('pointerdown', e => {
+    drag = { x: e.clientX, t: performance.now(), v: 0 };
+    snapTo = null; stage.classList.add('is-dragging'); stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const now = performance.now(), dx = e.clientX - drag.x, dt = Math.max(1, now - drag.t);
+    pos -= dx / G.PX;
+    drag.v = .7 * drag.v + .3 * (-dx / G.PX) / (dt / 1000);
+    drag.x = e.clientX; drag.t = now;
+  });
+  const endDrag = () => {
+    if (!drag) return;
+    vel = Math.max(-8, Math.min(8, drag.v)); drag = null;
+    holdUntil = performance.now() + 900; stage.classList.remove('is-dragging');
+  };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  root.querySelectorAll('.hx-arrow').forEach(b => b.addEventListener('click', () => {
+    snapTo = (snapTo == null ? Math.round(pos) : snapTo) + Number(b.dataset.dir);
+    holdUntil = performance.now() + 2200;
+  }));
+  pauseBtn.addEventListener('click', () => {
+    auto = !auto;
+    pauseBtn.textContent = auto ? 'Pause motion' : 'Play motion';
+    pauseBtn.setAttribute('aria-pressed', String(!auto));
+    if (!auto && snapTo == null) snapTo = Math.round(pos + vel * .3);
+  });
+
+  let last = 0, raf = 0, visible = false;
+  function tick(t) {
+    const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+    if (!drag) {
+      if (snapTo != null) {
+        pos += (snapTo - pos) * Math.min(1, dt * 7);
+        if (Math.abs(snapTo - pos) < .002) { pos = snapTo; if (auto) snapTo = null; }
+        vel = 0;
+      } else {
+        const target = auto && t > holdUntil ? AUTO : 0;
+        vel += (target - vel) * Math.min(1, dt * (Math.abs(vel) > Math.abs(target) ? 2.2 : 1.2));
+        pos += vel * dt;
+        if (!auto && Math.abs(vel) < .05) snapTo = Math.round(pos);
+      }
+    }
+    render();
+    raf = visible && !document.hidden ? requestAnimationFrame(tick) : 0;
+  }
+  const start = () => { if (!raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(tick); } };
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; start(); }, { rootMargin: '100px' }).observe(stage);
+  document.addEventListener('visibilitychange', start);
+  let rw = innerWidth;
+  addEventListener('resize', () => { if (Math.abs(innerWidth - rw) > 40) { rw = innerWidth; build(); } });
+  build();
 })();
