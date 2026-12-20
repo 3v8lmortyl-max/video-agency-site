@@ -36,5 +36,5 @@ Yellow #FFC21A only for the logo mark and text selection.
   and in the clients ribbon only the ribbon as a whole moves each frame.
 
 ## Copy
-- "We", in Saikiran's studio voice. Specific to the clients and the work. Facts only, no new claims.
+- "We", in the studio's voice. Specific to the clients and the work. Facts only, no new claims.
 - No stock taglines, no icons beside text, no numbered badges as decoration.

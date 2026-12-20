@@ -13,7 +13,7 @@ const CONTACT = {
 };
 
 /* ------------------------------------------------------------------
-   1b. Booking a call ("Start a project"). Times are India Standard Time.
+   1b. Booking a call ("Start a project"). Times are the studio's time zone (UTC+5:30).
    days:      weekdays you take calls, 0 = Sunday ... 6 = Saturday
    times:     start times, 24-hour 'HH:MM'
    daysAhead: how far ahead people can book
@@ -775,7 +775,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 })();
 
 // Booking page (book.html, behind "Start a project"). Pick a day and a time, add a name,
-// and the booking opens in WhatsApp, written out, ready to send to Saikiran.
+// and the booking opens in WhatsApp, written out, ready to send to the studio.
 (() => {
   const dlg = document.querySelector('[data-booking]');
   if (!dlg) return;
@@ -804,7 +804,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
         <p class="eyebrow">Graphicrafts</p>
         <h3 id="book-title">A ${BOOKING.minutes}-minute <em>strategy call</em></h3>
         <ul class="book-meta">
-          <li><b>${BOOKING.minutes} min</b> with Saikiran Talla</li>
+          <li><b>${BOOKING.minutes} min</b> with Graphicrafts</li>
           <li>Video call. The link comes on WhatsApp once your slot is confirmed.</li>
           <li>Bring your brand, your idea, or just the problem. We will tell you what we would do.</li>
         </ul>
@@ -819,7 +819,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function summary() {
     if (!state.day) { sum.innerHTML = ''; return; }
     sum.innerHTML = esc(dayLabel(state.day, { weekday: 'long', day: 'numeric', month: 'long' })) +
-      (state.time ? ` <span>${t12(state.time)} India time</span>` : '');
+      (state.time ? ` <span>${t12(state.time)} studio time</span>` : '');
   }
 
   function pickView(focusSel) {
@@ -856,7 +856,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
           <div class="book-times">${times}</div>
         </div>
         <div class="book-foot">
-          <span class="book-tz">Times are India Standard Time${awayFromIst ? ', with yours below' : ''}.</span>
+          <span class="book-tz">Times are the studio's time${awayFromIst ? ', with yours below' : ''}.</span>
           <button class="btn" type="button" data-next${state.time ? '' : ' disabled'}>Continue <span aria-hidden="true">&rarr;</span></button>
         </div>
       </div>`;
@@ -880,7 +880,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
           </fieldset>
           <label class="field"><span>Anything we should know? <i>(optional)</i></span><textarea name="note">${esc(draft.note)}</textarea></label>
           <div class="book-foot">
-            <p class="book-note">This opens WhatsApp with your booking written out. Send it, and Saikiran confirms the slot.</p>
+            <p class="book-note">This opens WhatsApp with your booking written out. Send it, and we confirm the slot.</p>
             <button class="btn" type="submit">Book on WhatsApp <span aria-hidden="true">&rarr;</span></button>
           </div>
         </form>
@@ -902,10 +902,10 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
   const message = () => [
-    `Hi Saikiran, I'd like to book a ${BOOKING.minutes}-minute strategy call.`,
+    `Hi, I'd like to book a ${BOOKING.minutes}-minute strategy call.`,
     '',
     `Date: ${dayLabel(state.day, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`,
-    `Time: ${t12(state.time)} IST`,
+    `Time: ${t12(state.time)} studio time`,
     `Name: ${draft.name.trim()}`,
     draft.business.trim() && `Business: ${draft.business.trim()}`,
     draft.needs.length && `Looking for: ${draft.needs.join(', ')}`,
@@ -917,7 +917,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const f = d => d.toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
     const text = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Graphicrafts//Booking//EN', 'BEGIN:VEVENT',
       `UID:${f(st)}-graphicrafts`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(st)}`, `DTEND:${f(en)}`,
-      'SUMMARY:Strategy call with Graphicrafts', 'DESCRIPTION:Saikiran confirms the slot and sends the call link on WhatsApp.',
+      'SUMMARY:Strategy call with Graphicrafts', 'DESCRIPTION:We confirm the slot and send the call link on WhatsApp.',
       'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     return URL.createObjectURL(new Blob([text], { type: 'text/calendar' }));
   }
@@ -927,7 +927,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
       <div class="book-view book-done">
         <p class="eyebrow">Nearly there</p>
         <h3>Send the message, and <em>you&rsquo;re booked</em></h3>
-        <p>WhatsApp has your booking for ${esc(dayLabel(state.day, { weekday: 'long', day: 'numeric', month: 'long' }))} at ${t12(state.time)}, India time. Once you send it, Saikiran confirms the slot and shares the call link.</p>
+        <p>WhatsApp has your booking for ${esc(dayLabel(state.day, { weekday: 'long', day: 'numeric', month: 'long' }))} at ${t12(state.time)}, studio time. Once you send it, we confirm the slot and share the call link.</p>
         <div class="row">
           <a class="btn" href="${waUrl()}" target="_blank" rel="noopener">Open WhatsApp again <span aria-hidden="true">&rarr;</span></a>
           <a class="link-arrow" href="${ics()}" download="graphicrafts-call.ics">Add to my calendar</a>
