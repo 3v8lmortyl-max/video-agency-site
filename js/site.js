@@ -6,7 +6,7 @@
    email:    e.g. 'hello@graphicrafts.in' (the email button stays hidden while empty)
 ------------------------------------------------------------------ */
 const CONTACT = {
-  whatsapp: '',
+  whatsapp: '916309868382',
   email: '',
   behance: '',
   instagram: '',
