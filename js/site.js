@@ -112,6 +112,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const PER_TURN = 6;                       // panels per full turn
   const STEP = 360 / PER_TURN;
   const AUTO = 0.2;                         // panels per second when left alone
+  const SPIN = 'rotateX(-8deg) rotateZ(-9deg)';        // the ribbon's tilt, as in css/site.css
 
   let G = {}; // geometry, rebuilt on resize
   let panels = [];
@@ -139,28 +140,40 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
         else { f.classList.add('is-word'); f.style.fontSize = (G.H * .19).toFixed(1) + 'px'; f.textContent = it.name; }
         s.appendChild(f); spindle.appendChild(s); strips.push(s);
       }
-      return { strips };
+      return { strips, k: null };
     });
-    render();
+    render(true);
   }
 
   let pos = 0, vel = AUTO, auto = true, snapTo = null, holdUntil = 0;
 
-  function render() {
+  // The strips stay put on the ribbon; each frame only the ribbon as a whole turns and climbs.
+  // A panel is moved only when it wraps from one end of the ribbon to the other, out of sight.
+  function place(P) {
+    for (let j = 0; j < G.S; j++) {
+      const a = P.k * STEP + (j - (G.S - 1) / 2) * G.DPHI;
+      P.strips[j].style.transform = 'translateY(' + (P.k * G.DY).toFixed(2) + 'px) rotateY(' + a.toFixed(3) + 'deg) translateZ(' + G.R + 'px)';
+    }
+  }
+  function render(all) {
+    if (pos > N || pos < 0) {                  // keep the numbers small (about once a minute): redraw every panel once
+      const w = Math.floor(pos / N) * N; pos -= w; if (snapTo != null) snapTo -= w;
+      all = true;
+    }
+    spindle.style.transform = SPIN + ' translateY(' + (-pos * G.DY).toFixed(2) + 'px) rotateY(' + (-pos * STEP).toFixed(3) + 'deg)';
     for (let i = 0; i < N; i++) {
-      let rel = ((i - pos) % N + N) % N; if (rel >= N / 2) rel -= N;   // -N/2 .. N/2, 0 = facing us
-      const theta = rel * STEP, y = rel * G.DY;
-      const fade = Math.max(0, Math.min(1, (N / 2 - Math.abs(rel)) / 2));
       const P = panels[i];
+      let rel = ((i - pos) % N + N) % N; if (rel >= N / 2) rel -= N;   // -N/2 .. N/2, 0 = facing us
+      const want = pos + rel;                                         // where this panel sits on the ribbon
+      if (all || P.k == null || Math.abs(P.k - want) > .5) { P.k = Math.round(want); place(P); }
+      const theta = (P.k - pos) * STEP;
       for (let j = 0; j < G.S; j++) {
-        const a = theta + (j - (G.S - 1) / 2) * G.DPHI;
         const s = P.strips[j];
-        s.style.transform = 'translateY(' + y.toFixed(1) + 'px) rotateY(' + a.toFixed(2) + 'deg) translateZ(' + G.R + 'px)';
-        const facing = Math.cos(a * Math.PI / 180);
+        const facing = Math.cos((theta + (j - (G.S - 1) / 2) * G.DPHI) * Math.PI / 180);
         const back = facing < 0;
         if (back !== s._back) { s._back = back; s.classList.toggle('is-back', back); }
-        s.style.opacity = (fade * (back ? .5 : 1)).toFixed(3);
-        s.style.setProperty('--shade', (Math.max(0, .9 - Math.abs(facing)) * .32 + (1 - fade) * .05).toFixed(3));
+        const shade = Math.round(Math.max(0, .9 - Math.abs(facing)) * 24) / 80;   // a few steps, so it is rarely rewritten
+        if (shade !== s._shade) { s._shade = shade; s.style.setProperty('--shade', shade); }
       }
     }
   }

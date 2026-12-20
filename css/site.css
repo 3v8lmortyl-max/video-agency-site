@@ -167,11 +167,11 @@ p { margin: 0; }
 .hx-side { margin-top: 24px; max-width: 22em; color: var(--muted); }
 .hx-stage { display: none; position: relative; height: clamp(460px, 46vw, 640px); perspective: 1500px; perspective-origin: 50% 45%; cursor: grab; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 80%, transparent 100%); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .hx-stage.is-dragging { cursor: grabbing; }
-.hx-spindle { position: absolute; left: 50%; top: 47%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-8deg) rotateZ(-9deg); }
-.hx-slice { position: absolute; left: 0; top: 0; overflow: hidden; backface-visibility: visible; background: #F3F1EC; will-change: transform, opacity; }
+.hx-spindle { position: absolute; left: 50%; top: 47%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-8deg) rotateZ(-9deg); will-change: transform; }
+.hx-slice { position: absolute; left: 0; top: 0; overflow: hidden; backface-visibility: visible; background: #F3F1EC; }
 .hx-slice::after { content: ""; position: absolute; inset: 0; background: #15130F; opacity: var(--shade, 0); pointer-events: none; }
 .hx-face { position: absolute; top: 0; height: 100%; padding: 15% 12%; background: center / contain no-repeat content-box; }
-.hx-slice.is-back { background: #E9E6DF; }
+.hx-slice.is-back { background: #E9E6DF; opacity: .5; }
 .hx-slice.is-back .hx-face { visibility: hidden; }
 .hx-face.is-word { display: flex; align-items: center; justify-content: center; padding: 0 10%; text-align: center; font-family: var(--f-display); font-weight: 500; line-height: 1.05; letter-spacing: -.01em; color: var(--ink); white-space: normal; }
 .hx-slice.first { border-radius: 8px 0 0 8px; }
