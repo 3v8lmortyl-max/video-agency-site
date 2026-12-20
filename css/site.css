@@ -549,6 +549,22 @@ p { margin: 0; }
 .js .gallery--pour:not(.is-done) figcaption { opacity: 0; }
 .js .gallery--pour:not(.is-done) img { will-change: transform; }
 
+/* ---------- Logos: a swarm flies in from deep space and assembles; a click brings one forward ---------- */
+.logo-grid[data-assembly] { position: relative; }
+.logo-grid[data-assembly] figure { position: relative; cursor: zoom-in; outline-offset: 10px; border-radius: 6px; }
+.logo-grid[data-assembly] figure:focus:not(:focus-visible) { outline: none; }
+.js .logo-grid[data-assembly]:not(.is-built) figure { opacity: 0; }
+.logo-grid.is-flying figure { pointer-events: none; will-change: transform, opacity; }
+.logo-grid.is-moving figure { transition: transform .85s cubic-bezier(.22, .8, .18, 1), opacity .7s var(--ease), filter .7s var(--ease); will-change: transform, filter; }
+.logo-grid.is-moving figcaption { transition: opacity .5s var(--ease); }
+.logo-grid.is-focus { z-index: 70; }
+.logo-grid.is-focus figure { cursor: zoom-out; }
+.logo-grid.is-focus figure.is-picked { z-index: 2; }
+.logo-grid.is-focus figure:not(.is-picked) figcaption { opacity: 0; }
+.logo-veil { position: fixed; inset: 0; z-index: 60; background: rgba(255, 255, 255, .86); opacity: 0; pointer-events: none; transition: opacity .7s var(--ease); }
+.logo-veil.is-on { opacity: 1; pointer-events: auto; cursor: zoom-out; }
+@media (prefers-reduced-motion: reduce) { .logo-grid.is-moving figure, .logo-veil { transition: none; } }
+
 /* ---------- Reveal on scroll (only when script runs) ---------- */
 .js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }

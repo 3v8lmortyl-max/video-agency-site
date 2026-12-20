@@ -537,3 +537,109 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (en.isIntersecting) { io.disconnect(); run(); }
   }, { threshold: .45 }).observe(g);
 })();
+
+// Logo design: the marks fly in from deep space and assemble into the grid.
+// Click (or Enter) on one and it moves to the middle of the screen while the rest
+// scatter, blurred, to the edges. Click again, click outside, Escape or scroll to put them back.
+(() => {
+  const g = document.querySelector('[data-assembly]');
+  if (!g) return;
+  const figs = [...g.children];
+  const veil = document.createElement('div');
+  veil.className = 'logo-veil';
+  document.body.appendChild(veil);
+
+  // Same "random" scatter on every visit.
+  let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const order = figs.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const rank = []; order.forEach((fi, k) => { rank[fi] = k; });
+
+  function assemble() {
+    const gr = g.getBoundingClientRect();
+    const cx = gr.left + gr.width / 2, cy = gr.top + gr.height / 2;
+    g.classList.add('is-built', 'is-flying');
+    const done = figs.map((f, i) => {
+      const r = f.getBoundingClientRect();
+      const fx = r.left + r.width / 2 - cx, fy = r.top + r.height / 2 - cy;
+      const a = rnd() * Math.PI * 2, spread = gr.width * (.18 + rnd() * .3);
+      const sx = -fx * .7 + Math.cos(a) * spread, sy = -fy * .7 + Math.sin(a) * spread * .6;
+      const z = -(1600 + rnd() * 1600);
+      const rx = (rnd() - .5) * 60, ry = (rnd() - .5) * 80, rz = (rnd() - .5) * 36;
+      const delay = rank[i] * 75;
+      const fly = f.animate([
+        { transform: `perspective(1100px) translate3d(${sx}px, ${sy}px, ${z}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)` },
+        { transform: 'perspective(1100px) translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg)' }
+      ], { duration: 1500, delay, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'backwards' });
+      f.animate([
+        { opacity: 0, filter: 'blur(10px)' },
+        { opacity: 1, filter: 'blur(0px)' }
+      ], { duration: 900, delay, easing: 'cubic-bezier(.3, 0, .2, 1)', fill: 'backwards' });
+      return fly.finished;
+    });
+    Promise.all(done).then(() => g.classList.remove('is-flying'), () => g.classList.remove('is-flying'));
+  }
+
+  if (reduceMotion || !('IntersectionObserver' in window) || !g.animate) g.classList.add('is-built');
+  else new IntersectionObserver(([en], io) => {
+    if (en.isIntersecting) { io.disconnect(); assemble(); }
+  }, { rootMargin: '0px 0px -22% 0px' }).observe(g);
+
+  // ---- bring one forward
+  let picked = null, scrollAt = 0, settle;
+  const base = f => {   // where the figure sits in the grid, ignoring any transform on it
+    const gr = g.getBoundingClientRect();
+    return { x: gr.left + f.offsetLeft, y: gr.top + f.offsetTop, w: f.offsetWidth, h: f.offsetHeight };
+  };
+  function moving() { clearTimeout(settle); g.classList.add('is-moving'); settle = setTimeout(() => { if (!picked) g.classList.remove('is-moving'); }, 900); }
+
+  function open(f) {
+    picked = f; scrollAt = scrollY;
+    moving();
+    g.classList.add('is-focus'); veil.classList.add('is-on');
+    const vw = innerWidth, vh = innerHeight, mx = vw / 2, my = vh / 2;
+    const ex = vw * .5 - 20, ey = vh * .5 - 20;   // the scattered marks gather just inside the edges
+    figs.forEach((o, i) => {
+      const b = base(o), ox = b.x + b.w / 2, oy = b.y + b.h / 2;
+      o.classList.toggle('is-picked', o === f);
+      o.setAttribute('aria-expanded', o === f ? 'true' : 'false');
+      if (o === f) {
+        const s = Math.min(2.2, vw * .78 / b.w, vh * .6 / b.h);
+        o.style.transform = `translate(${mx - ox}px, ${my - oy}px) scale(${s})`;
+        o.style.filter = ''; o.style.opacity = '';
+        return;
+      }
+      let dx = ox - mx, dy = oy - my;
+      if (Math.hypot(dx, dy) < 1) { dx = Math.cos(i); dy = Math.sin(i); }
+      const k = 1 / Math.sqrt((dx * dx) / (ex * ex) + (dy * dy) / (ey * ey));   // reach the edge ellipse
+      const tx = mx + dx * k, ty = my + dy * k;
+      o.style.transform = `translate(${tx - ox}px, ${ty - oy}px) scale(.62) rotate(${(i % 2 ? 1 : -1) * (4 + i % 3 * 3)}deg)`;
+      o.style.filter = 'blur(6px)'; o.style.opacity = '.4';
+    });
+  }
+  function close() {
+    if (!picked) return;
+    const f = picked; picked = null;
+    moving();
+    g.classList.remove('is-focus'); veil.classList.remove('is-on');
+    figs.forEach(o => { o.style.transform = o.style.filter = o.style.opacity = ''; o.removeAttribute('aria-expanded'); });
+    setTimeout(() => { if (!picked) figs.forEach(o => o.classList.remove('is-picked')); }, 900);
+    return f;
+  }
+  const toggle = f => {
+    if (g.classList.contains('is-flying') || !g.classList.contains('is-built')) return;
+    if (picked === f) close(); else if (picked) close(); else open(f);
+  };
+
+  figs.forEach(f => {
+    f.setAttribute('role', 'button');
+    f.setAttribute('aria-label', `${f.querySelector('img').alt}: show larger`);
+    f.addEventListener('click', () => toggle(f));
+    f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(f); } });
+  });
+  veil.addEventListener('click', close);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && picked) { const f = close(); f && f.focus(); } });
+  addEventListener('scroll', () => { if (picked && Math.abs(scrollY - scrollAt) > 60) close(); }, { passive: true });
+  addEventListener('resize', close);
+})();

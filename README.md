@@ -59,3 +59,7 @@ On the Social media page the posts start as one deck, spread into a fan like a p
 ## Branding pieces
 
 On the Branding & identity page the other Zochii pieces wait beneath the campaign key visual (the portrait), then flow out to their places in the grid like liquid: they stretch as they travel, round off at the corners, overshoot a touch and settle. It starts when the grid is about half on screen. After that every piece keeps flowing gently (a slow float and wobble, corners softly reshaping), each at its own pace, and the motion pauses while the grid is off screen. With reduced motion or without script the grid simply shows. The first piece in `BRAND` in the page generator is the one the others come from.
+
+## Logo assembly
+
+On the Logo design page the marks fly in from deep space, turning as they come, and assemble into the grid, one after another. It plays once, when the grid comes on screen. Click a mark (or focus it and press Enter) and it moves to the middle of the screen, larger, while the others scatter, blurred, to the edges. Click again, click outside, press Escape or scroll to put everything back. With reduced motion or without script the grid simply shows, and a click still brings a mark forward.
