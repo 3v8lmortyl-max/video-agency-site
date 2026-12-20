@@ -115,9 +115,11 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let G = {}; // geometry, rebuilt on resize
   let panels = [];
   function build() {
-    const small = innerWidth < 900;
-    G = small
-      ? { R: 165, W: 150, H: 94, S: 9, DY: 36, PX: 70 }
+    const small = innerWidth < 900, phone = innerWidth < 600;
+    G = phone
+      ? { R: 108, W: 124, H: 78, S: 8, DY: 30, PX: 50 }
+      : small
+      ? { R: 150, W: 150, H: 94, S: 9, DY: 38, PX: 70 }
       : { R: Math.min(340, innerWidth * .24), W: 240, H: 148, S: 11, DY: 58, PX: 110 };
     G.SW = G.W / G.S;                                    // strip width
     G.DPHI = (G.SW / G.R) * 180 / Math.PI;               // degrees each strip turns
