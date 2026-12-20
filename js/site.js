@@ -66,6 +66,79 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   setTimeout(() => els.forEach(el => el.classList.add('is-in')), 4000); // never leave anything hidden
 })();
 
+/* How we work: the timeline draws itself once, when the section comes into view.
+   One clock (the line's own animation) drives everything: the dark line and its tip travel
+   from node to node, pausing at each; as the line arrives, that step is switched on
+   (CSS draws its icon, sets its node, brings up its text) and becomes the current step. */
+(() => {
+  const root = document.querySelector('[data-process]');
+  if (!root) return;
+  const line = root.querySelector('.process-line');
+  const fill = root.querySelector('.process-fill');
+  const tip = root.querySelector('.process-tip');
+  const steps = [...root.querySelectorAll('.step')];
+  const vertical = () => innerWidth <= 600;
+  const icon = () => parseFloat(getComputedStyle(root).getPropertyValue('--icon')) || 52;
+
+  // On phones the rail runs from the first icon's centre to the last one's.
+  function layout() {
+    if (!vertical()) { line.style.top = line.style.height = ''; return; }
+    const c = steps.map(li => li.offsetTop + icon() / 2);
+    line.style.top = c[0] + 'px'; line.style.height = (c[c.length - 1] - c[0]) + 'px';
+  }
+  layout();
+  // text reflows when the web fonts arrive and on rotation; keep the rail on the icons
+  if ('ResizeObserver' in window) new ResizeObserver(layout).observe(root.querySelector('.steps'));
+  else addEventListener('resize', layout);
+
+  if (reduceMotion || !('IntersectionObserver' in window) || !fill.animate) return;   // finished state stays
+  root.classList.add('is-ready');
+
+  const TRAVEL = 1000, HOLD = 420, LEAD = 220;   // ms per leg, pause at each node, switch a step on just before the line lands
+  const EASE = 'cubic-bezier(.65, 0, .35, 1)';
+
+  function play() {
+    layout();
+    const v = vertical();
+    const len = v ? line.offsetHeight : line.offsetWidth;
+    // where each step sits on the line, in px from its start
+    const at = v ? steps.map(li => li.offsetTop - steps[0].offsetTop) : steps.map(li => li.offsetLeft + 3.5);
+    const legs = v ? at.slice(1) : [...at.slice(1), len];          // across the page the line runs on past the last node
+    const keys = [{ t: 0, p: at[0] }], arrive = [0];
+    let t = 0;
+    for (const p of legs) { t += HOLD; keys.push({ t, p: keys[keys.length - 1].p }); t += TRAVEL; keys.push({ t, p }); arrive.push(t); }
+    const total = t, ax = v ? 'Y' : 'X';
+    const frames = fn => keys.map(k => ({ offset: k.t / total, transform: fn(k.p), easing: EASE }));
+    const run = fill.animate(frames(p => 'scale' + ax + '(' + (p / len).toFixed(4) + ')'), { duration: total, fill: 'forwards' });
+    tip.animate(frames(p => v ? 'translateY(' + p + 'px)' : 'translateX(' + p + 'px)'), { duration: total, fill: 'forwards' });
+    root.classList.add('is-playing');
+
+    let k = 0;
+    const on = i => {
+      steps.forEach((li, j) => li.classList.toggle('is-current', j === i));
+      steps[i].classList.add('is-on');
+    };
+    const tick = () => {
+      const now = run.currentTime || 0;
+      while (k < steps.length && now >= arrive[k] - (k ? LEAD : 0)) on(k++);
+      if (now < total) { requestAnimationFrame(tick); return; }
+      // settle: the last step rings once, the highlight lifts, and the CSS finished state takes over
+      setTimeout(() => steps[steps.length - 1].classList.add('is-ripple'), v ? 650 : 0);   // on phones, once the last icon has drawn
+      root.classList.add('is-done');
+      fill.getAnimations().forEach(a => a.cancel()); tip.getAnimations().forEach(a => a.cancel());
+      setTimeout(() => steps.forEach(li => li.classList.remove('is-current')), v ? 1500 : 900);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  const io = new IntersectionObserver(([en]) => {
+    if (!en.isIntersecting) return;
+    io.disconnect();
+    setTimeout(play, 250);
+  }, { threshold: .45 });
+  io.observe(root);
+})();
+
 /* Living wall: three slow columns. Blank tiles until WALL_ASSETS has pieces. */
 (() => {
   const wall = document.getElementById('wall');
