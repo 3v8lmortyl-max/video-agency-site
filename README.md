@@ -8,7 +8,7 @@ The site for Graphicrafts, Saikiran Talla's design studio in Hyderabad. It is pl
 
 | Page | What is on it |
 |---|---|
-| `index.html` | Home: hero with the living wall, What we do, Logofolio, how we work, clients, contact |
+| `index.html` | Home: hero with the living wall, What we do, how we work, clients (the turning ribbon), contact |
 | `plans.html` | The three monthly plans, then the add-ons |
 | `branding.html` | Branding & identity: Zochii work and the brand kit |
 | `logo-design.html` | Logo design: every logo |
@@ -26,14 +26,15 @@ Every page shares `css/site.css` and `js/site.js`. The header, contact section a
   - `email`: the email button stays hidden while this is empty.
   - `behance` and `instagram`: full profile links.
 - [ ] **Living wall**: the moving columns in the home hero are empty on purpose. Add pieces to `WALL_ASSETS` at the top of `js/site.js`, e.g. `{ src: 'assets/img/wall/panel5.webp', alt: 'Zochii Skincare identity' }`.
+- [ ] **Client logos**: Guru The Global School, Greenstone AAC, MK Dental, Axonify EV and Keha Skin Clinic show their names in type until their logos arrive. Put each logo (transparent PNG or WebP, dark mark) in `assets/img/clients/`, then in `index.html` find that client's `<li>` in the clients list and add `data-logo="assets/img/clients/<file>"` plus an `<img>` like Zochii's.
 - [ ] **Video & reels** and **Content shoots** pages have no work yet. Add a gallery like the one on `print-advertising.html`.
 
 ## See it on your own computer
 
 Double-click **`Open site.cmd`**, or run `python tools\serve.py` and open http://localhost:5173.
 
-## Logofolio motion
+## Clients ribbon
 
-Each logo needs two files in `assets/img/rows/`: `logos-<id>-a.webp` (the mark in solid black) and `logos-<id>-c.webp` (the colour mark on a transparent background), both the same size. The mark is inked in black, then flooded with colour, then handed to the next. It pauses on hover and off screen. Visitors who ask for reduced motion see a still grid of the logos.
+The home page's clients section turns the logos on curved panels wound into a ribbon. Panels follow the order of the list in `index.html`: the six priority clients first, then the Logofolio marks from `assets/img/rows/logos-<id>-c.webp`. A client with no `data-logo` shows its name instead. Visitors can drag or flick it; it pauses off screen. Visitors who ask for reduced motion see a still grid.
 
 Design rules are in `docs/DESIGN-SYSTEM.md`.

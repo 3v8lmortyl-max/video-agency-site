@@ -24,7 +24,7 @@ White #FFFFFF page, ink #15130F, muted #6B655B, faint #A39D92, soft #F3F1EC for 
 Yellow #FFC21A only for the logo mark, the WhatsApp button and the stressed word in the contact heading.
 
 ## Motion
-- Only the hero wall and the Logofolio move on their own. Everything else fades up once as it enters.
+- Only the hero wall and the clients ribbon move on their own. Everything else fades up once as it enters.
 - No libraries. Animations use CSS and the Web Animations API, transform, opacity and clip-path only.
 - Off-screen loops pause. prefers-reduced-motion shows finished states only.
 

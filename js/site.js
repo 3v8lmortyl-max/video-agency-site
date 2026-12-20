@@ -95,7 +95,8 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 })();
 
-/* Logofolio: the logos sit on curved panels wound around a turning axis, like a ribbon.
+/* Clients: the logos sit on curved panels wound around a turning axis, like a ribbon.
+   Panels follow the order of the list; a client with no logo file shows its name instead.
    It turns and climbs on its own; drag or flick to spin it.
    Each panel is cut into thin vertical strips laid on a cylinder, which is what makes it bend. */
 (() => {
@@ -134,7 +135,8 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
         const f = document.createElement('div');
         f.className = 'hx-face';
         f.style.width = G.W + 'px'; f.style.left = (-j * G.SW) + 'px';
-        f.style.backgroundImage = 'url("' + it.src + '")';
+        if (it.src) f.style.backgroundImage = 'url("' + it.src + '")';
+        else { f.classList.add('is-word'); f.style.fontSize = (G.H * .19).toFixed(1) + 'px'; f.textContent = it.name; }
         s.appendChild(f); spindle.appendChild(s); strips.push(s);
       }
       return { strips };
