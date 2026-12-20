@@ -298,3 +298,37 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   addEventListener('resize', () => { if (Math.abs(innerWidth - rw) > 40) { rw = innerWidth; build(); } });
   build();
 })();
+
+/* Reels: the two side reels slide out from behind the front one the first time
+   the stage is seen. Short silent loops play only while on screen; a click opens
+   the full reel with sound. */
+(() => {
+  document.querySelectorAll('[data-reels]').forEach(stage => {
+    // On phones only the front reel moves; the side ones show their first frame. Saves battery and keeps scrolling smooth.
+    const vids = [...stage.querySelectorAll(matchMedia('(max-width: 600px)').matches ? '.reel--mid video' : 'video')];
+    const play = on => vids.forEach(v => { if (on) v.play().catch(() => {}); else v.pause(); });
+    if (reduceMotion || !('IntersectionObserver' in window)) { stage.classList.add('is-open'); return; }
+    new IntersectionObserver(([en], io) => {
+      if (en.isIntersecting) { stage.classList.add('is-open'); io.disconnect(); }
+    }, { threshold: .3 }).observe(stage);
+    new IntersectionObserver(([en]) => play(en.isIntersecting), { rootMargin: '80px' }).observe(stage);
+  });
+
+  const dlg = document.querySelector('.reel-player');
+  if (!dlg || !dlg.showModal) return;
+  const video = dlg.querySelector('video');
+  let opener = null;
+  document.querySelectorAll('[data-reel]').forEach(btn => btn.addEventListener('click', () => {
+    opener = btn;
+    video.src = btn.dataset.reel;
+    dlg.setAttribute('aria-label', btn.getAttribute('aria-label').replace(/^Play the /, '').replace(/, with sound$/, ''));
+    dlg.showModal();
+    video.play().catch(() => {});
+  }));
+  dlg.querySelector('.reel-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => {
+    video.pause(); video.removeAttribute('src'); video.load();
+    if (opener) opener.focus();
+  });
+})();

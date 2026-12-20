@@ -38,3 +38,14 @@ Double-click **`Open site.cmd`**, or run `python tools\serve.py` and open http:/
 The home page's clients section turns the logos on curved panels wound into a ribbon. Panels follow the order of the list in `index.html`: the six priority clients first, then the Logofolio marks from `assets/img/rows/logos-<id>-c.webp`. A client with no `data-logo` shows its name instead. Visitors can drag or flick it; it pauses off screen. Visitors who ask for reduced motion see a still grid.
 
 Design rules are in `docs/DESIGN-SYSTEM.md`.
+
+## Reels
+
+The home page (below "What we do") and the Video & reels page show three reels from `assets/reels/`. Each reel has three files:
+
+- `name.mp4`: the full reel with sound, loaded only when someone clicks to play it.
+- `name-loop.mp4`: a 9-second silent preview, 480px wide, that plays while the reels are on screen.
+- `name-poster.webp`: the still shown before the preview loads.
+
+To swap a reel, add the three files and edit `REELS` in the page generator. Make the loop with:
+`ffmpeg -ss 0 -i name.mp4 -t 9 -an -vf scale=480:-2 -c:v libx264 -crf 29 -preset slow -pix_fmt yuv420p -movflags +faststart name-loop.mp4`

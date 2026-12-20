@@ -451,6 +451,74 @@ p { margin: 0; }
   .plans { gap: 48px; }
 }
 
+/* ---------- Reels: one in front, two slide out from behind it ---------- */
+.reels-stage {
+  --w: clamp(200px, 19vw, 290px);
+  position: relative; display: flex; justify-content: center;
+  padding: 8px 0 4px; overflow-x: clip;
+}
+.reel { position: relative; width: var(--w); margin: 0; }
+.reel--mid { z-index: 2; }
+.reel--left, .reel--right { position: absolute; top: 8px; left: 50%; margin-left: calc(var(--w) / -2); z-index: 1; }
+.reel-play {
+  position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: pointer;
+  aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: var(--soft);
+  box-shadow: 0 30px 60px -34px rgba(21, 19, 15, .45);
+}
+.reel-play video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.reel-icon {
+  position: absolute; right: 14px; bottom: 14px; width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(255, 255, 255, .92); color: var(--ink);
+  transition: transform .35s var(--ease);
+}
+.reel-icon svg { width: 16px; height: 16px; fill: currentColor; margin-left: 2px; }
+.reel-play:hover .reel-icon { transform: scale(1.08); }
+.reel figcaption { margin-top: 16px; font: 500 15px/1.35 var(--f-sub); }
+.reel figcaption span { display: block; color: var(--muted); font: 400 14px/1.4 var(--f-body); margin-top: 2px; }
+.reel--mid figcaption { text-align: center; }
+.reel--left figcaption { text-align: left; }
+.reel--left .reel-icon { right: auto; left: 14px; }
+.reel--right figcaption { text-align: right; }
+
+/* Where the side reels end up */
+.reels-stage { --x: 92%; --s: .86; --r: 5deg; }
+.reel--left  { transform: translateX(calc(var(--x) * -1)) scale(var(--s)); transform-origin: 50% 60%; }
+.reel--right { transform: translateX(var(--x)) scale(var(--s)); transform-origin: 50% 60%; }
+.reel--left .reel-play  { rotate: calc(var(--r) * -1); }
+.reel--right .reel-play { rotate: var(--r); }
+.reel--left .reel-play, .reel--right .reel-play { filter: brightness(.94); }
+.reel--left figcaption, .reel--right figcaption { transition: opacity .6s var(--ease) .7s; }
+
+/* Before it is seen: the side reels wait tucked behind the front one */
+.js .reels-stage:not(.is-open) .reel--left,
+.js .reels-stage:not(.is-open) .reel--right { transform: translateX(0) scale(.9); }
+.js .reels-stage:not(.is-open) .reel-play { rotate: 0deg; }
+.js .reels-stage:not(.is-open) .reel--mid { transform: scale(.97); }
+.js .reels-stage:not(.is-open) .reel--left figcaption,
+.js .reels-stage:not(.is-open) .reel--right figcaption { opacity: 0; transition: none; }
+.js .reels-stage .reel, .js .reels-stage .reel-play { transition: transform 1.25s cubic-bezier(.22, .8, .16, 1), rotate 1.25s cubic-bezier(.22, .8, .16, 1); }
+.js .reels-stage .reel--left, .js .reels-stage .reel--right, .js .reels-stage .reel--left .reel-play, .js .reels-stage .reel--right .reel-play { transition-delay: .08s; }
+
+.reel-player {
+  padding: 0; border: 0; background: transparent; overflow: visible;
+  width: min(420px, 90vw, calc(86vh * 9 / 16)); max-width: none; max-height: none;
+}
+.reel-player::backdrop { background: rgba(12, 11, 9, .82); }
+.reel-player video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 16px; background: #000; }
+.reel-close {
+  position: absolute; top: -48px; right: -6px; width: 40px; height: 40px; border: 0; border-radius: 50%;
+  background: #fff; color: var(--ink); font: 400 26px/1 var(--f-body); cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .reels-stage { --w: 50vw; --x: 70%; --s: .8; --r: 4deg; margin: 0 calc(var(--gut) * -1); }
+  .reel-play { border-radius: 14px; }
+  .reel-icon { width: 34px; height: 34px; right: 10px; bottom: 10px; }
+  .reel--left .reel-icon { left: 10px; }
+  .reel--left figcaption, .reel--right figcaption { display: none; }
+  .reel figcaption { text-align: center; font-size: 14px; }
+}
+
 /* ---------- Reveal on scroll (only when script runs) ---------- */
 .js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
@@ -458,6 +526,7 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .wall-col { animation: none; }
+  .js .reels-stage .reel, .js .reels-stage .reel-play { transition: none; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   * { transition-duration: .01ms !important; }
 }
