@@ -62,4 +62,4 @@ On the Branding & identity page the other Zochii pieces wait beneath the campaig
 
 ## Logo assembly
 
-On the Logo design page the marks fly in from deep space, turning as they come, and assemble into the grid, one after another. It plays once, when the grid comes on screen. Click a mark (or focus it and press Enter) and it moves to the middle of the screen, larger, while the others scatter, blurred, to the edges. Click again, click outside, press Escape or scroll to put everything back. With reduced motion or without script the grid simply shows, and a click still brings a mark forward.
+On the Logo design page the marks fly in from deep space, turning as they come, and assemble into the grid, one after another. It plays once, when the grid comes on screen. Click a mark (or focus it and press Enter) and it moves to the middle of the screen, larger, while the others scatter, blurred, to the edges. Click again, click outside, press Escape or scroll to put everything back. With reduced motion the grid simply shows and a click still brings a mark forward, without the movement; without script the grid simply shows.
