@@ -532,59 +532,14 @@ p { margin: 0; }
 .js .reels-stage.is-live .reel figcaption, .js .reels-stage.is-live .reel .reel-icon { transition: opacity .35s var(--ease), transform .35s var(--ease); }
 .js .reels-stage.is-live.is-swapping .reel figcaption, .js .reels-stage.is-live.is-swapping .reel .reel-icon { opacity: 0; transition: none; }
 
-/* ---------- Social posts: one deck that spreads like a hand of cards ---------- */
-.deck {
-  /* Desktop: a wide arc, like a dealer spreading the deck across the table */
-  --w: min(258px, calc((100vw - var(--gut) * 2 - 16px) / 4.6));
-  --step: 4deg; --r: 3;
-  position: relative; height: calc(var(--w) * 1.82);
-  touch-action: pan-y; -webkit-user-select: none; user-select: none;
-}
-.card {
-  --a: calc((var(--i) - (var(--n) - 1) / 2) * var(--step));
-  --dx: 0px; --up: 0%;
-  position: absolute; left: 50%; top: calc(var(--w) * .215);
-  width: var(--w); height: var(--w); margin-left: calc(var(--w) / -2);
-  border-radius: 12px; overflow: hidden; background: var(--soft);
-  box-shadow: 0 0 0 1px rgba(21, 19, 15, .07), 0 16px 32px -20px rgba(21, 19, 15, .55);
-  transform-origin: 50% calc(50% + var(--r) * 100%);
-  transform: translate(var(--dx), var(--dx)) rotate(var(--a)) translateY(var(--up));
-  -webkit-user-drag: none;
-}
-.card img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.card.is-up { --up: -18%; z-index: 50; box-shadow: 0 0 0 1px rgba(21, 19, 15, .07), 0 30px 50px -24px rgba(21, 19, 15, .6); }
-html:not(.js) .card:hover, html:not(.js) .card:focus-visible { --up: -18%; z-index: 50; }
-.card:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-
-/* Before it is seen: one neat deck, each card a hair above the one below */
-.js .deck:not(.is-spread) .card { --a: 0deg; --dx: calc(var(--i) * -.45px); }
-.js .deck .card { transition: transform 1.1s cubic-bezier(.22, .8, .16, 1) calc(var(--i) * 18ms); }
-.js .deck.is-live .card { transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
-
-.deck-caption { min-height: 42px; margin-top: 10px; text-align: center; font: 400 14px/1.5 var(--f-body); color: var(--muted); }
-.deck-caption strong { display: block; color: var(--ink); font: 500 15px/1.35 var(--f-sub); }
-
-/* Tablets and phones: a rounder fan, like cards held in the hand, so the posts stay large */
-@media (max-width: 900px) {
-  .deck { --w: min(260px, calc((100vw - 12px) / 2.76)); --step: 10deg; --r: .6; height: calc(var(--w) * 1.85); margin-inline: calc(var(--gut) * -1); }
-  .card { top: calc(var(--w) * .275); border-radius: 10px; }
-}
-
-/* Full-size view of one post */
-.viewer {
-  padding: 0; border: 0; background: transparent; overflow: visible;
-  width: min(600px, 88vw, 70vh); max-width: none; max-height: none;
-}
-.viewer::backdrop { background: rgba(12, 11, 9, .86); }
-.viewer-img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 14px; background: #222; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
-.viewer-bar { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 16px; margin-top: 18px; }
-.viewer-cap { text-align: center; color: rgba(255, 255, 255, .7); font: 400 14px/1.5 var(--f-body); }
-.viewer-cap strong { display: block; color: #fff; font: 500 15px/1.35 var(--f-sub); }
-.viewer-nav {
-  width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .35);
-  background: transparent; color: #fff; font: 400 18px/1 var(--f-body); cursor: pointer; transition: background .25s var(--ease);
-}
-.viewer-nav:hover { background: rgba(255, 255, 255, .12); }
+/* ---------- Social posts: one deck, a poker spread, then back into the grid ---------- */
+.gallery--trick figure { position: relative; }
+.gallery--trick img { display: block; transition: box-shadow .6s var(--ease), border-radius .6s var(--ease); }
+.gallery--trick figcaption { transition: opacity .6s var(--ease); }
+/* While the trick plays, the posts look like cards and the captions wait */
+.js .gallery--trick:not(.is-done) img { border-radius: 10px; box-shadow: 0 0 0 1px rgba(21, 19, 15, .07), 0 16px 32px -20px rgba(21, 19, 15, .55); will-change: transform; }
+.js .gallery--trick:not(.is-done) figcaption { opacity: 0; }
+.js .gallery--trick:not(.is-done) { pointer-events: none; }
 
 /* ---------- Reveal on scroll (only when script runs) ---------- */
 .js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform .9s var(--ease); }

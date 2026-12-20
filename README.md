@@ -52,8 +52,6 @@ Visitors swipe or drag sideways, use the arrow keys, or tap a side reel to bring
 To swap a reel, add the three files and edit `REELS` in the page generator. Make the loop with:
 `ffmpeg -ss 0 -i name.mp4 -t 9 -an -vf scale=480:-2 -c:v libx264 -crf 29 -preset slow -pix_fmt yuv420p -movflags +faststart name-loop.mp4`
 
-## Social posts deck
+## Social posts trick
 
-The Social media page shows its posts as one deck of cards that spreads into a fan once it is fully on screen: a wide arc on desktop, and a rounder fan on tablets and phones so the posts stay large. Moving the mouse across the fan, or sliding a finger along it, lifts a card. Clicking or tapping opens that post large, where the arrows, arrow keys and swipes go through the rest.
-
-The posts are listed in `SOCIAL` in the page generator. The spacing is set for 16 posts. With a different number, change `--step` (the angle between cards) in the deck section of `css/site.css` so the fan still fits.
+On the Social media page the posts start as one deck, spread into a fan like a poker spread (a wide arc on desktop, a rounder fan on phones), hold for a moment, then each post goes back to its place in the grid. It plays once, when the top of the grid is well on screen. With reduced motion or without script the grid simply shows. The spacing is set for 16 posts; with a very different number, change the fan angle in the "Social posts" block of `js/site.js`.
