@@ -33,6 +33,15 @@ Every page shares `css/site.css` and `js/site.js`. The header, contact section a
 
 Double-click **`Open site.cmd`**, or run `python tools\serve.py` and open http://localhost:5173.
 
+## Intro
+
+The home page opens with a short logo reveal, about 3 seconds: the g. tile pops in with a bounce, the name slides out from behind it, the six services roll past over a yellow line, and the whole logo shrinks onto the logo in the header as the page appears. It is drawn with type and shapes only, no images.
+
+- It plays only when the home page is the first page of a visit. Going to another page and back, reloading in the same tab, or opening a link to a section (`#...`) skips it.
+- Clicking, pressing a key, scrolling or "Skip intro" ends it at once.
+- People who turn off animations on their device never see it.
+- To make it slower or faster, change `SPEED` at the top of the intro code in `js/site.js` (1.2 = 20% slower).
+
 ## Clients ribbon
 
 The home page's clients section turns the logos on curved panels wound into a ribbon. Panels follow the order of the list in `index.html`: the six priority clients first, then the Logofolio marks from `assets/img/rows/logos-<id>-c.webp`. A client with no `data-logo` shows its name instead. Visitors can drag or flick it; it pauses off screen. Visitors who ask for reduced motion see a still grid.

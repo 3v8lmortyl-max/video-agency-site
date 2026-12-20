@@ -36,6 +36,121 @@ const WALL_ASSETS = [];
 document.documentElement.classList.add('js');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* Intro: a logo reveal. The g. tile pops in, the name slides out from behind it, the six
+   services roll past, and the whole lock-up shrinks onto the logo in the header. Home page
+   only, and only on the first page of a visit (the flag is set on every page). Click, a key,
+   scrolling or "Skip intro" ends it early. SPEED stretches the whole thing: 1.2 = 20% slower. */
+(() => {
+  const SPEED = 1;
+  const root = document.documentElement;
+  const L = document.getElementById('intro');
+  try { sessionStorage.setItem('gc-intro', '1'); } catch (e) {}
+  if (!root.classList.contains('intro')) { if (L) L.remove(); return; }
+  const brand = document.querySelector('.site-header .brand');
+  const mark = brand && brand.querySelector('.brand-mark');
+  if (!L || !L.animate || !L.getAnimations || !mark) { root.classList.remove('intro', 'intro-mark'); if (L) L.remove(); return; }
+
+  L.style.animation = 'none';
+  brand.style.animation = 'none';
+  root.classList.add('intro-run');
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  scrollTo(0, 0);
+
+  const $ = q => L.querySelector(q), $$ = q => [...L.querySelectorAll(q)];
+  const E = { out: 'cubic-bezier(.2,.8,.2,1)', snap: 'cubic-bezier(.8,0,.2,1)', io: 'cubic-bezier(.7,0,.2,1)' };
+  const at = (el, kf, t, dur, ease = E.out, fill = 'both') =>
+    el.animate(kf, { duration: dur * SPEED, delay: t * SPEED, easing: ease, fill });
+  const lock = $('.intro-lock'), tile = $('.il-mark'), word = $('.il-w');
+  const bar = $('.intro-bar'), svc = $('.intro-svc'), col = $('.intro-svc .col');
+
+  let finished = false, exiting = false, landing = false, heroAnims = [];
+  const hero = [...document.querySelectorAll('.hero-copy > *')];
+  function finish() {
+    if (finished) return;
+    finished = true;
+    ['keydown', 'wheel', 'touchmove'].forEach(e => removeEventListener(e, skip));
+    removeEventListener('resize', onResize);
+    brand.style.animation = '';
+    root.classList.remove('intro-mark');
+    requestAnimationFrame(() => {
+      root.classList.remove('intro', 'intro-run');
+      L.remove();
+      document.dispatchEvent(new Event('intro:done'));
+    });
+  }
+  function skip() {
+    if (finished || exiting || landing) return;
+    exiting = true;
+    L.getAnimations({ subtree: true }).forEach(a => a.pause());
+    heroAnims.forEach(a => a.cancel());
+    root.classList.remove('intro-mark');
+    L.style.pointerEvents = 'none';
+    hero.forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(30px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 120 + i * 70, easing: E.out, fill: 'backwards' }));
+    L.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, easing: 'ease-out', fill: 'forwards' }).finished.then(finish, finish);
+  }
+  L.addEventListener('click', skip);
+  addEventListener('keydown', skip);
+  addEventListener('wheel', skip, { passive: true });
+  addEventListener('touchmove', skip, { passive: true });
+  const vw0 = innerWidth;
+  const onResize = () => { if (innerWidth !== vw0) skip(); };
+  addEventListener('resize', onResize);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) skip(); });
+
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const fonts = document.fonts ? Promise.all(['700 20px "Schibsted Grotesk"', '800 20px "Schibsted Grotesk"', 'italic 500 20px "Cormorant Garamond"']
+    .map(f => document.fonts.load(f))).catch(() => {}) : Promise.resolve();
+  Promise.race([Promise.all([fonts, wait(250)]), wait(1400)]).then(() => { if (!exiting) play(); });
+
+  function play() {
+    // copy the header logo's measurements, then size the lock-up to fit the screen
+    const bs = getComputedStyle(brand), ms = getComputedStyle(mark);
+    const lm = parseFloat(ms.width) || 34, lf = parseFloat(bs.fontSize) || 20, lg = parseFloat(bs.columnGap) || 10;
+    const br = brand.getBoundingClientRect();
+    const k = Math.min(4.2, innerWidth * .8 / br.width);
+    L.style.setProperty('--k', k);
+    L.style.setProperty('--lm', lm + 'px');
+    L.style.setProperty('--lf', lf + 'px');
+    L.style.setProperty('--lg', lg + 'px');
+    const lr = lock.getBoundingClientRect(), tr = tile.getBoundingClientRect();
+    const centre = innerWidth / 2 - (tr.left + tr.width / 2);   // start with the tile in the middle
+
+    // 1. the tile pops in with a spring; the g rises, the dot drops in and bounces
+    at(tile, [{ transform: 'scale(0) rotate(-14deg)' }, { transform: 'scale(1.12) rotate(4deg)', offset: .5 },
+      { transform: 'scale(.97) rotate(-1deg)', offset: .78 }, { transform: 'scale(1) rotate(0deg)' }], 60, 640, 'cubic-bezier(.3,.7,.35,1)');
+    at($('.il-g'), [{ opacity: 0, transform: 'translateY(75%)' }, { opacity: 1, transform: 'none' }], 200, 420);
+    at($('.il-dot'), [
+      { transform: 'translateY(-320%)', easing: 'cubic-bezier(.55,0,.9,.45)' },
+      { transform: 'translateY(0)', offset: .5, easing: 'cubic-bezier(.15,.6,.4,1)' },
+      { transform: 'translateY(-38%)', offset: .72, easing: 'cubic-bezier(.6,0,.9,.5)' },
+      { transform: 'translateY(0)', offset: .88 }, { transform: 'translateY(0)' }], 340, 600, 'linear');
+
+    // 2. the tile moves left and the name slides out from behind it
+    at(lock, [{ transform: `translateX(${centre}px)` }, { transform: 'translateX(0)' }], 760, 640, E.io);
+    const hide = word.parentNode.offsetWidth + 2;   // fully left of its window, which starts under the tile
+    at(word, [{ transform: `translateX(${-hide}px)` }, { transform: 'translateX(0)' }], 800, 700, 'cubic-bezier(.3,0,.1,1)');
+
+    // 3. the six services roll past while a yellow line fills
+    const R = 1250, STEP = 150, items = col.children.length;
+    at(bar, [{ opacity: 0 }, { opacity: 1 }], R, 240, 'linear');
+    at($('.intro-bar i'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], R, STEP * (items - 1) + 120, 'cubic-bezier(.45,0,.25,1)');
+    at(svc, [{ opacity: 0, transform: 'translateY(.5em)' }, { opacity: 1, transform: 'none' }], R, 300);
+    for (let i = 1; i < items; i++)
+      at(col, [{ transform: `translateY(${-(i - 1) * 1.3}em)` }, { transform: `translateY(${-i * 1.3}em)` }], R + i * STEP, 130, E.snap, 'forwards');
+
+    // 4. the lock-up shrinks onto the header logo while the page comes up underneath
+    const X = R + STEP * (items - 1) + 380;
+    at(bar, [{ opacity: 1 }, { opacity: 0 }], X, 180, 'linear', 'forwards');
+    at(svc, [{ opacity: 1 }, { opacity: 0 }], X, 180, 'linear', 'forwards');
+    at(lock, [{ transform: 'translate(0,0) scale(1)' }, { transform: `translate(${br.left - lr.left}px, ${br.top - lr.top}px) scale(${br.width / lr.width})` }],
+      X + 60, 760, 'cubic-bezier(.75,0,.2,1)', 'forwards');
+    at(L, [{ backgroundColor: getComputedStyle(L).backgroundColor }, { backgroundColor: 'rgba(255,255,255,0)' }], X + 380, 420, 'linear', 'forwards');
+    heroAnims = hero.map((el, i) => at(el, [{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }], X + 420 + i * 80, 820, E.out, 'backwards'));
+    setTimeout(() => { if (!exiting) { landing = true; L.style.pointerEvents = 'none'; } }, (X + 300) * SPEED);
+    setTimeout(() => { if (!exiting) finish(); }, (X + 60 + 760 + 20) * SPEED);
+  }
+})();
+
 /* Contact links */
 (() => {
   const wa = CONTACT.whatsapp ? 'https://wa.me/' + CONTACT.whatsapp : null;

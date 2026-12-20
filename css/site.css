@@ -675,6 +675,41 @@ p { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .book-view { animation: none; } }
 
+/* ---------- Intro: a logo reveal (home page, first page of a visit) ---------- */
+.intro-film { display: none; }
+html.intro .intro-film {
+  --k: 3;
+  display: grid; place-items: center; position: fixed; inset: 0; z-index: 300; overflow: hidden;
+  background: var(--bg); color: var(--ink);
+  animation: introSafe .4s 6s forwards;   /* if the script never runs, get out of the way */
+}
+@keyframes introSafe { to { opacity: 0; visibility: hidden; } }
+html.intro-mark .site-header .brand { opacity: 0; animation: introSafeMark .3s 6.2s forwards; }
+@keyframes introSafeMark { to { opacity: 1; } }
+html.intro-run { overflow: hidden; }
+.intro-center { display: grid; justify-items: center; }
+/* the lock-up is the header logo at k times its size, so it can shrink straight onto it */
+.intro-lock { display: flex; align-items: center; transform-origin: 0 0; font: 700 calc(var(--k) * var(--lf, 20px))/1 var(--f-sub); letter-spacing: -.03em; }
+.il-mark {
+  position: relative; z-index: 1; display: flex; align-items: center; justify-content: center;
+  width: calc(var(--k) * var(--lm, 34px)); height: calc(var(--k) * var(--lm, 34px)); border-radius: 26.5%;
+  background: var(--ink); color: var(--accent); overflow: hidden; transform: scale(0);
+  font: 800 calc(var(--k) * var(--lm, 34px) * .5)/1 var(--f-sub); letter-spacing: -.04em;
+}
+.il-g, .il-dot { display: inline-block; }
+/* the word's window starts under the tile, so the name slides out from behind it */
+.il-word {
+  overflow: hidden; margin-left: calc(var(--k) * var(--lm, 34px) * -.5);
+  padding: .14em 0 .2em calc(var(--k) * (var(--lm, 34px) * .5 + var(--lg, 10px))); margin-block: -.14em -.2em;
+}
+.il-w { display: block; transform: translateX(-300%); }
+.intro-bar { justify-self: stretch; height: 2px; margin: calc(var(--k) * 9px) 0 calc(var(--k) * 5px); background: var(--rule); opacity: 0; overflow: hidden; }
+.intro-bar i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+.intro-svc { height: 1.3em; overflow: hidden; text-align: center; opacity: 0; font: italic 500 clamp(20px, 2.3vw, 34px)/1.3 var(--f-display); color: var(--ink); }
+.intro-svc span { display: block; }
+.intro-skip { position: absolute; right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 28px); font: 500 13px/1 var(--f-sub); color: var(--faint); padding: 10px 4px; }
+.intro-skip:hover { color: var(--ink); }
+
 /* ---------- Reveal on scroll (only when script runs) ---------- */
 .js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
