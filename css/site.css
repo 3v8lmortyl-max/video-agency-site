@@ -223,17 +223,40 @@ p { margin: 0; }
 /* while it plays, keep the moving parts on their own small layers so a scroll never repaints the page around them */
 .process.is-ready:not(.is-done) .step-icon { will-change: opacity, transform; }
 
-/* ---------- Contact: white frosted glass ---------- */
+/* ---------- Contact: frosted glass over monochrome shapes ----------
+   The shapes sit behind the glass: crisp where they stick out past its edge, frosted through it.
+   Keep the glass and .contact-shapes the same size (both fill .contact-wrap). */
 .contact { position: relative; overflow: hidden; padding-block: var(--space); isolation: isolate;
   background: linear-gradient(180deg, #FFFFFF 0%, #F1F0ED 55%, #FFFFFF 100%); }
+.contact-wrap { position: relative; }
+.contact-shapes { position: absolute; inset: 0; pointer-events: none; }
+.shape { position: absolute; border-radius: 50%; }
+.shape--sphere { width: clamp(220px, 25vw, 360px); aspect-ratio: 1; right: -13%; top: -36%;
+  background: radial-gradient(circle at 34% 30%, #6A665E 0%, #2A2824 30%, #12110E 62%, #070605 100%); }
+.shape--pearl { width: clamp(170px, 18vw, 260px); aspect-ratio: 1; left: -5%; bottom: -18%;
+  background: radial-gradient(circle at 36% 30%, #FFFFFF 0%, #E9E5DD 40%, #BCB5A8 100%); }
+.shape--ring { width: clamp(120px, 13vw, 190px); aspect-ratio: 1; right: 24%; bottom: -16%;
+  border: 1.5px solid rgba(21, 19, 15, .55); }
 
 .glass {
-  position: relative; padding: clamp(36px, 6vw, 88px); border-radius: 32px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .42));
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .75), inset 0 1px 0 rgba(255, 255, 255, 1), 0 1px 2px rgba(21, 19, 15, .04), 0 40px 90px -50px rgba(21, 19, 15, .28);
+  position: relative; z-index: 1; padding: clamp(36px, 6vw, 88px); border-radius: 32px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 2px 6px rgba(21, 19, 15, .04), 0 40px 90px -45px rgba(21, 19, 15, .4);
 }
+/* The frost: rather than blurring the page live on every scroll frame (backdrop-filter), the glass holds
+   its own copy of the shapes, blurred once and clipped to its edge. The glass and .contact-shapes share
+   the same box, so the copy lines up exactly with the shapes behind it. */
+.glass-frost { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; pointer-events: none; background: #F4F3F0; }  /* solid: hides the sharp shapes behind */
+.glass-frost .shape { filter: blur(26px); }   /* the shapes are still, so this is drawn once, not per frame */
+.glass-frost::after { content: ""; position: absolute; inset: 0;   /* white tint, with a sheen across the top left */
+  background: linear-gradient(120deg, rgba(255, 255, 255, .6) 0%, rgba(255, 255, 255, 0) 34%), linear-gradient(135deg, rgba(255, 255, 255, .58) 0%, rgba(255, 255, 255, .3) 100%); }
+/* a fine grain so it reads as frosted glass, not a flat tint */
 .glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(115deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 38%); }
+  background: url("../assets/img/grain.webp") 0 0 / 160px 160px; }
+/* the glass edge: bright where the light hits, darker on the far side */
+.glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, .35) 35%, rgba(21, 19, 15, .08) 70%, rgba(21, 19, 15, .16) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 .contact .eyebrow { color: var(--muted); position: relative; }
 .contact h2 { position: relative; font-size: clamp(46px, 6.6vw, 108px); max-width: 11em; }
 .contact h2 em { color: var(--ink); }
@@ -392,6 +415,9 @@ p { margin: 0; }
   html:not(.js) .step:not(:last-child)::after { content: ""; position: absolute; z-index: 1; left: calc(var(--icon) / 2 - .5px); top: calc(var(--icon) / 2); width: 1px; height: calc(100% + var(--gap)); background: var(--ink); }
 
   .glass { padding: 30px 24px; border-radius: 22px; }
+  .shape--sphere { width: 170px; right: -22%; top: -24%; }
+  .shape--pearl { width: 130px; left: -14%; bottom: -10%; }
+  .shape--ring { width: 96px; right: 14%; bottom: -8%; }
   .contact h2 { font-size: 36px; }
   .contact-actions { margin-top: 26px; }
   .contact .note { font-size: 13px; }
