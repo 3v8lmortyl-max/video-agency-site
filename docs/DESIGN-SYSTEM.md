@@ -24,7 +24,7 @@ White #FFFFFF page, ink #15130F, muted #6B655B, faint #A39D92, soft #F3F1EC for 
 Yellow #FFC21A only for the logo mark and text selection.
 
 ## Motion
-- Only the hero wall and the clients ribbon move on their own. "How we work" plays once, in under two seconds, as it
+- Only the hero wall and the clients ribbon move on their own. "How we work" plays once, in about two seconds, as it
   enters: the line sweeps from node to node and each step's icon and node come up as it arrives. Its text never waits. Everything else fades up once as it enters.
 - No libraries. Animations use CSS and the Web Animations API, transform, opacity and clip-path only.
 - Off-screen loops pause. prefers-reduced-motion shows finished states only.

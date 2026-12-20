@@ -95,7 +95,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduceMotion || !('IntersectionObserver' in window) || !fill.animate) return;   // finished state stays
   root.classList.add('is-ready');
 
-  const TRAVEL = 340, HOLD = 110, LEAD = 120;    // ms per leg, pause at each node, switch a step on just before the line lands (about 1.8s in all)
+  const TRAVEL = 425, HOLD = 140, LEAD = 150;    // ms per leg, pause at each node, switch a step on just before the line lands (about 2.3s in all)
   const EASE = 'cubic-bezier(.65, 0, .35, 1)';
 
   function play() {
@@ -124,10 +124,10 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
       while (k < steps.length && now >= arrive[k] - (k ? LEAD : 0)) on(k++);
       if (now < total) { requestAnimationFrame(tick); return; }
       // settle: the last step rings once, the highlight lifts, and the CSS finished state takes over
-      setTimeout(() => steps[steps.length - 1].classList.add('is-ripple'), v ? 350 : 0);   // on phones, once the last icon has drawn
+      setTimeout(() => steps[steps.length - 1].classList.add('is-ripple'), v ? 440 : 0);   // on phones, once the last icon has drawn
       root.classList.add('is-done');
       fill.getAnimations().forEach(a => a.cancel()); tip.getAnimations().forEach(a => a.cancel());
-      setTimeout(() => steps.forEach(li => li.classList.remove('is-current')), 300);
+      setTimeout(() => steps.forEach(li => li.classList.remove('is-current')), 375);
     };
     requestAnimationFrame(tick);
   }
