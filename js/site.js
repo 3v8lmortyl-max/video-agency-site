@@ -67,9 +67,10 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 })();
 
 /* How we work: the timeline draws itself once, when the section comes into view.
+   The step text is always at full strength; only the line, nodes, icons and highlight move.
    One clock (the line's own animation) drives everything: the dark line and its tip travel
    from node to node, pausing at each; as the line arrives, that step is switched on
-   (CSS draws its icon, sets its node, brings up its text) and becomes the current step. */
+   (CSS draws its icon and sets its node) and briefly becomes the current step. */
 (() => {
   const root = document.querySelector('[data-process]');
   if (!root) return;
@@ -94,7 +95,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduceMotion || !('IntersectionObserver' in window) || !fill.animate) return;   // finished state stays
   root.classList.add('is-ready');
 
-  const TRAVEL = 1000, HOLD = 420, LEAD = 220;   // ms per leg, pause at each node, switch a step on just before the line lands
+  const TRAVEL = 340, HOLD = 110, LEAD = 120;    // ms per leg, pause at each node, switch a step on just before the line lands (about 1.8s in all)
   const EASE = 'cubic-bezier(.65, 0, .35, 1)';
 
   function play() {
@@ -123,10 +124,10 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
       while (k < steps.length && now >= arrive[k] - (k ? LEAD : 0)) on(k++);
       if (now < total) { requestAnimationFrame(tick); return; }
       // settle: the last step rings once, the highlight lifts, and the CSS finished state takes over
-      setTimeout(() => steps[steps.length - 1].classList.add('is-ripple'), v ? 650 : 0);   // on phones, once the last icon has drawn
+      setTimeout(() => steps[steps.length - 1].classList.add('is-ripple'), v ? 350 : 0);   // on phones, once the last icon has drawn
       root.classList.add('is-done');
       fill.getAnimations().forEach(a => a.cancel()); tip.getAnimations().forEach(a => a.cancel());
-      setTimeout(() => steps.forEach(li => li.classList.remove('is-current')), v ? 1500 : 900);
+      setTimeout(() => steps.forEach(li => li.classList.remove('is-current')), 300);
     };
     requestAnimationFrame(tick);
   }
@@ -134,8 +135,8 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const io = new IntersectionObserver(([en]) => {
     if (!en.isIntersecting) return;
     io.disconnect();
-    setTimeout(play, 250);
-  }, { threshold: .45 });
+    play();
+  }, { threshold: .2 });
   io.observe(root);
 })();
 
