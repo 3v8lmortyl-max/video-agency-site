@@ -63,3 +63,9 @@ On the Branding & identity page the other Zochii pieces wait beneath the campaig
 ## Logo assembly
 
 On the Logo design page the marks fly in from deep space, turning as they come, and assemble into the grid, one after another. It plays once, when the grid comes on screen. Click a mark (or focus it and press Enter) and it moves to the middle of the screen, larger, while the others scatter, blurred, to the edges. Click again, click outside, press Escape or scroll to put everything back. With reduced motion the grid simply shows and a click still brings a mark forward, without the movement; without script the grid simply shows.
+
+## Booking a call
+
+"Start a project" in the header opens a booking window: pick a day and a time (India Standard Time, with the visitor's own time shown too if they are elsewhere), add a name and what they need, and it opens WhatsApp with the booking written out, addressed to the number in `CONTACT.whatsapp`. The visitor sends it; Saikiran confirms the slot and shares the call link. The last screen also offers a calendar file. Days, times, how far ahead and days off are set in `BOOKING` at the top of `js/site.js`. Without script the button goes to the contact section.
+
+The site has no server, so it cannot see Saikiran's calendar or block a slot once someone asks for it: two people could ask for the same time, and Saikiran replies to settle it.

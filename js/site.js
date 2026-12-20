@@ -13,6 +13,21 @@ const CONTACT = {
 };
 
 /* ------------------------------------------------------------------
+   1b. Booking a call ("Start a project"). Times are India Standard Time.
+   days:      weekdays you take calls, 0 = Sunday ... 6 = Saturday
+   times:     start times, 24-hour 'HH:MM'
+   daysAhead: how far ahead people can book
+   closed:    dates you are away, 'YYYY-MM-DD'
+------------------------------------------------------------------ */
+const BOOKING = {
+  minutes: 30,
+  days: [1, 2, 3, 4, 5, 6],
+  times: ['10:30', '11:00', '11:30', '12:00', '12:30', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30', '18:00'],
+  daysAhead: 45,
+  closed: [],
+};
+
+/* ------------------------------------------------------------------
    2. Living wall on the home page. It is empty on purpose: add pieces here and
    they fill the moving columns. Each item: { src: 'assets/img/wall/name.webp', alt: 'What it is, for whom' }
 ------------------------------------------------------------------ */
@@ -642,4 +657,209 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   addEventListener('keydown', e => { if (e.key === 'Escape' && picked) { const f = close(); f && f.focus(); } });
   addEventListener('scroll', () => { if (picked && Math.abs(scrollY - scrollAt) > 60) close(); }, { passive: true });
   addEventListener('resize', close);
+})();
+
+// Booking: "Start a project" opens a calendar. Pick a day and a time, add a name,
+// and the booking opens in WhatsApp, written out, ready to send to Saikiran.
+(() => {
+  const triggers = document.querySelectorAll('[data-book]');
+  if (!triggers.length || !window.HTMLDialogElement) return;
+  const IST = 330, DAY = 864e5;
+  const pad = n => String(n).padStart(2, '0');
+  const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const nowIst = new Date(Date.now() + IST * 6e4);
+  const today = Date.UTC(nowIst.getUTCFullYear(), nowIst.getUTCMonth(), nowIst.getUTCDate());
+  const iso = d => new Date(d).toISOString().slice(0, 10);
+  const open = d => d > today && d <= today + BOOKING.daysAhead * DAY &&
+    BOOKING.days.includes(new Date(d).getUTCDay()) && !BOOKING.closed.includes(iso(d));
+  const dayLabel = (d, o) => new Date(d).toLocaleDateString('en-IN', Object.assign({ timeZone: 'UTC' }, o));
+  const t12 = t => { const [h, m] = t.split(':').map(Number); return `${(h + 11) % 12 + 1}:${pad(m)} ${h < 12 ? 'am' : 'pm'}`; };
+  const instant = (d, t) => { const [h, m] = t.split(':').map(Number); return d + (h * 60 + m - IST) * 6e4; };
+  const localOff = -new Date().getTimezoneOffset();
+  const awayFromIst = localOff !== IST;
+  const localTime = ms => new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).toLowerCase();
+  const NEEDS = ['Branding', 'Logo', 'Social media', 'Video & reels', 'Content shoot', 'Not sure yet'];
+
+  let first = today + DAY; while (!open(first) && first < today + 400 * DAY) first += DAY;
+  const state = { month: Date.UTC(new Date(first).getUTCFullYear(), new Date(first).getUTCMonth(), 1), day: null, time: null };
+
+  const dlg = document.createElement('dialog');
+  dlg.className = 'book';
+  dlg.setAttribute('aria-labelledby', 'book-title');
+  dlg.innerHTML = `
+    <div class="book-inner">
+      <aside class="book-side">
+        <p class="eyebrow">Graphicrafts</p>
+        <h3 id="book-title">A ${BOOKING.minutes}-minute <em>strategy call</em></h3>
+        <ul class="book-meta">
+          <li><b>${BOOKING.minutes} min</b> with Saikiran Talla</li>
+          <li>Video call. The link comes on WhatsApp once your slot is confirmed.</li>
+          <li>Bring your brand, your idea, or just the problem. We will tell you what we would do.</li>
+        </ul>
+        <div class="book-sum" aria-live="polite"></div>
+      </aside>
+      <div class="book-main">
+        <button class="book-close" type="button" aria-label="Close">&times;</button>
+        <div class="book-body"></div>
+      </div>
+    </div>`;
+  document.body.appendChild(dlg);
+  const body = dlg.querySelector('.book-body'), sum = dlg.querySelector('.book-sum'), main = dlg.querySelector('.book-main');
+
+  function summary() {
+    if (!state.day) { sum.innerHTML = ''; return; }
+    sum.innerHTML = esc(dayLabel(state.day, { weekday: 'long', day: 'numeric', month: 'long' })) +
+      (state.time ? ` <span>${t12(state.time)} India time</span>` : '');
+  }
+
+  function pickView(focusSel) {
+    const m = new Date(state.month), y = m.getUTCFullYear(), mo = m.getUTCMonth();
+    const lead = (m.getUTCDay() + 6) % 7, count = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate();
+    const firstOpenMonth = Date.UTC(new Date(first).getUTCFullYear(), new Date(first).getUTCMonth(), 1);
+    const last = today + BOOKING.daysAhead * DAY;
+    let cells = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => `<span class="cal-dow" aria-hidden="true">${d}</span>`).join('');
+    cells += '<span></span>'.repeat(lead);
+    for (let i = 1; i <= count; i++) {
+      const d = Date.UTC(y, mo, i), ok = open(d);
+      const label = dayLabel(d, { weekday: 'long', day: 'numeric', month: 'long' });
+      cells += `<button type="button" class="cal-day${ok ? ' is-open' : ''}${d === today ? ' is-today' : ''}" data-day="${d}" aria-label="${label}${ok ? '' : ', not available'}" aria-pressed="${d === state.day}"${ok ? '' : ' disabled'}>${i}</button>`;
+    }
+    let times = '<p class="book-hint">Pick a day to see the times.</p>';
+    if (state.day) {
+      times = `<h4>${esc(dayLabel(state.day, { weekday: 'long', day: 'numeric', month: 'short' }))}</h4><div class="book-times-list">` +
+        BOOKING.times.map(t => `<button type="button" class="slot" data-time="${t}" aria-pressed="${t === state.time}">${t12(t)}${awayFromIst ? `<small>${localTime(instant(state.day, t))} yours</small>` : ''}</button>`).join('') + '</div>';
+    }
+    body.innerHTML = `
+      <div class="book-view">
+        <p class="eyebrow">Pick a day and a time</p>
+        <div class="book-pickers">
+          <div class="cal">
+            <div class="cal-head">
+              <h4>${dayLabel(state.month, { month: 'long', year: 'numeric' })}</h4>
+              <div class="cal-nav">
+                <button type="button" data-month="-1" aria-label="Previous month"${state.month <= firstOpenMonth ? ' disabled' : ''}>&larr;</button>
+                <button type="button" data-month="1" aria-label="Next month"${Date.UTC(y, mo + 1, 1) > last ? ' disabled' : ''}>&rarr;</button>
+              </div>
+            </div>
+            <div class="cal-grid">${cells}</div>
+          </div>
+          <div class="book-times">${times}</div>
+        </div>
+        <div class="book-foot">
+          <span class="book-tz">Times are India Standard Time${awayFromIst ? ', with yours below' : ''}.</span>
+          <button class="btn" type="button" data-next${state.time ? '' : ' disabled'}>Continue <span aria-hidden="true">&rarr;</span></button>
+        </div>
+      </div>`;
+    summary();
+    if (focusSel) { const f = body.querySelector(focusSel); f && f.focus({ preventScroll: true }); f && f.scrollIntoView({ block: 'center' }); }
+  }
+
+  const draft = { name: '', business: '', needs: [], note: '' };
+  function detailsView() {
+    body.innerHTML = `
+      <div class="book-view">
+        <div class="book-top">
+          <button class="book-back" type="button" data-back aria-label="Change the day or time">&larr;</button>
+          <p class="eyebrow">A few details</p>
+        </div>
+        <form class="book-form" novalidate>
+          <label class="field"><span>Your name</span><input name="name" autocomplete="name" required value="${esc(draft.name)}"></label>
+          <label class="field"><span>Business or brand <i>(optional)</i></span><input name="business" autocomplete="organization" value="${esc(draft.business)}"></label>
+          <fieldset class="field"><legend>What do you need? <i>(pick any)</i></legend>
+            <div class="chips">${NEEDS.map(n => `<label class="chip"><input type="checkbox" name="needs" value="${esc(n)}"${draft.needs.includes(n) ? ' checked' : ''}><span>${esc(n)}</span></label>`).join('')}</div>
+          </fieldset>
+          <label class="field"><span>Anything we should know? <i>(optional)</i></span><textarea name="note">${esc(draft.note)}</textarea></label>
+          <div class="book-foot">
+            <p class="book-note">This opens WhatsApp with your booking written out. Send it, and Saikiran confirms the slot.</p>
+            <button class="btn" type="submit">Book on WhatsApp <span aria-hidden="true">&rarr;</span></button>
+          </div>
+        </form>
+      </div>`;
+    summary();
+    const form = body.querySelector('form');
+    form.addEventListener('input', () => {
+      draft.name = form.name.value; draft.business = form.business.value; draft.note = form.note.value;
+      draft.needs = [...form.querySelectorAll('[name=needs]:checked')].map(i => i.value);
+      form.name.removeAttribute('aria-invalid');
+    });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!draft.name.trim()) { form.name.setAttribute('aria-invalid', 'true'); form.name.focus(); return; }
+      send();
+    });
+    main.scrollTop = 0;
+    form.name.focus({ preventScroll: true });
+  }
+
+  const message = () => [
+    `Hi Saikiran, I'd like to book a ${BOOKING.minutes}-minute strategy call.`,
+    '',
+    `Date: ${dayLabel(state.day, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`,
+    `Time: ${t12(state.time)} IST`,
+    `Name: ${draft.name.trim()}`,
+    draft.business.trim() && `Business: ${draft.business.trim()}`,
+    draft.needs.length && `Looking for: ${draft.needs.join(', ')}`,
+    draft.note.trim() && `Note: ${draft.note.trim()}`,
+  ].filter(l => typeof l === 'string').join('\n');
+  const waUrl = () => `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(message())}`;
+  function ics() {
+    const st = new Date(instant(state.day, state.time)), en = new Date(st.getTime() + BOOKING.minutes * 6e4);
+    const f = d => d.toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+    const text = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Graphicrafts//Booking//EN', 'BEGIN:VEVENT',
+      `UID:${f(st)}-graphicrafts`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(st)}`, `DTEND:${f(en)}`,
+      'SUMMARY:Strategy call with Graphicrafts', 'DESCRIPTION:Saikiran confirms the slot and sends the call link on WhatsApp.',
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    return URL.createObjectURL(new Blob([text], { type: 'text/calendar' }));
+  }
+  function send() {
+    window.open(waUrl(), '_blank', 'noopener');
+    body.innerHTML = `
+      <div class="book-view book-done">
+        <p class="eyebrow">Nearly there</p>
+        <h3>Send the message, and <em>you&rsquo;re booked</em></h3>
+        <p>WhatsApp has your booking for ${esc(dayLabel(state.day, { weekday: 'long', day: 'numeric', month: 'long' }))} at ${t12(state.time)}, India time. Once you send it, Saikiran confirms the slot and shares the call link.</p>
+        <div class="row">
+          <a class="btn" href="${waUrl()}" target="_blank" rel="noopener">Open WhatsApp again <span aria-hidden="true">&rarr;</span></a>
+          <a class="link-arrow" href="${ics()}" download="graphicrafts-call.ics">Add to my calendar</a>
+        </div>
+      </div>`;
+    main.scrollTop = 0;
+    summary();
+  }
+
+  body.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.day) { state.day = +b.dataset.day; state.time = null; pickView(matchMedia('(max-width: 760px)').matches ? '.slot' : `[data-day="${state.day}"]`); }
+    else if (b.dataset.time) { state.time = b.dataset.time; pickView(`[data-time="${state.time}"]`); }
+    else if (b.dataset.month) {
+      const m = new Date(state.month); state.month = Date.UTC(m.getUTCFullYear(), m.getUTCMonth() + +b.dataset.month, 1);
+      pickView(`[data-month="${b.dataset.month}"]:not(:disabled)`);
+    }
+    else if ('next' in b.dataset) detailsView();
+    else if ('back' in b.dataset) { main.scrollTop = 0; pickView(state.time ? `[data-time="${state.time}"]` : null); }
+  });
+
+  let lastFocus = null;
+  function show() {
+    lastFocus = document.activeElement;
+    main.scrollTop = 0;
+    pickView();
+    dlg.showModal();
+    document.documentElement.classList.add('is-booking');
+    requestAnimationFrame(() => requestAnimationFrame(() => dlg.classList.add('is-in')));
+  }
+  function hide() {
+    if (!dlg.open) return;
+    dlg.classList.remove('is-in');
+    setTimeout(() => { dlg.close(); }, reduceMotion ? 0 : 300);
+  }
+  dlg.addEventListener('close', () => {
+    dlg.classList.remove('is-in');
+    document.documentElement.classList.remove('is-booking');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  });
+  dlg.addEventListener('cancel', e => { e.preventDefault(); hide(); });
+  dlg.querySelector('.book-close').addEventListener('click', hide);
+  dlg.addEventListener('click', e => { if (e.target === dlg) hide(); });
+  triggers.forEach(t => t.addEventListener('click', e => { e.preventDefault(); show(); }));
 })();
