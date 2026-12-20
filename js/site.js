@@ -659,11 +659,11 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   addEventListener('resize', close);
 })();
 
-// Booking: "Start a project" opens a calendar. Pick a day and a time, add a name,
+// Booking page (book.html, behind "Start a project"). Pick a day and a time, add a name,
 // and the booking opens in WhatsApp, written out, ready to send to Saikiran.
 (() => {
-  const triggers = document.querySelectorAll('[data-book]');
-  if (!triggers.length || !window.HTMLDialogElement) return;
+  const dlg = document.querySelector('[data-booking]');
+  if (!dlg) return;
   const IST = 330, DAY = 864e5;
   const pad = n => String(n).padStart(2, '0');
   const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -683,9 +683,6 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let first = today + DAY; while (!open(first) && first < today + 400 * DAY) first += DAY;
   const state = { month: Date.UTC(new Date(first).getUTCFullYear(), new Date(first).getUTCMonth(), 1), day: null, time: null };
 
-  const dlg = document.createElement('dialog');
-  dlg.className = 'book';
-  dlg.setAttribute('aria-labelledby', 'book-title');
   dlg.innerHTML = `
     <div class="book-inner">
       <aside class="book-side">
@@ -699,11 +696,9 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
         <div class="book-sum" aria-live="polite"></div>
       </aside>
       <div class="book-main">
-        <button class="book-close" type="button" aria-label="Close">&times;</button>
         <div class="book-body"></div>
       </div>
     </div>`;
-  document.body.appendChild(dlg);
   const body = dlg.querySelector('.book-body'), sum = dlg.querySelector('.book-sum'), main = dlg.querySelector('.book-main');
 
   function summary() {
@@ -839,27 +834,8 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     else if ('back' in b.dataset) { main.scrollTop = 0; pickView(state.time ? `[data-time="${state.time}"]` : null); }
   });
 
-  let lastFocus = null;
-  function show() {
-    lastFocus = document.activeElement;
-    main.scrollTop = 0;
-    pickView();
-    dlg.showModal();
-    document.documentElement.classList.add('is-booking');
-    requestAnimationFrame(() => requestAnimationFrame(() => dlg.classList.add('is-in')));
-  }
-  function hide() {
-    if (!dlg.open) return;
-    dlg.classList.remove('is-in');
-    setTimeout(() => { dlg.close(); }, reduceMotion ? 0 : 300);
-  }
-  dlg.addEventListener('close', () => {
-    dlg.classList.remove('is-in');
-    document.documentElement.classList.remove('is-booking');
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  });
-  dlg.addEventListener('cancel', e => { e.preventDefault(); hide(); });
-  dlg.querySelector('.book-close').addEventListener('click', hide);
-  dlg.addEventListener('click', e => { if (e.target === dlg) hide(); });
-  triggers.forEach(t => t.addEventListener('click', e => { e.preventDefault(); show(); }));
+  const top = () => { if (dlg.getBoundingClientRect().top < 0) dlg.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); };
+  body.addEventListener('click', e => { const b = e.target.closest('[data-next], [data-back]'); if (b) top(); });
+  body.addEventListener('submit', () => setTimeout(top));
+  pickView();
 })();
