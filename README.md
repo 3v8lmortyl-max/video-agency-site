@@ -51,3 +51,9 @@ Visitors swipe or drag sideways, use the arrow keys, or tap a side reel to bring
 
 To swap a reel, add the three files and edit `REELS` in the page generator. Make the loop with:
 `ffmpeg -ss 0 -i name.mp4 -t 9 -an -vf scale=480:-2 -c:v libx264 -crf 29 -preset slow -pix_fmt yuv420p -movflags +faststart name-loop.mp4`
+
+## Social posts deck
+
+The Social media page shows its posts as one deck of cards that spreads into a fan once it is fully on screen: a wide arc on desktop, and a rounder fan on tablets and phones so the posts stay large. Moving the mouse across the fan, or sliding a finger along it, lifts a card. Clicking or tapping opens that post large, where the arrows, arrow keys and swipes go through the rest.
+
+The posts are listed in `SOCIAL` in the page generator. The spacing is set for 16 posts. With a different number, change `--step` (the angle between cards) in the deck section of `css/site.css` so the fan still fits.

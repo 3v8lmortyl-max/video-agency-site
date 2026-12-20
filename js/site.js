@@ -407,3 +407,127 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     new IntersectionObserver(([en]) => play(en.isIntersecting), { rootMargin: '80px' }).observe(stage);
   });
 })();
+
+/* Social posts: one deck that spreads out like a hand of cards once it is fully
+   in view. Move across it (or slide a finger along it) to lift a card; click or
+   tap opens that post large, where arrows and swipes go through the rest. */
+(() => {
+  const deck = document.querySelector('[data-deck]');
+  if (!deck) return;
+  const cards = [...deck.querySelectorAll('.card')];
+  const n = cards.length;
+  const cap = document.querySelector('[data-deck-caption]');
+  const hint = matchMedia('(hover: hover)').matches
+    ? 'Move across the cards to lift one. Click to see it large.'
+    : 'Slide across the cards to lift one. Tap to see it large.';
+  const caption = (el, i) => {
+    const b = document.createElement('strong');
+    b.textContent = cards[i].dataset.brand;
+    el.replaceChildren(b, `Post ${i + 1} of ${n}`);
+  };
+  if (cap) cap.textContent = hint;
+  cards.forEach((c, k) => { c.tabIndex = k ? -1 : 0; });
+
+  let active = -1, live = false;
+  const setActive = i => {
+    if (i === active) return;
+    if (active > -1) cards[active].classList.remove('is-up');
+    active = i;
+    if (i > -1) {
+      cards[i].classList.add('is-up');
+      cards.forEach((c, k) => { c.tabIndex = k === i ? 0 : -1; });
+      if (cap) caption(cap, i);
+    } else if (cap) cap.textContent = hint;
+  };
+
+  // The card under a point in the fan's own order, so a lifted card never hides its neighbours
+  const pick = (x, y) => {
+    let best = -1;
+    for (const el of document.elementsFromPoint(x, y)) {
+      const c = el.closest && el.closest('.card');
+      if (c && c.parentNode === deck) best = Math.max(best, cards.indexOf(c));
+    }
+    return best;
+  };
+
+  let x0 = null, y0 = 0, sliding = false, slidAt = 0;
+  deck.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse') { x0 = e.clientX; y0 = e.clientY; sliding = false; }
+  });
+  deck.addEventListener('pointermove', e => {
+    if (!live) return;
+    if (e.pointerType === 'mouse') { setActive(pick(e.clientX, e.clientY)); return; }
+    if (x0 === null) return;
+    const dx = e.clientX - x0;
+    if (!sliding && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(e.clientY - y0)) sliding = true;
+    if (sliding) { const i = pick(e.clientX, e.clientY); if (i > -1) setActive(i); }
+  });
+  const lift = () => { if (sliding) slidAt = performance.now(); x0 = null; sliding = false; };
+  deck.addEventListener('pointerup', lift);
+  deck.addEventListener('pointercancel', lift);
+  deck.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') setActive(-1); });
+
+  deck.addEventListener('focusin', e => {
+    const c = e.target.closest('.card');
+    if (c && live && c.matches(':focus-visible')) setActive(cards.indexOf(c));
+  });
+  deck.addEventListener('focusout', e => { if (!deck.contains(e.relatedTarget)) setActive(-1); });
+  deck.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    const cur = active > -1 ? active : Math.max(0, cards.indexOf(document.activeElement));
+    const next = Math.max(0, Math.min(n - 1, cur + (e.key === 'ArrowRight' ? 1 : -1)));
+    setActive(next); cards[next].focus();
+  });
+
+  // Full-size view
+  const dlg = document.querySelector('.viewer');
+  const vimg = dlg && dlg.querySelector('.viewer-img');
+  const vcap = dlg && dlg.querySelector('.viewer-cap');
+  let at = 0;
+  const show = i => {
+    at = (i + n) % n;
+    vimg.src = cards[at].getAttribute('href');
+    vimg.alt = cards[at].querySelector('img').alt;
+    caption(vcap, at);
+  };
+  const open = i => {
+    if (!dlg || !dlg.showModal) { location.href = cards[i].href; return; }
+    show(i); dlg.showModal();
+  };
+  deck.addEventListener('click', e => {
+    const c = e.target.closest('.card');
+    if (!c) return;
+    e.preventDefault();
+    if (performance.now() - slidAt < 350) return;
+    let i = e.detail === 0 ? cards.indexOf(c) : pick(e.clientX, e.clientY);
+    open(i > -1 ? i : cards.indexOf(c));
+  });
+  if (dlg) {
+    dlg.querySelector('.reel-close').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    dlg.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => show(at + +b.dataset.step)));
+    dlg.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); show(at + (e.key === 'ArrowRight' ? 1 : -1)); }
+    });
+    let sx = null, sy = 0;
+    vimg.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
+    vimg.addEventListener('pointerup', e => {
+      if (sx === null) return;
+      const dx = e.clientX - sx;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - sy)) show(at + (dx < 0 ? 1 : -1));
+      sx = null;
+    });
+    dlg.addEventListener('close', () => { cards[at].focus({ preventScroll: true }); });
+  }
+
+  // The deck spreads once all of it is on screen, after a short beat so it reads as one deck first
+  const spread = () => {
+    deck.classList.add('is-spread');
+    setTimeout(() => { deck.classList.add('is-live'); live = true; }, 1450);
+  };
+  if (reduceMotion || !('IntersectionObserver' in window)) { deck.classList.add('is-spread', 'is-live'); live = true; return; }
+  new IntersectionObserver(([en], io) => {
+    if (en.isIntersecting) { io.disconnect(); setTimeout(spread, 280); }
+  }, { threshold: 1 }).observe(cards[n - 1]);
+})();

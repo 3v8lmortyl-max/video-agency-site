@@ -26,6 +26,9 @@ Yellow #FFC21A only for the logo mark and text selection.
 ## Motion
 - Only the hero wall and the clients ribbon move on their own. "How we work" plays once, in about two seconds, as it
   enters: the line sweeps from node to node and each step's icon and node come up as it arrives. Its text never waits. Everything else fades up once as it enters.
+- Reels (home and Video & reels): the two side reels slide out from behind the front one once, and swiping brings
+  another reel forward. Social posts: one deck that spreads into a fan once it is fully on screen (a wide arc on
+  desktop, a rounder fan on tablets and phones); moving across it lifts a card and a click opens the post large.
 - No libraries. Animations use CSS and the Web Animations API, transform, opacity and clip-path only.
 - Off-screen loops pause. prefers-reduced-motion shows finished states only.
 - Keep scrolling cheap: no backdrop-filter (live blur redraws on every scroll frame), no scroll-driven work in script,
