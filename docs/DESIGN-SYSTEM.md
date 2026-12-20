@@ -1,54 +1,33 @@
-# Graphicrafts site: design system ("segmented pieces kept together")
+# Graphicrafts site: design system
 
-The page reads as a board of panels fitted together. Every section below the hero is a
-**panel** on a warm **board**. Inside a panel, content sits in **tiles** joined by ink seams.
+Open and editorial. The work and the type carry the page; nothing is put in a box.
 
-## Grid
-- Content width: 1240px max. Board gutter: 14px (desktop), 12px (tablet), 10px (phone).
-- Panels stack with one gutter between them. No loose floating elements, no empty holes:
-  every tile grid must fill its rows (span tiles to close gaps).
+## Layout
+- Content width 1200px. Side gutter clamp(20px, 5vw, 48px). Section spacing clamp(80px, 11vw, 150px).
+- No panels, cards, tiles, outlines or shadows. Separate things with space first; where a list needs
+  structure, use a single 1px hairline (#E7E4DD) between rows, or a 1px ink line above a column.
+- Images may have a 6px radius. Buttons are the only pills.
+- One home page plus a page per service and a plans page. Detail lives on those pages, not on home.
 
-## Spacing scale
-4 · 8 · 12 · 16 · 24 · 32 · 48 · 64. Panel padding: 44 / 28 / 18. Tile padding: 22 / 18 / 14.
-
-## Surfaces
-| Token | Value | Use |
+## Type (three families, all from Google Fonts)
+| Role | Font | Use |
 |---|---|---|
-| board | #ECE8DE | page behind the panels |
-| panel | #FBFAF6 (cream) | default panel |
-| tile | #FFFFFF | tiles inside a panel |
-| ink | #16130F | text, borders, dark panels (Logofolio) |
-| accent | #FFC21A | highlights, primary buttons, small marks only |
+| Big headings (H1, H2, service names, plan names) | Cormorant Garamond 500, italic for one stressed word | clamp sizes, line-height about 1 |
+| Subheadings, labels, buttons, numbers | Schibsted Grotesk 500–700 | 14–26px |
+| Body | Hanken Grotesk 400 | 17px / 1.65, muted #6B655B for secondary text |
 
-## Borders, radius, shadow
-- One border weight: 2px ink. Seams between tiles: 2px ink (grid gap on an ink background).
-- Radius: panel 22px, tile 12px, chips and buttons 999px. Nothing else.
-- Shadow: only raised, clickable tiles get 4px 4px 0 ink. No soft shadows.
+No monospace, no all-caps labels, no marker highlights. Cormorant draws old-style numerals, so
+standalone numbers (counters, step numbers) use Schibsted.
 
-## Panel anatomy
-1. Header strip: plain section label, H2, optional one-line sub.
-   Separated from the body by a full-width 2px ink seam.
-2. Body: tiles.
+## Colour
+White #FFFFFF page, ink #15130F, muted #6B655B, faint #A39D92, soft #F3F1EC for empty image slots.
+Yellow #FFC21A only for the logo mark, the WhatsApp button and the stressed word in the contact heading.
 
-## Type scale (editorial pass)
-- Section label: Geist 14px, 500, muted, sentence case. No pills, no numbers, no caps.
-- H2: Instrument Serif 400, clamp(44px, 6.4vw, 96px), line-height 1, no full stop.
-- Hero line: Bricolage Grotesque 700, one yellow word. Bricolage otherwise only for numbers and tile titles.
-- Tile title: Bricolage 700, 20 to 24px.
-- Body: Geist 15px (phone 14px), muted #6E675C.
-- Nothing smaller than 10px anywhere.
-
-## Motion rules
-- Animate transform and opacity only (clip-path only on the logo build).
-- Content is visible by default. An animation may hide a piece only once its images have
-  loaded and the animation is about to start; a watchdog forces the finished state.
-- Phones: play once, shorter (about 0.6 to 1s), no replays on scroll back, no pinning.
+## Motion
+- Only the hero wall and the Logofolio move on their own. Everything else fades up once as it enters.
+- No libraries. Animations use CSS and the Web Animations API, transform, opacity and clip-path only.
 - Off-screen loops pause. prefers-reduced-motion shows finished states only.
 
-## Rhythm
-- Work rows and the Logofolio run edge to edge; everything else sits in panels.
-- One main action per section; secondary actions are outlined buttons or text links.
-
 ## Copy
-- First person, Saikiran's voice. Specific to his clients and work. Facts only, no new claims.
-- No stock taglines, no sparkles or stars, no rotating badges, no decorative word bands.
+- "We", in Saikiran's studio voice. Specific to the clients and the work. Facts only, no new claims.
+- No stock taglines, no icons beside text, no numbered badges as decoration.
