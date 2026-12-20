@@ -474,7 +474,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Branding: the other pieces wait beneath the key visual, then flow out to their
    places like liquid: they stretch along the way, round off at the corners,
-   overshoot a touch and settle. Plays once. */
+   overshoot a touch and settle, then keep flowing gently while on screen. */
 (() => {
   const g = document.querySelector('[data-pour]');
   if (!g) return;
@@ -518,8 +518,21 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
       ], { duration: 1500 + k * 120, delay: 120 + k * 130, easing: 'cubic-bezier(.33, .0, .25, 1)', fill: 'both' }));
     });
     imgs.forEach((im, i) => { if (i) im.style.transform = ''; });
-    Promise.all(anims.map(a => a.finished)).then(() => { finish(); anims.forEach(a => a.cancel()); });
+    Promise.all(anims.map(a => a.finished)).then(() => { finish(); anims.forEach(a => a.cancel()); flow(); });
   };
+
+  // After the spread the pieces keep flowing: a slow float and wobble, corners gently reshaping.
+  // Each piece has its own pace so they never move in step; it all pauses off screen.
+  const flow = () => {
+    const loops = imgs.map((im, i) => im.animate([
+      { transform: 'translate(0px, 0px) scale(1, 1) skew(0deg, 0deg)', borderRadius: '6px' },
+      { transform: 'translate(0px, -5px) scale(1.014, .988) skew(.9deg, 0deg)', borderRadius: '9% 5% 11% 4% / 6% 4% 7% 5%', offset: .35 },
+      { transform: 'translate(0px, 4px) scale(.99, 1.012) skew(-.7deg, .3deg)', borderRadius: '4% 10% 5% 9% / 4% 7% 4% 6%', offset: .7 },
+      { transform: 'translate(0px, -2px) scale(1.006, .996) skew(.3deg, 0deg)', borderRadius: '7% 4% 8% 6% / 5% 3% 6% 4%' },
+    ], { duration: 6200 + i * 850, delay: -i * 1400, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' }));
+    new IntersectionObserver(([en]) => loops.forEach(a => (en.isIntersecting ? a.play() : a.pause())), { rootMargin: '60px' }).observe(g);
+  };
+
   new IntersectionObserver(([en], io) => {
     if (en.isIntersecting) { io.disconnect(); run(); }
   }, { threshold: .45 }).observe(g);

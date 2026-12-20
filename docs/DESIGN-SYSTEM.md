@@ -29,7 +29,7 @@ Yellow #FFC21A only for the logo mark and text selection.
 - Reels (home and Video & reels): the two side reels slide out from behind the front one once, and swiping brings
   another reel forward. Social posts: one deck that spreads into a fan (a wide arc on desktop, a rounder fan on
   tablets and phones), holds, then each post settles back into its place in the grid. Plays once. Branding: the pieces flow out from
-  beneath the key visual like liquid and settle into the grid. Plays once.
+  beneath the key visual like liquid, settle into the grid, then keep flowing gently while on screen.
 - No libraries. Animations use CSS and the Web Animations API, transform, opacity and clip-path only.
 - Off-screen loops pause. prefers-reduced-motion shows finished states only.
 - Keep scrolling cheap: no backdrop-filter (live blur redraws on every scroll frame), no scroll-driven work in script,

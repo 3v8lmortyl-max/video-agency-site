@@ -58,4 +58,4 @@ On the Social media page the posts start as one deck, spread into a fan like a p
 
 ## Branding pieces
 
-On the Branding & identity page the other Zochii pieces wait beneath the campaign key visual (the portrait), then flow out to their places in the grid like liquid: they stretch as they travel, round off at the corners, overshoot a touch and settle. It plays once, when the grid is about half on screen. With reduced motion or without script the grid simply shows. The first piece in `BRAND` in the page generator is the one the others come from.
+On the Branding & identity page the other Zochii pieces wait beneath the campaign key visual (the portrait), then flow out to their places in the grid like liquid: they stretch as they travel, round off at the corners, overshoot a touch and settle. It starts when the grid is about half on screen. After that every piece keeps flowing gently (a slow float and wobble, corners softly reshaping), each at its own pace, and the motion pauses while the grid is off screen. With reduced motion or without script the grid simply shows. The first piece in `BRAND` in the page generator is the one the others come from.
